@@ -1,0 +1,39 @@
+name: Fotos del recetario
+
+# Descarga fotos con licencia libre (Wikimedia Commons) para el recetario
+# inicial y las deja en la rama «fotos-catalogo» para revisarlas antes de
+# fusionarlas. Se lanza a mano.
+on:
+  workflow_dispatch:
+    inputs:
+      solo_faltan:
+        description: Solo las recetas que aún no tienen foto
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  fotos:
+    name: Descargar fotos
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Buscar y descargar
+        env:
+          # Contacto para la API de Wikimedia (variable del repositorio).
+          FOTOS_USER_AGENT: ${{ vars.FOTOS_USER_AGENT }}
+        run: |
+          python3 tool/fotos_catalogo.py ${{ inputs.solo_faltan && '--solo-faltan' || '' }}
+
+      - name: Subir a la rama fotos-catalogo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B fotos-catalogo
+          git add app/assets/recetas packages/datos/lib/src/semilla/fotos.dart tool/fotos_revision.html
+          git commit -m "feat(semilla): fotos del recetario inicial desde Wikimedia Commons" || exit 0
+          git push --force origin fotos-catalogo
