@@ -43,7 +43,7 @@ jobs:
         working-directory: packages/nucleo
         run: |
           dart run coverage:test_with_coverage
-          ../../tool/cobertura.sh coverage/lcov.info 90
+          bash ../../tool/cobertura.sh coverage/lcov.info 90
       - name: Código generado de drift al día
         working-directory: packages/datos
         run: |
@@ -53,7 +53,7 @@ jobs:
         working-directory: packages/datos
         run: |
           dart run coverage:test_with_coverage
-          ../../tool/cobertura.sh coverage/lcov.info 90 '\.g\.dart$|tablas\.dart$'
+          bash ../../tool/cobertura.sh coverage/lcov.info 90 '\.g\.dart$|tablas\.dart$'
       - name: Pruebas de la app
         working-directory: app
         run: flutter test
