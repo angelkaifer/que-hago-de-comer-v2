@@ -1,0 +1,55 @@
+name: que_hago_de_comer
+description: Sugiere qué cocinar hoy según quién come.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  clock: ^1.1.2
+  cupertino_ui: ^1.1.8
+  datos:
+    path: ../packages/datos
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  file_picker: ^13.6.1
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^23.0.4
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  flutter_svg: ^2.5.1
+  flutter_timezone: ^5.1.1
+  flutter_tts: ^4.2.5
+  go_router: ^18.2.0
+  google_mlkit_language_id: ^1.0.3
+  google_mlkit_text_recognition: ^1.0.3
+  google_mlkit_translation: ^1.0.3
+  http: ^1.6.0
+  image_picker: ^1.2.4
+  intl: ^0.20.3
+  material_ui: ^1.1.0
+  nucleo:
+    path: ../packages/nucleo
+  path_provider: ^2.1.6
+  pdfrx: ^3.6.0
+  share_plus: ^13.3.1
+  speech_to_text: ^7.5.0
+  timezone: ^0.11.2
+  wakelock_plus: ^1.8.2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/recetas/

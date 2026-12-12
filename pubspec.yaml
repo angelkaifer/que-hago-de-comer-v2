@@ -1,0 +1,11 @@
+# Workspace de Dart: resuelve las dependencias de todos los paquetes en un único pubspec.lock.
+name: que_hago_de_comer_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.2
+
+workspace:
+  - packages/nucleo
+  - packages/datos
+  - app

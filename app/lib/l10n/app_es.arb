@@ -1,0 +1,1608 @@
+{
+  "@@locale": "es",
+  "appTitulo": "¿Qué hago de comer?",
+  "navHoy": "Hoy",
+  "navRecetario": "Recetario",
+  "navComensales": "Comensales",
+  "navHistorial": "Historial",
+  "momentoComida": "Comida",
+  "momentoCena": "Cena",
+  "hoyVacio": "Cuando añadas a quienes comen en casa, aquí verás tres ideas para hoy, cada una con su motivo.",
+  "promesa": "Qué cocino hoy para que les guste a todos y nadie coma lo que no puede.",
+  "comensalesVacio": "Añade a las personas para las que cocinas, con sus alergias, dietas y gustos.",
+  "historialVacio": "Lo que vayáis comiendo aparecerá aquí, día a día.",
+  "ajustes": "Ajustes",
+  "apariencia": "Apariencia",
+  "temaSistema": "Igual que el móvil",
+  "temaSistemaDetalle": "Cambia solo cuando cambias el tema del sistema",
+  "temaOscuro": "Oscuro",
+  "temaClaro": "Claro",
+  "empezar": "Empezar",
+  "quienCome": "¿Quién come?",
+  "cuantoTiempo": "¿Cuánto tiempo tienes?",
+  "minutos": "{n} min",
+  "@minutos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sinLimite": "Sin límite",
+  "dameTresIdeas": "Dame tres ideas",
+  "eligeAlguien": "Nadie marcado para hoy: elige para quién es en la ficha de una receta.",
+  "estaSemana": "Esta semana",
+  "alergicoA": "{nombre}: alergia a {alergenos}. Se tiene en cuenta siempre.",
+  "@alergicoA": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "alergenos": {
+        "type": "String"
+      }
+    }
+  },
+  "huecoComida": "{dia}, comida",
+  "@huecoComida": {
+    "placeholders": {
+      "dia": {
+        "type": "String"
+      }
+    }
+  },
+  "huecoCena": "{dia}, cena",
+  "@huecoCena": {
+    "placeholders": {
+      "dia": {
+        "type": "String"
+      }
+    }
+  },
+  "hoyMinuscula": "Hoy",
+  "ayer": "Ayer",
+  "bienvenidaPaso": "Primer uso, paso {paso} de 3",
+  "@bienvenidaPaso": {
+    "placeholders": {
+      "paso": {
+        "type": "int"
+      }
+    }
+  },
+  "saltar": "Saltar",
+  "paraQuienCocinas": "¿Para quién cocinas?",
+  "paraQuienCocinasDetalle": "Añade a cada persona que suele comer en casa. Solo hace falta el nombre; lo demás lo puedes completar después.",
+  "nombre": "Nombre",
+  "anadir": "Añadir",
+  "quitarNombre": "Quitar a {nombre}",
+  "@quitarNombre": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "siguiente": "Siguiente",
+  "alergiasTitulo": "¿Alguna alergia?",
+  "alergiasDetalle": "Según lo que apuntes aquí, las ideas de cada día dejarán fuera los platos con esos alérgenos en sus ingredientes. Revisa siempre la etiqueta de cada producto. Las dietas y los gustos se añaden en Comensales.",
+  "listo": "Listo",
+  "paraLaComidaDeHoy": "Para la comida de hoy",
+  "paraLaCenaDeHoy": "Para la cena de hoy",
+  "hacemosEsta": "Hacemos esta",
+  "verReceta": "Ver receta",
+  "otrasTres": "Otras tres",
+  "prefieroRecetario": "Prefiero elegir del recetario",
+  "sinPropuestas": "No hay más platos que encajen. Prueba con más tiempo o revisa las dietas y alergias en Comensales.",
+  "motivoLeGusta": "Gusta a {nombres}.",
+  "@motivoLeGusta": {
+    "placeholders": {
+      "nombres": {
+        "type": "String"
+      }
+    }
+  },
+  "motivoHaceTiempo": "{dias, plural, =1{Hace 1 día que no lo coméis.} other{Hace {dias} días que no lo coméis.}}",
+  "@motivoHaceTiempo": {
+    "placeholders": {
+      "dias": {
+        "type": "int"
+      }
+    }
+  },
+  "motivoNunca": "Aún no lo habéis probado.",
+  "motivoVaria": "Cambia respecto a los últimos días.",
+  "raciones": "{n, plural, =1{1 ración} other{{n} raciones}}",
+  "@raciones": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "alergenos": "Alérgenos: {lista}",
+  "@alergenos": {
+    "placeholders": {
+      "lista": {
+        "type": "String"
+      }
+    }
+  },
+  "sinAlergenos": "Sin alérgenos apuntados en los ingredientes de esta receta",
+  "alergenosSinRevisar": "Alérgenos sin revisar",
+  "ingredientes": "Ingredientes",
+  "pasos": "Pasos",
+  "apuntadaComida": "Apuntada como comida de hoy",
+  "apuntadaCena": "Apuntada como cena de hoy",
+  "deshacer": "Deshacer",
+  "recetaNoExiste": "Esta receta ya no existe.",
+  "y": "y",
+  "todos": "Todas",
+  "nuevaReceta": "Nueva receta",
+  "editarReceta": "Editar receta",
+  "archivar": "Archivar",
+  "recetaArchivada": "Receta archivada",
+  "sinResultados": "No hay recetas que coincidan.",
+  "titulo": "Título",
+  "grupo": "Ingrediente principal",
+  "minutosCampo": "Minutos",
+  "racionesCampo": "Raciones",
+  "sirveParaComida": "Sirve para comida",
+  "sirveParaCena": "Sirve para cena",
+  "alergenosCampo": "Alérgenos",
+  "dietasQueCumple": "Dietas que cumple",
+  "ingredientesCampo": "Ingredientes (uno por línea)",
+  "guardar": "Guardar",
+  "campoObligatorio": "Obligatorio",
+  "numeroPositivo": "Escribe un número mayor que cero",
+  "queOsParece": "¿Qué os parece?",
+  "leGusta": "Le gusta",
+  "noLeGusta": "No le gusta",
+  "empezarCocinar": "Empezar a cocinar",
+  "apuntarComidaHoy": "Apuntar como comida de hoy",
+  "apuntarCenaHoy": "Apuntar como cena de hoy",
+  "comidaOCena": "Comida o cena",
+  "soloComida": "Comida",
+  "soloCena": "Cena",
+  "tiempo": "Tiempo",
+  "pasosCuenta": "{n, plural, =1{Paso} other{Pasos}}",
+  "@pasosCuenta": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "alergenosCuenta": "{n, plural, =1{Alérgeno} other{Alérgenos}}",
+  "@alergenosCuenta": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "contiene": "Contiene {lista}",
+  "@contiene": {
+    "placeholders": {
+      "lista": {
+        "type": "String"
+      }
+    }
+  },
+  "noCome": "No come {lista}",
+  "@noCome": {
+    "placeholders": {
+      "lista": {
+        "type": "String"
+      }
+    }
+  },
+  "tacharAyuda": "Toca un ingrediente para tacharlo cuando lo tengas preparado.",
+  "temporizadorAyuda": "Los tiempos de los pasos se convierten en temporizadores en el modo cocina.",
+  "sinPasos": "Esta receta no tiene pasos.",
+  "salirCocina": "Salir del modo cocina",
+  "pantallaEncendida": "Pantalla siempre encendida",
+  "pasoDe": "Paso {n} de {total}",
+  "@pasoDe": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "enEstePaso": "En este paso",
+  "iniciar": "Iniciar",
+  "pausar": "Pausar",
+  "temporizadorDe": "Temporizador de {tiempo}",
+  "@temporizadorDe": {
+    "placeholders": {
+      "tiempo": {
+        "type": "String"
+      }
+    }
+  },
+  "temporizadorOtroPaso": "Paso {n}: {tiempo}",
+  "@temporizadorOtroPaso": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "tiempo": {
+        "type": "String"
+      }
+    }
+  },
+  "tiempoCumplido": "¡Tiempo! Paso {n}",
+  "@tiempoCumplido": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "leerPaso": "Leer el paso en voz alta",
+  "anterior": "Anterior",
+  "terminar": "Terminar",
+  "buenProvecho": "¡Listo! Buen provecho",
+  "queOsHaParecido": "¿Qué os ha parecido?",
+  "volverInicio": "Volver al inicio",
+  "noLoCome": "No lo come",
+  "nuevoComensal": "Nuevo comensal",
+  "editarComensal": "Editar comensal",
+  "activo": "Come en casa habitualmente",
+  "activoDetalle": "Si lo desactivas, deja de salir en Hoy, pero se conserva su historial.",
+  "alergias": "Alergias",
+  "dietas": "Dietas",
+  "estricta": "Estricta",
+  "flexible": "Flexible",
+  "libreFindes": "Libre los fines de semana",
+  "gustosIngredientes": "Ingredientes (opcional)",
+  "gustosIngredientesDetalle": "Afinan las propuestas. «No lo come» descarta los platos que lo llevan.",
+  "anadirIngrediente": "Añadir ingrediente",
+  "quitar": "Quitar",
+  "sinAlergiasNiDietas": "Sin alergias ni dietas",
+  "inactivo": "No come en casa habitualmente",
+  "historialTitulo": "Historial",
+  "diaEspecial": "Hoy es un día especial",
+  "diaEspecialDetalle": "Las dietas flexibles se relajan en esta comida.",
+  "momentoDe": "{momento}: {titulo}",
+  "@momentoDe": {
+    "placeholders": {
+      "momento": {
+        "type": "String"
+      },
+      "titulo": {
+        "type": "String"
+      }
+    }
+  },
+  "importarTitulo": "Importar recetas",
+  "importarDetalle": "Pega un enlace o el texto de una o varias recetas, o elige un PDF, unas fotos o un fichero. Separo cada receta, la ordeno como las demás y te la enseño antes de guardarla.",
+  "importarAndroid": "En Android también puedes compartir con «¿Qué hago de comer?» un enlace, un PDF o una foto desde otra app.",
+  "enlace": "Enlace o texto",
+  "importar": "Leer",
+  "yaImportada": "Ya tenías esta receta.",
+  "revisaAlergenos": "Revisa los alérgenos: las webs no los indican de forma fiable.",
+  "avisos": "Avisos",
+  "avisosAutomaticos": "Avisos de comida y cena",
+  "avisosAutomaticosDetalle": "Te aviso para decidir qué cocinar.",
+  "avisosApagados": "Desactivados",
+  "avisoHoraComida": "Aviso de la comida",
+  "avisoHoraCena": "Aviso de la cena",
+  "avisoComidaTitulo": "¿Qué hago de comer?",
+  "avisoComidaCuerpo": "Tienes tres ideas para la comida.",
+  "avisoCenaTitulo": "¿Qué hago de cenar?",
+  "avisoCenaCuerpo": "Tienes tres ideas para la cena.",
+  "avisosConNombre": "Avisos con nombre",
+  "avisosConNombreDetalle": "Recordatorios diarios que eliges tú, como «Merienda 18:00».",
+  "avisoConNombreCuerpo": "Es la hora: {nombre}.",
+  "@avisoConNombreCuerpo": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "avisoAnadir": "Añadir aviso",
+  "avisoNuevo": "Nuevo aviso",
+  "avisoEditar": "Editar aviso",
+  "avisoNombre": "Nombre",
+  "avisoNombreEjemplo": "Merienda",
+  "avisoHora": "Hora",
+  "avisoQuitar": "Quitar aviso",
+  "avisosLimite": "Has llegado al máximo de avisos con nombre.",
+  "sinPermisoAvisos": "Sin permiso de notificaciones no puedo avisarte. Puedes darlo en los ajustes del móvil.",
+  "tusDatos": "Tus datos",
+  "tusDatosDetalle": "Todo se guarda solo en este móvil. El sistema hace copia automática si la tienes activada; además puedes exportar una copia tú.",
+  "exportarCopia": "Exportar copia",
+  "exportarCopiaDetalle": "Un fichero que puedes guardar en Drive, iCloud o el correo.",
+  "restaurarCopia": "Restaurar copia",
+  "restaurarCopiaDetalle": "Sustituye los datos de este móvil por los del fichero.",
+  "restaurarConfirmar": "¿Restaurar la copia? Se sustituirán todos los datos actuales.",
+  "copiaRestaurada": "Copia restaurada.",
+  "borrarDatos": "Borrar todos los datos",
+  "borrarDatosDetalle": "Quita comensales, historial, gustos y tus recetas. El recetario inicial vuelve a estar.",
+  "borrarConfirmar": "¿Borrar todos los datos? No se puede deshacer.",
+  "datosBorrados": "Datos borrados.",
+  "cancelar": "Cancelar",
+  "confirmar": "Confirmar",
+  "borrar": "Borrar",
+  "acercaDe": "Acerca de",
+  "licencias": "Licencias",
+  "licenciaApp": "Software libre con licencia EUPL-1.2.",
+  "variedad": "Variedad",
+  "diasPlato": "{n, plural, =0{Un plato se puede repetir al día siguiente} =1{No repetir un plato en 1 día} other{No repetir un plato en {n} días}}",
+  "@diasPlato": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "diasGrupo": "{n, plural, =0{Sin pausa entre platos del mismo tipo} =1{Evitar el mismo tipo de plato 1 día} other{Evitar el mismo tipo de plato {n} días}}",
+  "@diasGrupo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "variedadEjemplo": "Ejemplo: si hoy coméis lentejas, bajarán mucho en las propuestas durante {plato} días, y otras legumbres bajarán algo durante {grupo}.",
+  "@variedadEjemplo": {
+    "placeholders": {
+      "plato": {
+        "type": "int"
+      },
+      "grupo": {
+        "type": "int"
+      }
+    }
+  },
+  "descartes": "{n, plural, =1{1 plato descartado} other{{n} platos descartados}}",
+  "@descartes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filtroAlergeno": "Llevan un alérgeno de alguien",
+  "filtroDieta": "No cumplen una dieta",
+  "filtroIngrediente": "Llevan un ingrediente que alguien no come",
+  "filtroSinRevisar": "Tienen los alérgenos sin revisar",
+  "filtroTiempo": "Tiempo",
+  "filtroYaHoy": "Ya se comieron hoy",
+  "filtroMostrada": "Ya te los he propuesto",
+  "cualquierTiempo": "Cualquier tiempo",
+  "hastaMinutos": "≤ {n} min",
+  "@hastaMinutos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cualquierMomento": "Comida o cena",
+  "racionesPara": "Para cuántos",
+  "menosRaciones": "Menos raciones",
+  "masRaciones": "Más raciones",
+  "programar": "Programar fechas",
+  "desde": "Desde",
+  "hasta": "Hasta",
+  "sinFecha": "Sin fecha",
+  "quitarFecha": "Quitar fecha",
+  "borrarEntrada": "Borrar del historial",
+  "entradaBorrada": "Comida borrada del historial.",
+  "importarFichero": "PDF o fichero",
+  "importarCamara": "Hacer foto",
+  "importarGaleria": "Fotos",
+  "importarLeyendo": "Leyendo…",
+  "importarNada": "No encuentro ninguna receta. Prueba con otra foto más nítida o pega el texto.",
+  "importarVacio": "Pega un enlace o un texto, o elige un fichero.",
+  "revisarTitulo": "{n, plural, =1{1 receta encontrada} other{{n} recetas encontradas}}",
+  "@revisarTitulo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "revisarDetalle": "Marca las que quieras guardar. Toca una para corregirla. Los alérgenos son una sugerencia: revísalos.",
+  "revisarResumen": "{ingredientes} ingredientes · {pasos} pasos · {minutos} min",
+  "@revisarResumen": {
+    "placeholders": {
+      "ingredientes": {
+        "type": "int"
+      },
+      "pasos": {
+        "type": "int"
+      },
+      "minutos": {
+        "type": "int"
+      }
+    }
+  },
+  "revisarGuardar": "{n, plural, =0{Elige alguna receta} =1{Guardar 1 receta} other{Guardar {n} recetas}}",
+  "@revisarGuardar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "revisarGuardadas": "{n, plural, =1{Receta guardada} other{{n} recetas guardadas}}",
+  "@revisarGuardadas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "revisarDudosa": "Revisar",
+  "revisarLista": "Lista",
+  "revisarCorregida": "Corregida",
+  "notaCampo": "Nota de la casa",
+  "notaAyuda": "Tus trucos: «a Lucía sin cebolla», «mejor con la olla grande»…",
+  "temporadaCampo": "Temporada",
+  "etiquetasCampo": "Etiquetas",
+  "etiquetasAyuda": "Separadas por comas: táper, cumpleaños, rápida…",
+  "fotoHacer": "Hacer foto",
+  "fotoElegir": "Añadir foto",
+  "fotoCambiar": "Cambiar foto",
+  "fotoQuitar": "Quitar foto",
+  "hacerVersion": "Hacer una versión",
+  "versionTitulo": "{titulo} (mi versión)",
+  "@versionTitulo": {
+    "placeholders": {
+      "titulo": {
+        "type": "String"
+      }
+    }
+  },
+  "versionDe": "Versión de «{titulo}»",
+  "@versionDe": {
+    "placeholders": {
+      "titulo": {
+        "type": "String"
+      }
+    }
+  },
+  "notaCasa": "Nota de la casa",
+  "revisarConFoto": "Con foto",
+  "navDespensa": "Despensa",
+  "no": "No",
+  "si": "Sí",
+  "apuntar": "Apuntar",
+  "hay": "Hay",
+  "seAcabo": "Se acabó",
+  "siempreHay": "Siempre hay",
+  "olvidar": "No lo sé",
+  "buscarIngrediente": "Buscar ingrediente",
+  "apuntarCompra": "Apuntar compra",
+  "leerTicket": "Leer ticket",
+  "ticketLeyendo": "Leyendo el ticket…",
+  "compraEjemplo": "Pollo, tomates, huevos y leche",
+  "compraDictar": "Puedes dictarlo con el micrófono del teclado.",
+  "compraNada": "No he reconocido ningún ingrediente.",
+  "compraApuntada": "Apuntado: {lista}",
+  "@compraApuntada": {
+    "placeholders": {
+      "lista": {
+        "type": "String"
+      }
+    }
+  },
+  "despensaEmpezarTitulo": "¿Qué hay siempre en tu cocina?",
+  "despensaEmpezarDetalle": "No hace falta contarlo todo. Marca lo que nunca falta en casa y, a partir de ahí, apunta la compra o lee el ticket. Lo que cocines se descuenta solo.",
+  "despensaSiempre": "Lo que siempre hay",
+  "despensaSiempreEditar": "{n, plural, =0{Marcar lo que siempre hay} =1{Lo que siempre hay (1)} other{Lo que siempre hay ({n})}}",
+  "@despensaSiempreEditar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "despensaSiempreDetalle": "Cada casa es distinta: aquí no se da nada por supuesto. Marca lo que tienes casi siempre; los básicos salen primero.",
+  "despensaMarcados": "{n, plural, =0{Nada marcado} =1{1 marcado} other{{n} marcados}}",
+  "@despensaMarcados": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "despensaPregunta": "¿Te queda {ingrediente}?",
+  "@despensaPregunta": {
+    "placeholders": {
+      "ingrediente": {
+        "type": "String"
+      }
+    }
+  },
+  "despensaPreguntaPorQue": "Es lo que más recetas desbloquea ahora mismo.",
+  "despensaHay": "Seguro que hay",
+  "despensaQuiza": "Puede que quede",
+  "despensaFalta": "Probablemente no hay",
+  "despensaComoFunciona": "La app no ve tu nevera: calcula lo que probablemente queda según lo que compras, lo que cocinas y lo que dura cada cosa. Toca un ingrediente para corregirlo.",
+  "nuncaHecha": "Nunca hecha",
+  "hoyHecha": "Hecha hoy",
+  "haceDias": "{n, plural, =1{Hace 1 día} other{Hace {n} días}}",
+  "@haceDias": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "gustaA": "Gusta a {nombres}",
+  "@gustaA": {
+    "placeholders": {
+      "nombres": {
+        "type": "String"
+      }
+    }
+  },
+  "noGustaA": "No gusta a {nombres}",
+  "@noGustaA": {
+    "placeholders": {
+      "nombres": {
+        "type": "String"
+      }
+    }
+  },
+  "teFalta": "Te falta: {lista}",
+  "@teFalta": {
+    "placeholders": {
+      "lista": {
+        "type": "String"
+      }
+    }
+  },
+  "tienesTodo": "Tienes todo",
+  "noApta": "{nombre}: {motivo}",
+  "@noApta": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "motivo": {
+        "type": "String"
+      }
+    }
+  },
+  "dietaNoCumple": "dieta",
+  "buscarRecetaIngredientes": "Buscar por nombre o ingredientes (calabacín, huevo)",
+  "avisoAlergenos": "Revisa la etiqueta de cada producto: caldos, embutidos, salsas o pan rallado pueden llevar alérgenos que la receta no declara. La app te ayuda a organizarte, pero no sustituye a la etiqueta ni al consejo médico. Ante una reacción grave, llama al 112.",
+  "importarNadaTexto": "No encuentro ninguna receta en el texto. Comprueba que tenga ingredientes y pasos de preparación.",
+  "ordenarPor": "Ordenar por",
+  "ordenAscendente": "Orden ascendente",
+  "ordenDescendente": "Orden descendente",
+  "escribirReceta": "Escribir receta",
+  "escribirRecetaDetalle": "La apuntas tú, paso a paso",
+  "importarReceta": "Importar receta",
+  "importarRecetaDetalle": "Desde un enlace, una foto, un PDF o un texto",
+  "filtroIngredientes": "Ingredientes",
+  "filtroMomento": "Momento",
+  "pasosTitulo": "Pasos",
+  "pasosAyuda": "Pulsa Intro para empezar el paso siguiente.",
+  "pasoNumero": "Paso {n}:",
+  "@pasoNumero": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pasoPista": "Empieza aquí a escribir",
+  "anadirPaso": "Añadir paso",
+  "filtroEstilo": "Estilo",
+  "filtroTecnica": "Técnica",
+  "filtroFormato": "Formato",
+  "sinIndicar": "Sin indicar",
+  "masFiltros": "Más filtros",
+  "masFiltrosActivos": "Más filtros ({n})",
+  "@masFiltrosActivos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "listoCuando": "Listo cuando",
+  "errorTipico": "Ojo:",
+  "fuego": "Fuego:",
+  "porQue": "Por qué:",
+  "mientrasTanto": "Mientras:",
+  "higiene": "Higiene:",
+  "verTecnica": "Cómo se hace: {tecnica}",
+  "@verTecnica": {
+    "placeholders": {
+      "tecnica": {
+        "type": "String"
+      }
+    }
+  },
+  "glosario": "Glosario de técnicas",
+  "claveDelPlato": "La clave:",
+  "utensilios": "Necesitas:",
+  "quienCocina": "¿Quién cocina?",
+  "cocina": "Cocina {nombre}",
+  "@cocina": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "nivelCocina": "Cuando cocina, quiere las recetas en",
+  "noCocina": "No cocina",
+  "nivelCocinaAyuda": "Cambia el detalle de los pasos: Recordatorio, Normal o Paso a paso.",
+  "cambiar": "Cambiar",
+  "haSobrado": "¿Ha sobrado de la olla?",
+  "haSobradoAyuda": "Así sabremos qué guardar y si conviene cocinar menos la próxima vez.",
+  "sobraNada": "Nada",
+  "sobraPoco": "Un poco",
+  "sobraUnaODos": "1 o 2 raciones",
+  "sobraMas": "Más",
+  "nevera": "Nevera",
+  "congelador": "Congelador",
+  "hechoAProposito": "Lo he hecho de más a propósito",
+  "noCongelar": "Este plato no se congela bien.",
+  "guardadoEn": "Guardado en {lugar}: {plazo}.",
+  "@guardadoEn": {
+    "placeholders": {
+      "lugar": {
+        "type": "String"
+      },
+      "plazo": {
+        "type": "String"
+      }
+    }
+  },
+  "enLaNevera": "la nevera",
+  "enElCongelador": "el congelador",
+  "sobrasAnotadas": "Anotado. Gracias.",
+  "plazoHoy": "cómelo hoy",
+  "plazoManana": "hasta mañana",
+  "plazoHasta": "hasta el {fecha}",
+  "@plazoHasta": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "restoNevera": "En la nevera: {titulo}",
+  "@restoNevera": {
+    "placeholders": {
+      "titulo": {
+        "type": "String"
+      }
+    }
+  },
+  "restoCongelador": "En el congelador: {titulo}",
+  "@restoCongelador": {
+    "placeholders": {
+      "titulo": {
+        "type": "String"
+      }
+    }
+  },
+  "restoPoco": "un poco",
+  "restoUnaODos": "1-2 raciones",
+  "restoMas": "3 o más raciones",
+  "ahorrasUnos": "ahorras aprox. {euros} €",
+  "@ahorrasUnos": {
+    "placeholders": {
+      "euros": {
+        "type": "String"
+      }
+    }
+  },
+  "lasComemos": "Las comemos",
+  "yaNoEstan": "Ya no están",
+  "nosLasComimos": "Nos las comimos",
+  "lasTiramos": "Las tiramos",
+  "queFueDelResto": "¿Qué fue de este resto?",
+  "restoApuntado": "Apuntado. Buen provecho.",
+  "queTalTitulo": "¿Qué tal {plato}?",
+  "@queTalTitulo": {
+    "placeholders": {
+      "plato": {
+        "type": "String"
+      }
+    }
+  },
+  "queTalCuerpo": "Si te apetece, cuéntanos qué os ha parecido.",
+  "opinar": "Opinar",
+  "ahoraNo": "Ahora no",
+  "restosPasados": "Restos que pasaron de plazo",
+  "plazoAcabo": "El plazo acabó el {fecha}. No lo comáis ya.",
+  "@plazoAcabo": {
+    "placeholders": {
+      "fecha": {
+        "type": "String"
+      }
+    }
+  },
+  "dadosPorTirados": "Dados por tirados",
+  "dadoPorTiradoAyuda": "Como no supimos nada, lo dimos por tirado. Si os lo comisteis antes del plazo, dínoslo.",
+  "sinAvisos": "Nada pendiente. Aquí verás los restos y su plazo.",
+  "suelesSobrar": "Últimamente sobra. ¿Cocinar para {n}?",
+  "@suelesSobrar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "cocinarPara": "Para {n}",
+  "@cocinarPara": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "catFrutaVerdura": "Fruta y verdura",
+  "catPan": "Pan y bollería",
+  "catCarne": "Carne y charcutería",
+  "catPescado": "Pescado",
+  "catLacteosHuevos": "Lácteos y huevos",
+  "catDespensa": "Despensa",
+  "catCongelados": "Congelados",
+  "catBebidas": "Bebidas",
+  "catMenaje": "Menaje de cocina",
+  "catOtros": "Otros",
+  "drogueriaNoCuenta": "Droguería (no cuenta)",
+  "noEsProducto": "No es un producto",
+  "revisarTicket": "Revisar ticket",
+  "revisarTicketAyuda": "Revisa el precio y la sección de cada línea. Lo que corrijas lo recordaremos en el próximo ticket. La droguería no cuenta como gasto.",
+  "ticketVacio": "No hemos encontrado productos en el ticket.",
+  "totalGasto": "Gasto de comida: {total}",
+  "@totalGasto": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "guardarCompra": "Guardar compra",
+  "ticketGuardado": "Compra guardada: {total}.",
+  "@ticketGuardado": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "precio": "Precio",
+  "gastoTitulo": "Gasto",
+  "mesAnterior": "Mes anterior",
+  "mesSiguiente": "Mes siguiente",
+  "gastoMas": "{porcentaje} % más que el mes anterior",
+  "@gastoMas": {
+    "placeholders": {
+      "porcentaje": {
+        "type": "int"
+      }
+    }
+  },
+  "gastoMenos": "{porcentaje} % menos que el mes anterior",
+  "@gastoMenos": {
+    "placeholders": {
+      "porcentaje": {
+        "type": "int"
+      }
+    }
+  },
+  "gastoVacio": "Aún no hay tickets este mes. Al leer uno, verás aquí cuánto gastáis en comer y en qué.",
+  "mermasMes": "Se estropeó comida por unos {total}.",
+  "@mermasMes": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "gastoAyuda": "Sale de los tickets: comida y menaje de cocina, sin droguería. Estos datos no salen de tu móvil.",
+  "listaCompra": "Lista de la compra",
+  "listaAnadirAyuda": "Añadir: leche, tomates…",
+  "anadirLoQueSeAcabo": "Añadir lo que se acabó",
+  "anadidosALista": "{n, plural, =0{No había nada nuevo que añadir.} =1{Añadido 1 artículo a la lista.} other{Añadidos {n} artículos a la lista.}}",
+  "@anadidosALista": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "listaVacia": "La lista está vacía.",
+  "compraTerminada": "{n, plural, =1{1 artículo apuntado en la despensa.} other{{n} artículos apuntados en la despensa.}}",
+  "@compraTerminada": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "terminarCompra": "Terminar compra",
+  "seEstropeo": "Se estropeó",
+  "estropeado": "{nombre}: apuntado como estropeado ({total}).",
+  "@estropeado": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "estropeadoSinPrecio": "{nombre}: apuntado como estropeado.",
+  "@estropeadoSinPrecio": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "anadirFaltaALista": "Añadir lo que falta a la lista",
+  "modoSencillo": "Modo sencillo",
+  "modoSencilloDetalle": "Letra más grande y menos opciones en Hoy.",
+  "invitacionDespensa": "¿Te ayudo con la despensa?",
+  "invitacionDespensaDetalle": "Sabré qué tienes en casa, qué falta comprar y cuánto gastáis. Sin contar nada: se aprende al comprar y cocinar.",
+  "vamos": "Vamos",
+  "leEncanta": "Le encanta",
+  "motivoLeToca": "Esta vez le toca a {nombre}.",
+  "@motivoLeToca": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "motivoEnCasa": "Tienes casi todo en casa.",
+  "motivoTemporada": "Es de temporada.",
+  "motivoFacil": "Sencilla para quien cocina.",
+  "motivoFaltaTipo": "Últimamente coméis poco de esto.",
+  "filtroConResto": "Tenéis un resto en la nevera",
+  "paraProbar": "Para probar",
+  "paraProbarAyuda": "Algo nuevo que encaja con vuestros gustos.",
+  "hoyNo": "Hoy no",
+  "hoyNoHecho": "Apartada unos días.",
+  "sorprendeme": "Sorpréndeme",
+  "teQueda": "¿Te queda {ingrediente}?",
+  "@teQueda": {
+    "placeholders": {
+      "ingrediente": {
+        "type": "String"
+      }
+    }
+  },
+  "antesDeEmpezar": "Antes de empezar",
+  "tiempoTotal": "{n, plural, =1{1 minuto} other{Unos {n} minutos}}",
+  "@tiempoTotal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tiempoConPlan": "Unos {total} min; {activo} con las manos ocupadas",
+  "@tiempoConPlan": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "activo": {
+        "type": "int"
+      }
+    }
+  },
+  "ahorroPlan": "Con el plan ahorras {n} min: te diré qué adelantar en las esperas.",
+  "@ahorroPlan": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "empiezaALas": "Para comer a las {objetivo}, empieza a las {empezar}.",
+  "@empiezaALas": {
+    "placeholders": {
+      "objetivo": {
+        "type": "String"
+      },
+      "empezar": {
+        "type": "String"
+      }
+    }
+  },
+  "siEmpiezasAhora": "Si empiezas ahora, estará hacia las {hora}.",
+  "@siEmpiezasAhora": {
+    "placeholders": {
+      "hora": {
+        "type": "String"
+      }
+    }
+  },
+  "cambiarHora": "Cambiar hora",
+  "antesDeHoy": "Antes de hoy",
+  "teAvisare": "Te avisaré",
+  "avisoEnMinuto": "{texto} (minuto {minuto})",
+  "@avisoEnMinuto": {
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      },
+      "minuto": {
+        "type": "int"
+      }
+    }
+  },
+  "tenAMano": "Ten a mano",
+  "ingredientesPara": "{n, plural, =1{Ingredientes para 1 ración} other{Ingredientes para {n} raciones}}",
+  "@ingredientesPara": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "seguridad": "Seguridad",
+  "pasoN": "Paso {n}",
+  "@pasoN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "temporizadorListo": "¡Listo: {nombre}!",
+  "@temporizadorListo": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "temporizadorListoCuerpo": "Ha terminado un temporizador del modo cocina.",
+  "quitarTemporizador": "Quitar temporizador",
+  "tareaActiva": "Manos a la obra",
+  "tareaVigilada": "Junto al fuego: no te alejes",
+  "tareaEspera": "Espera: {n} min libres",
+  "@tareaEspera": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "aprovechaEspera": "Aprovecha la espera: {texto}",
+  "@aprovechaEspera": {
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "recogeMientras": "Recoge y friega lo que has usado.",
+  "despues": "Después: {texto}",
+  "@despues": {
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "ordenVoz": "Dar una orden con la voz",
+  "escuchando": "Escuchando…",
+  "vozSinPermiso": "Sin permiso de micrófono no puedo escucharte.",
+  "vozNoDisponible": "Tu móvil no reconoce voz en español sin conexión. Descarga el idioma en los ajustes de voz del sistema.",
+  "vozSilencio": "No te he oído. Pulsa el micrófono y di, por ejemplo, «siguiente».",
+  "vozNoEntendida": "No he entendido «{frase}». Di «ayuda» para oír las órdenes.",
+  "@vozNoEntendida": {
+    "placeholders": {
+      "frase": {
+        "type": "String"
+      }
+    }
+  },
+  "vozAyuda": "Puedes decir: siguiente, atrás, repite, cuánto queda, pon diez minutos, pausa, cuánto aceite, o qué hago mientras.",
+  "quedaReloj": "{nombre}: quedan {tiempo}",
+  "@quedaReloj": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "tiempo": {
+        "type": "String"
+      }
+    }
+  },
+  "sinTemporizadores": "No hay temporizadores en marcha.",
+  "temporizadorPuesto": "{n, plural, =1{Temporizador de 1 minuto en marcha.} other{Temporizador de {n} minutos en marcha.}}",
+  "@temporizadorPuesto": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noLoVeo": "No veo {ingrediente} en esta receta.",
+  "@noLoVeo": {
+    "placeholders": {
+      "ingrediente": {
+        "type": "String"
+      }
+    }
+  },
+  "nadaMientras": "Ahora no hay nada que adelantar.",
+  "comoHaSalido": "¿Algo que cambiar la próxima vez?",
+  "notaMenosSal": "Menos sal",
+  "notaMasSal": "Más sal",
+  "notaMasTiempo": "Necesita más tiempo",
+  "notaMenosTiempo": "Necesita menos tiempo",
+  "puedeFaltar": "Puede que te falte: {lista}.",
+  "@puedeFaltar": {
+    "placeholders": {
+      "lista": {
+        "type": "String"
+      }
+    }
+  },
+  "mientrasEspera": "Mientras tanto: {texto}",
+  "@mientrasEspera": {
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "yRestoDe": "y el resto de {platos}",
+  "@yRestoDe": {
+    "placeholders": {
+      "platos": {
+        "type": "String"
+      }
+    }
+  },
+  "noEsParaLleva": "No es para {nombre}: lleva {alergenos}.",
+  "@noEsParaLleva": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "alergenos": {
+        "type": "String"
+      }
+    }
+  },
+  "aptoPara": "Según lo que has apuntado, sin {alergenos} para {nombre}.",
+  "@aptoPara": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "alergenos": {
+        "type": "String"
+      }
+    }
+  },
+  "alergenosSinRevisarResto": "Alérgenos sin revisar: compruébalos antes de dárselo a {nombres}.",
+  "@alergenosSinRevisarResto": {
+    "placeholders": {
+      "nombres": {
+        "type": "String"
+      }
+    }
+  },
+  "avisoSensible": "Pescado, marisco cocinados y alimentos con huevo son alimentos más sensibles. Te recomendamos cocinar la medida justa y no guardar sobras. Si las guardas, que sea cuanto antes y respetando el plazo.",
+  "consejoNevera": "A la nevera (5 °C o menos) antes de 2 horas, tapado y en un recipiente poco hondo para que se enfríe rápido. Al recalentar, que quede muy caliente por dentro (70 °C) y solo una vez.",
+  "consejoNeveraArroz": "El arroz, a la nevera en menos de 1 hora, extendido en un recipiente plano y tapado. Recaliéntalo una sola vez y hasta que humee: recalentar no elimina las toxinas si se dejó fuera.",
+  "consejoCongelador": "Congélalo antes de 2 horas, en raciones y en recipientes o bolsas bien cerradas. Descongélalo en la nevera, nunca en la encimera, y cómelo en 24 horas sin volver a congelarlo.",
+  "fuenteAesan": "Fuente: AESAN (Agencia Española de Seguridad Alimentaria y Nutrición).",
+  "mesTitulo": "Tu {mes} en la cocina",
+  "@mesTitulo": {
+    "placeholders": {
+      "mes": {
+        "type": "String"
+      }
+    }
+  },
+  "mesComidas": "{comidas, plural, =1{1 comida apuntada} other{{comidas} comidas apuntadas}} con {platos, plural, =1{1 plato} other{{platos} platos distintos}}.",
+  "@mesComidas": {
+    "placeholders": {
+      "comidas": {
+        "type": "int"
+      },
+      "platos": {
+        "type": "int"
+      }
+    }
+  },
+  "mesRacha": "{dias} días seguidos apuntando. ¡Sigue así!",
+  "@mesRacha": {
+    "placeholders": {
+      "dias": {
+        "type": "int"
+      }
+    }
+  },
+  "mesEstrella": "El favorito del mes: {plato} ({veces} veces).",
+  "@mesEstrella": {
+    "placeholders": {
+      "plato": {
+        "type": "String"
+      },
+      "veces": {
+        "type": "int"
+      }
+    }
+  },
+  "mesAprovechado": "Aprovechasteis {raciones} raciones de restos: aprox. {euros} € y {kilos} kg de comida que no acabaron en la basura.",
+  "@mesAprovechado": {
+    "placeholders": {
+      "raciones": {
+        "type": "String"
+      },
+      "euros": {
+        "type": "String"
+      },
+      "kilos": {
+        "type": "String"
+      }
+    }
+  },
+  "mesMejora": "{raciones} raciones más que el mes pasado.",
+  "@mesMejora": {
+    "placeholders": {
+      "raciones": {
+        "type": "String"
+      }
+    }
+  },
+  "mesTiradas": "Se tiraron {raciones} raciones: lo tendremos en cuenta para proponeros cocinar un poco menos.",
+  "@mesTiradas": {
+    "placeholders": {
+      "raciones": {
+        "type": "String"
+      }
+    }
+  },
+  "mesVariado": "¡Buena variedad este mes!",
+  "anotadoComido": "Anotado. ¡Gracias! Así sabemos cuánto aprovecháis.",
+  "anotadoTirado": "Anotado, gracias. Nos ayuda a ajustar las cantidades.",
+  "graciasOpinion": "¡Gracias! Así acertamos más con lo que os gusta.",
+  "avisoSensibleCorto": "Alimento sensible: mejor comerlo cuanto antes y recalentarlo bien.",
+  "sinComensalesRegistrados": "No hay comensales registrados por el momento. Añade a quien come en casa para poder apuntar comidas.",
+  "anadirComensal": "Añadir comensal",
+  "noRegistradoDespensa": "no registrado en despensa",
+  "sueleHaber": "¿Suele haber en casa…",
+  "siSiempreHay": "Sí, casi siempre",
+  "terminarPorAhora": "Terminar por ahora",
+  "verListaCompleta": "Ver la lista completa",
+  "repasoUnaAUna": "Ir de una en una, como la primera vez",
+  "repasoProgreso": "{n} de {total}",
+  "@repasoProgreso": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "repasoTerminado": "{n, plural, =0{Listo} =1{¡Listo! 1 cosa que siempre hay} other{¡Listo! {n} cosas que siempre hay}}",
+  "@repasoTerminado": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repasoTerminadoAyuda": "Gracias: con esto las propuestas ya saben qué tienes a mano. Puedes cambiarlo cuando quieras.",
+  "despensaFaltaAyuda": "Se acabó o hace tiempo que no se compra. Toca uno si lo tienes.",
+  "despensaQuizaAyuda": "Lo compraste hace un tiempo o se usó en una receta.",
+  "ticketDeDonde": "¿De dónde sacamos el ticket?",
+  "ticketGaleria": "Elegir de la galería",
+  "descartar": "Descartar",
+  "borrarDeLaLista": "Borrar de la lista",
+  "elegidosN": "{n, plural, =1{1 elegido} other{{n} elegidos}}",
+  "@elegidosN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "borradosDeLista": "{n, plural, =1{Artículo borrado de la lista.} other{{n} artículos borrados de la lista.}}",
+  "@borradosDeLista": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmarBorrarLista": "{n, plural, =1{¿Borrar este artículo de la lista?} other{¿Borrar estos {n} artículos de la lista?}}",
+  "@confirmarBorrarLista": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmarTerminarLista": "{n, plural, =1{¿Terminar la compra con este artículo? Entrará en la despensa.} other{¿Terminar la compra con estos {n} artículos? Entrarán en la despensa.}}",
+  "@confirmarTerminarLista": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "listaAyudaGestos": "Desliza a la derecha lo que ya tienes: entra en la despensa. A la izquierda, para descartar. Marca varios para terminar la compra o borrarlos de una vez.",
+  "guardarEnDespensa": "A la despensa",
+  "recuerda": "Recuerda",
+  "recuerdaIntro": "Si ya has servido y ha sobrado comida, no la desperdicies: guárdala siguiendo estos consejos.",
+  "consejoEnsalada": "La ensalada aliñada, mejor comerla hoy: ni aguanta en la nevera ni se congela.",
+  "entendido": "Entendido",
+  "noVolverAMostrar": "No volver a mostrarlo nunca",
+  "cuantaComida": "¿Cuánta comida has hecho?",
+  "cantidadJusta": "La justa",
+  "cantidadSobra": "Ha sobrado",
+  "cantidadCorta": "Se ha quedado corta",
+  "queTalDificultad": "¿Qué tal de dificultad?",
+  "dificultadFacil": "Fácil",
+  "dificultadNormal": "Normal",
+  "dificultadDificil": "Difícil",
+  "graciasRespuesta": "¡Gracias! Nos ayuda a acertar la próxima vez.",
+  "notaMasCantidad": "hizo falta más cantidad",
+  "guardeSobras": "Guardé sobras",
+  "tocaParaSeguir": "Toca la pantalla para seguir",
+  "listoALas": "Listo a las {hora}",
+  "@listoALas": {
+    "placeholders": {
+      "hora": {
+        "type": "String"
+      }
+    }
+  },
+  "estaraListoCuando": "Estará listo cuando: {senal}",
+  "@estaraListoCuando": {
+    "placeholders": {
+      "senal": {
+        "type": "String"
+      }
+    }
+  },
+  "tiempoDe": "¡Tiempo! {nombre}",
+  "@tiempoDe": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "alergiasEnLaMesa": "Hoy come alguien con alergia a {alergenos}. Te lo recordaré en el primer paso: limpieza y nada de compartir utensilios.",
+  "@alergiasEnLaMesa": {
+    "placeholders": {
+      "alergenos": {
+        "type": "String"
+      }
+    }
+  },
+  "paraQuien": "¿Para quién?",
+  "paraQuienError": "Para empezar, elige para quién es.",
+  "llevaAlergeno": "Lleva {alergenos}: cocina su ración aparte",
+  "@llevaAlergeno": {
+    "placeholders": {
+      "alergenos": {
+        "type": "String"
+      }
+    }
+  },
+  "noPuedeComer": "{nombre} no puede: lleva {alergenos}",
+  "@noPuedeComer": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      },
+      "alergenos": {
+        "type": "String"
+      }
+    }
+  },
+  "noSueleComer": "No suele comer en casa",
+  "nComensales": "{n, plural, =0{Nadie marcado} =1{1 comensal} other{{n} comensales}}",
+  "@nComensales": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ideasPara": "Ideas para {nombres}",
+  "@ideasPara": {
+    "placeholders": {
+      "nombres": {
+        "type": "String"
+      }
+    }
+  },
+  "quienSeLoCome": "¿Quién se lo come?",
+  "siTodo": "Sí, todo",
+  "quedaAlgo": "Queda algo",
+  "seAcaboPregunta": "¿Se acabó?",
+  "notaOtro": "Otro…",
+  "notaOtroTitulo": "¿Qué cambiarías la próxima vez?",
+  "notaOtroAyuda": "Se guarda en la nota de la casa de esta receta.",
+  "anotadoEnNota": "Anotado en la nota: «{nota}»",
+  "@anotadoEnNota": {
+    "placeholders": {
+      "nota": {
+        "type": "String"
+      }
+    }
+  },
+  "ultimaVezAnotaste": "La última vez anotaste: {nota}",
+  "@ultimaVezAnotaste": {
+    "placeholders": {
+      "nota": {
+        "type": "String"
+      }
+    }
+  },
+  "borrarElegidos": "{n, plural, =1{Borrar seleccionado} other{Borrar seleccionados}}",
+  "@borrarElegidos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sinSeccion": "Sin sección",
+  "dondeVa": "¿En qué sección va? Toca la carpeta",
+  "elegirSeccion": "Elegir sección",
+  "dondeVaArticulo": "¿Dónde va «{texto}»? La app lo recordará.",
+  "@dondeVaArticulo": {
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "siempreAyudaGestos": "Desliza a la derecha si siempre hay; a la izquierda si no.",
+  "verFotoTicket": "Ver la foto del ticket",
+  "ticketRevisar": "Revisar: no parecen productos y no cuentan si no los cambias",
+  "puedeQueQueden": "Hiciste {n, plural, =1{1 ración} other{{n} raciones}} de más de {plato}. ¿Sobró?",
+  "@puedeQueQueden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "plato": {
+        "type": "String"
+      }
+    }
+  },
+  "noSobro": "No sobró",
+  "siSobro": "Sí, lo guardé",
+  "harasDeMas": "Harás {n, plural, =1{1 ración} other{{n} raciones}} de más: luego te pregunto si las guardaste para otro día.",
+  "@harasDeMas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "deQueSobro": "¿De qué ha sobrado?",
+  "anadirALaNevera": "Añadir a la nevera",
+  "teHaSobradoApuntalo": "¿Te ha sobrado? Apúntalo",
+  "avisoUltimoDia": "{cuerpo} Último día para {platos} ({dia}).",
+  "@avisoUltimoDia": {
+    "placeholders": {
+      "cuerpo": {
+        "type": "String"
+      },
+      "platos": {
+        "type": "String"
+      },
+      "dia": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketTraducido": "Ticket en {idioma}: los productos se han pasado al español. Debajo de cada uno verás lo que ponía.",
+  "@ticketTraducido": {
+    "placeholders": {
+      "idioma": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketOtraMoneda": "Importes en {moneda}: la compra entra en la despensa, pero no se suma a tu gasto en euros.",
+  "@ticketOtraMoneda": {
+    "placeholders": {
+      "moneda": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketCuadra": "La suma cuadra con el total del ticket ({total}).",
+  "@ticketCuadra": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketFaltan": "La suma no cuadra con el total del ticket ({total}): faltan {diferencia}. Mira si se ha saltado algún producto.",
+  "@ticketFaltan": {
+    "placeholders": {
+      "diferencia": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketSobran": "La suma no cuadra con el total del ticket ({total}): sobran {diferencia}. Mira si hay algún producto repetido.",
+  "@ticketSobran": {
+    "placeholders": {
+      "diferencia": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketFecha": "Compra del {dia}/{mes}/{anio}: el gasto se apunta ese día.",
+  "@ticketFecha": {
+    "placeholders": {
+      "dia": {
+        "type": "int"
+      },
+      "mes": {
+        "type": "int"
+      },
+      "anio": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketFechaAntigua": "El ticket es del {dia}/{mes}/{anio}: como es antiguo, el gasto se apunta hoy.",
+  "@ticketFechaAntigua": {
+    "placeholders": {
+      "dia": {
+        "type": "int"
+      },
+      "mes": {
+        "type": "int"
+      },
+      "anio": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketDatos": "Datos del ticket que no son compras ({n})",
+  "@ticketDatos": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketDatosAyuda": "Tienda, pago, IVA… No se guardan; están aquí por si falta algo.",
+  "enElTicket": "En el ticket: {texto}",
+  "@enElTicket": {
+    "placeholders": {
+      "texto": {
+        "type": "String"
+      }
+    }
+  },
+  "pareceTicket": "Esto parece un ticket de compra, no una receta.",
+  "leerComoTicket": "Leerlo como ticket",
+  "pareceLista": "Esto parece una lista de la compra ({n} artículos), no una receta.",
+  "@pareceLista": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "anadirALaLista": "Añadir a la lista de la compra",
+  "fotoCredito": "Foto: {autor} · {licencia} · Wikimedia Commons",
+  "@fotoCredito": {
+    "placeholders": {
+      "autor": {
+        "type": "String"
+      },
+      "licencia": {
+        "type": "String"
+      }
+    }
+  },
+  "fotoTicket": "Foto del ticket",
+  "tuCocina": "Tu cocina",
+  "tuCocinaDetalle": "{fuegos, plural, =1{1 fuego} other{{fuegos} fuegos}} · {horno, select, si{con horno} other{sin horno}}",
+  "tuCocinaAyuda": "El asistente reparte los pasos entre tus fuegos y el horno para que tardes menos.",
+  "fuegos": "Fuegos",
+  "hayHorno": "Tengo horno",
+  "@tuCocinaDetalle": {
+    "placeholders": {
+      "fuegos": {
+        "type": "int"
+      },
+      "horno": {
+        "type": "String"
+      }
+    }
+  },
+  "otroPlato": "Otro plato",
+  "cocinarConOtro": "Cocinar a la vez con otro plato",
+  "buscarPlato": "Buscar plato",
+  "dosPlatos": "{a} y {b} a la vez",
+  "usasFuegos": "Usas {fuegos, plural, =0{solo el horno} =1{1 fuego} other{{fuegos} fuegos}}{horno, select, si{ y el horno} other{}}.",
+  "faltaHorno": "Uno de los platos necesita horno y en «Tu cocina» dice que no tienes.",
+  "segundoDespues": "Servir el segundo 15 min después",
+  "segundoDespuesDetalle": "Para comer primero {a} y luego {b}, recién hecho.",
+  "@dosPlatos": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "@usasFuegos": {
+    "placeholders": {
+      "fuegos": {
+        "type": "int"
+      },
+      "horno": {
+        "type": "String"
+      }
+    }
+  },
+  "@segundoDespuesDetalle": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "bienvenidaTarjetas": "Esto en casa…",
+  "bienvenidaTarjetasDetalle": "Doce tarjetas rápidas para que las primeras ideas ya sepan algo de tu familia. Puedes saltarlo y corregirlo cuando quieras en «Lo que ha aprendido».",
+  "tarjetaSi": "En casa sí",
+  "tarjetaNo": "No gusta",
+  "tarjetaNiProbarlo": "Ni probarlo",
+  "primerasIdeas": "Primeras ideas: recetas de serie muy probadas. Con lo que cocinéis, la app irá aprendiendo los gustos de tu familia.",
+  "modulosOpcionales": "Y además, si quieres",
+  "modulosOpcionalesDetalle": "Despensa, restos, gasto y tickets acompañan a «Hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.",
+  "moduloDespensa": "Despensa y lista de la compra",
+  "moduloRestos": "Restos que sobran",
+  "moduloGasto": "Gasto de la compra",
+  "moduloTickets": "Leer tickets de compra",
+  "loAprendido": "Lo que ha aprendido de tu familia",
+  "loAprendidoDetalle": "Esto es lo que la app sabe de vuestros gustos. Puedes corregirlo aquí: manda lo que digas tú.",
+  "loAprendidoVacio": "Todavía no ha aprendido nada: cocina algo de las ideas de hoy o marca gustos en una receta y aparecerá aquí.",
+  "aprendidoRecetas": "Platos",
+  "aprendidoIngredientes": "Ingredientes",
+  "quitarAprendido": "Quitar",
+  "copiaRecordatorio": "Hace más de un mes de tu última copia. Exporta una y guárdala fuera del móvil: lleva tu familia, tus recetas, el historial y los gustos.",
+  "copiaCompletaDetalle": "Un solo fichero con tu familia, tus recetas, el historial y los gustos. Guárdalo en Drive, iCloud o el correo.",
+  "fuenteOficialAlergenos": "Los 14 alérgenos de declaración obligatoria en la UE, según la AESAN."
+}
