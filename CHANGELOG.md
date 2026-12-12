@@ -1,0 +1,66 @@
+# Cambios
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones con [SemVer](https://semver.org/lang/es/).
+
+## [Sin publicar]
+
+### Cambiado
+
+- La promesa manda: «qué cocino hoy para que les guste a todos y nadie coma lo que no puede». Hoy es la app; despensa, restos, gasto y tickets pasan a opcionales con interruptor en Ajustes (apagarlos no borra datos ni deja la app incompleta) y quedan congelados hasta validar con familias.
+- Lenguaje de seguridad siempre condicionado («según lo que has apuntado», «sin alérgenos apuntados en los ingredientes de esta receta») con la fuente oficial (AESAN) junto al aviso.
+
+### Añadido
+
+- Arranque en frío: tercer paso de bienvenida con doce tarjetas rápidas por familia («en casa sí / no gusta / ni probarlo») y aviso de primeras ideas de serie muy probadas.
+- Pantalla «Lo que ha aprendido de tu familia»: gustos por plato e ingrediente, visibles y editables.
+- Recordatorio amable de copia si pasa un mes sin exportar la copia completa (familia, recetas, historial y gustos en un fichero).
+
+### Corregido
+
+- Alérgenos de serie: sulfitos en los platos con vinagre y pescado en los arroces y la fideuá con caldo de pescado. Una prueba comprueba ahora que los alérgenos declarados cubren los que delatan los ingredientes.
+
+### Añadido
+
+- Monorepo con workspace de Dart: paquete `nucleo` (Dart puro) y app Flutter para Android e iOS.
+- Tema claro y oscuro con la paleta de la marca; por defecto sigue al sistema y se puede fijar en Ajustes.
+- Navegación con barra inferior: Hoy, Recetario, Despensa, Comensales e Historial.
+- Momento del día con corte a las 17:00 y reloj inyectable.
+- Núcleo de dominio: comensales con alergias y dietas estrictas o flexibles, días especiales, recetas, ingredientes base con sinónimos, gustos por receta y por ingrediente, y registro de comidas.
+- Motor de propuestas (R1–R5): filtros duros, puntuación con pesos configurables, tres propuestas de grupos distintos y sus motivos.
+- Casos de uso `PedirPropuestas`, `RegistrarComida` (con dieta estricta solo se cambia por recetas que la cumplan), `GuardarReceta`, `GuardarComensal` y `Valorar`.
+- Persistencia local SQLite con drift (paquete `datos`): 15 tablas con claves foráneas, restricciones e índices, repositorios que implementan los puertos del núcleo y volcado del esquema v1.
+- Recetario inicial de 124 platos caseros (64 nuevos en la versión 2 de la semilla, con temporada sugerida) y catálogo de ingredientes base; las dietas de cada plato se deducen de sus alérgenos y de si lleva carne o cerdo.
+- La app abre la base al arrancar, siembra el recetario la primera vez y recuerda el tema elegido.
+- Primer uso: alta de quienes comen y sus alergias en dos pasos.
+- Hoy: momento, quién come (con aviso de alergias), tiempo disponible y lo comido esta semana.
+- Propuestas: tres platos con sus motivos, «Otras tres» sin repetir, «Hacemos esta» apunta la comida y abre la receta con opción de deshacer.
+- Ficha de receta: cabecera con tiempo, número de pasos, alérgenos y dietas; opinión de quienes comen hoy; ingredientes con la cantidad destacada y tachables; pasos con temporizador e ingredientes deducidos del texto; apuntar la comida desde la ficha.
+- Modo cocina: un paso por pantalla en tema oscuro, temporizador, lectura en voz alta con la voz del dispositivo, pantalla siempre encendida y cierre con valoración y apunte.
+- Recetario con búsqueda sin tildes y filtro por tipo de plato; alta, edición y archivo de recetas propias.
+- Valoración de cada receta por comensal («le gusta» / «no le gusta»).
+- Comensales: alergias, dietas estrictas o flexibles (libres los fines de semana si se marca), gustos opcionales por ingrediente y baja sin perder el historial.
+- Hoy permite marcar la comida como día especial cuando alguien sigue una dieta flexible.
+- Historial de los últimos 60 días agrupado por día.
+- Importar recetas por enlace (schema.org Recipe en JSON-LD): pegando el enlace o, en Android, compartiéndolo desde el navegador; se revisa en el formulario antes de guardar y no se duplican enlaces ya importados.
+- Importador universal: lee recetas de un texto pegado, un enlace (con schema.org o sin él), un PDF (con capa de texto o escaneado), fotos de un libro o una libreta y ficheros de texto o HTML; en Android también desde «Compartir». Separa varias recetas de un mismo documento, descarta lo que no es receta (prólogos, cabeceras, pies de página), une líneas partidas, reconoce títulos por tamaño de letra y páginas a dos columnas, y sugiere tipo de plato, alérgenos y dietas.
+- El importador reconoce también blogs (quita migas de pan, autor, botones de compartir, comentarios y recetas relacionadas, y recorta coletillas del título), fotos de libro con OCR (corrige «l cebolla» → «1 cebolla», ignora cabeceras con número de página y une títulos partidos en dos líneas), ingredientes escritos en una sola línea, apartados como «Para la masa:» y párrafos con varias instrucciones; los trucos pasan a la nota de la casa y se sugiere la temporada.
+- Revisión en lote de lo importado: confianza y dudas de cada receta, aviso si ya existe una parecida, corrección en el formulario y guardado de varias a la vez.
+- Lectura de texto en fotos y PDF escaneados con ML Kit en el propio móvil, sin conexión.
+- Esquema v2 de la base (migración desde v1 probada con `SchemaVerifier`): foto, nota de la casa, temporada y versión de cada receta; etiquetas libres; despensa.
+- Recetas con foto (cámara o galería), nota de la casa, temporada y etiquetas con sugerencias de las ya usadas; «Hacer una versión» crea una receta enlazada a la original.
+- Las recetas importadas guardan la foto de la fuente (imagen de la web o foto del PDF) cuando se puede obtener; si no, se guardan sin foto.
+- La copia en JSON incluye las fotos propias; al arrancar se recogen las fotos que ya no usa ninguna receta.
+- Recetario con tarjetas: foto, última vez que se hizo, a quién gusta y a quién no, quién no puede comerla (alergia o dieta estricta) y qué falta en casa. Búsqueda por nombre o por varios ingredientes («calabacín, huevo»), filtros rápidos combinables (aptas para todos, gustan a todos, hace tiempo, rápidas, con lo que hay) y orden.
+- Al actualizar la app, el recetario de serie se pone al día sin tocar lo del usuario: añade los platos e ingredientes nuevos y completa foto y temporada de los platos de serie.
+- Herramienta y flujo manual de GitHub Actions para descargar fotos con licencia libre de Wikimedia Commons para el recetario inicial, con créditos (autor y licencia) visibles en la ficha y hoja de revisión.
+- Despensa probable: se marca una vez lo que siempre hay; la compra se apunta escrita o dictada, o leyendo el ticket con la cámara; una pregunta al día sobre el ingrediente que más recetas desbloquea; lo cocinado pasa a «puede que quede» y cada ingrediente pierde certeza según lo que suele durar.
+- Ajustes: avisos automáticos de comida y cena con hora configurable, avisos diarios con nombre (p. ej. «Merienda 18:00»), exportar y restaurar una copia en JSON, borrar todos los datos y licencias.
+- Copia automática del sistema activada en Android (`allowBackup`).
+- Recetario: filtros también por tiempo máximo y por momento (comida o cena).
+- Ficha de receta: ingredientes ajustados a cuántos comen, con selector de raciones, y la pantalla no se apaga mientras está abierta.
+- Propuestas: lista plegable con cuántos platos se descartaron y por qué.
+- Ajustes: días antes de repetir un plato y un tipo de plato (0 a 30, por defecto 7 y 2), con ejemplo.
+- Dietas programables con fecha de inicio y de fin; fuera de esas fechas no cuentan.
+- Historial: borrar una comida con opción de deshacer.
+- Hoy marca por defecto a quienes comieron la última vez en ese momento.
+- CI con formato, análisis estricto, pruebas, cobertura mínima del núcleo y de datos, comprobación del código generado y compilación Android e iOS.

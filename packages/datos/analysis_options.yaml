@@ -1,0 +1,9 @@
+include:
+  - package:lints/recommended.yaml
+  - ../../analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    # Esquemas generados por drift_dev para probar migraciones.
+    - "test/drift/**"
