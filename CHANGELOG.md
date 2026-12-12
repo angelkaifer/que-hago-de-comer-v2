@@ -14,6 +14,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Arranque en frío: tercer paso de bienvenida con doce tarjetas rápidas por familia («en casa sí / no gusta / ni probarlo») y aviso de primeras ideas de serie muy probadas.
 - Pantalla «Lo que ha aprendido de tu familia»: gustos por plato e ingrediente, visibles y editables.
 - Recordatorio amable de copia si pasa un mes sin exportar la copia completa (familia, recetas, historial y gustos en un fichero).
+- Integración continua en GitHub: formato, análisis y pruebas en cada push a main, con el APK de Android como artefacto descargable.
 
 ### Corregido
 
