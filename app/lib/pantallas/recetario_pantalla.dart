@@ -31,6 +31,9 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
   Estilo? _estilo;
   Tecnica? _tecnica;
   Formato? _formato;
+  Cultura? _cultura;
+  Coste? _coste;
+  bool _desayuno = false;
   final Set<FiltroRecetario> _filtros = {};
   OrdenRecetario _orden = OrdenRecetario.alfabetico;
   bool _ascendente = OrdenRecetario.alfabetico.ascendentePorDefecto;
@@ -58,6 +61,9 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
       (_estilo == null || r.estilo == _estilo) &&
       (_tecnica == null || r.tecnica == _tecnica) &&
       (_formato == null || r.formato == _formato) &&
+      (_cultura == null || r.cultura == _cultura) &&
+      (_coste == null || r.coste == _coste) &&
+      (!_desayuno || r.aptaDesayuno) &&
       (normalizar(r.titulo).contains(normalizar(_texto.trim())) ||
           porIngredientes.contains(r.id));
 
@@ -104,7 +110,7 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
   /// para no llenar la fila.
   Widget _masFiltros(BuildContext context) {
     final textos = Textos.of(context);
-    final activos = [_tecnica, _formato].whereType<Object>().length;
+    final activos = [_tecnica, _formato, _coste].whereType<Object>().length;
     return ActionChip(
       avatar: const Icon(Icons.tune, size: 18),
       label: Text(
@@ -165,6 +171,13 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
                       _formato,
                       (f) => f.etiqueta,
                       (f) => _formato = f,
+                    ),
+                    fila<Coste>(
+                      textos.filtroCoste,
+                      Coste.values,
+                      _coste,
+                      (c) => c.etiqueta,
+                      (c) => _coste = c,
                     ),
                     Align(
                       alignment: Alignment.centerRight,
@@ -389,15 +402,28 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
                       elegido: _minutos,
                       elegir: (m) => _minutos = m,
                     ),
-                    _desplegable<Momento>(
+                    _desplegable<Object>(
                       encabezado: textos.filtroMomento,
                       opciones: [
                         (null, textos.cualquierMomento),
                         (Momento.comida, textos.momentoComida),
                         (Momento.cena, textos.momentoCena),
+                        ('desayuno', textos.momentoDesayuno),
                       ],
-                      elegido: _momento,
-                      elegir: (m) => _momento = m,
+                      elegido: _desayuno ? 'desayuno' : _momento,
+                      elegir: (m) {
+                        _desayuno = m == 'desayuno';
+                        _momento = m is Momento ? m : null;
+                      },
+                    ),
+                    _desplegable<Cultura>(
+                      encabezado: textos.filtroCultura,
+                      opciones: [
+                        (null, textos.todos),
+                        for (final c in Cultura.values) (c, c.etiqueta),
+                      ],
+                      elegido: _cultura,
+                      elegir: (c) => _cultura = c,
                     ),
                     _masFiltros(context),
                   ],

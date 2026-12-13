@@ -177,6 +177,9 @@ class RepositorioRecetasSql implements RepositorioRecetas {
           estilo: f.estilo,
           tecnica: f.tecnica,
           formato: f.formato,
+          cultura: f.cultura,
+          coste: f.coste,
+          aptaDesayuno: f.aptaDesayuno,
           guion: f.guion == null ? null : GuionReceta.desdeTexto(f.guion!),
           etiquetas: {
             for (final e in etiquetas)
@@ -225,6 +228,9 @@ class RepositorioRecetasSql implements RepositorioRecetas {
       estilo: Value(receta.estilo),
       tecnica: Value(receta.tecnica),
       formato: Value(receta.formato),
+      cultura: Value(receta.cultura),
+      coste: Value(receta.coste),
+      aptaDesayuno: Value(receta.aptaDesayuno),
       guion: Value(receta.guion?.aTexto()),
       actualizadaEn: Value(marca),
     );

@@ -224,9 +224,20 @@ void main() {
     test(
       'todas las recetas de serie tienen estilo, técnica y formato',
       () async {
-        expect(facetasSemilla.keys.toSet(), {
-          for (final s in recetasSemilla) s.titulo,
-        });
+        // Las anteriores traen sus facetas en el mapa; las de la
+        // ampliación las declaran en la propia receta de la semilla.
+        expect(
+          facetasSemilla.keys.toSet(),
+          isNot(contains('Arepas de queso colombianas')),
+        );
+        for (final s in recetasSemilla) {
+          expect(
+            facetasSemilla.containsKey(s.titulo) ||
+                (s.estilo != null && s.tecnica != null && s.formato != null),
+            isTrue,
+            reason: s.titulo,
+          );
+        }
         await sembrar(db, _marcaFija);
         final todas = await recetas.todas();
         expect(todas.where((r) => r.estilo == null), isEmpty);

@@ -12,10 +12,16 @@ void main() {
   final porTitulo = {for (final s in recetasSemilla) s.titulo: s};
 
   test('todas las recetas de la semilla tienen guion por fases', () {
+    // Las anteriores, guion escrito por fases; las de la ampliación,
+    // guion de una fase con sus pasos claros al sembrar.
     expect([
       for (final s in recetasSemilla)
-        if (!guionesSemilla.containsKey(s.titulo)) s.titulo,
+        if (s.bloques.isEmpty && !guionesSemilla.containsKey(s.titulo))
+          s.titulo,
     ], isEmpty);
+    for (final s in recetasSemilla) {
+      expect(recetaDeSemilla(s, const []).guion, isNotNull, reason: s.titulo);
+    }
   });
 
   test('cada guion corresponde a una receta de la semilla', () {

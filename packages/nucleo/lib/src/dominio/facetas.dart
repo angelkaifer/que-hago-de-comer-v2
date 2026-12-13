@@ -97,6 +97,92 @@ enum Formato {
   final String etiqueta;
 }
 
+/// Cultura de la que viene el plato, para filtrar el recetario por la
+/// cocina de casa de cada familia.
+enum Cultura {
+  /// Cocina de España.
+  espana('España'),
+
+  /// Cocina de Colombia.
+  colombia('Colombia'),
+
+  /// Cocina de Venezuela.
+  venezuela('Venezuela'),
+
+  /// Cocina de Ecuador.
+  ecuador('Ecuador'),
+
+  /// Cocina de Perú.
+  peru('Perú'),
+
+  /// Cocina de Cuba.
+  cuba('Cuba'),
+
+  /// Cocina de República Dominicana.
+  republicaDominicana('Rep. Dominicana'),
+
+  /// Cocina de México.
+  mexico('México'),
+
+  /// Cocina de Argentina.
+  argentina('Argentina'),
+
+  /// Cocina de Chile.
+  chile('Chile'),
+
+  /// Cocina de Bolivia.
+  bolivia('Bolivia'),
+
+  /// Cocina de Marruecos.
+  marroqui('Marruecos'),
+
+  /// Cocina de Italia.
+  italia('Italia'),
+
+  /// Cocina mediterránea en general.
+  mediterranea('Mediterránea'),
+
+  /// Cocinas de otros países.
+  internacional('Internacional');
+
+  const Cultura(this.etiqueta);
+
+  /// Texto para mostrar.
+  final String etiqueta;
+
+  /// Culturas de Hispanoamérica.
+  static const hispanoamerica = {
+    Cultura.colombia,
+    Cultura.venezuela,
+    Cultura.ecuador,
+    Cultura.peru,
+    Cultura.cuba,
+    Cultura.republicaDominicana,
+    Cultura.mexico,
+    Cultura.argentina,
+    Cultura.chile,
+    Cultura.bolivia,
+  };
+}
+
+/// Coste aproximado de los ingredientes de un plato, en tres niveles y
+/// sin cifras: los precios cambian por tienda y por semana.
+enum Coste {
+  /// Despensa barata: legumbre, patata, huevo, conservas.
+  barato('Coste bajo'),
+
+  /// Coste de diario.
+  medio('Coste medio'),
+
+  /// Para cuando apetece gastar más: pescado, marisco, asados.
+  caro('Coste alto');
+
+  const Coste(this.etiqueta);
+
+  /// Texto para mostrar.
+  final String etiqueta;
+}
+
 /// Las tres facetas de un plato.
 typedef Facetas = ({Estilo? estilo, Tecnica? tecnica, Formato? formato});
 

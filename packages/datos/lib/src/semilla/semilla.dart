@@ -9,7 +9,7 @@ import 'ingredientes.dart';
 import 'recetas.dart';
 
 /// Versión del recetario inicial; súbela al cambiar la semilla.
-const versionSemilla = 5;
+const versionSemilla = 6;
 
 const _claveVersion = 'version_semilla';
 
@@ -110,7 +110,10 @@ Receta ponerAlDia(Receta ya, Receta nueva, {SemillaReceta? corta}) {
   final sinFacetas =
       ya.estilo == null && nueva.estilo != null ||
       ya.tecnica == null && nueva.tecnica != null ||
-      ya.formato == null && nueva.formato != null;
+      ya.formato == null && nueva.formato != null ||
+      ya.cultura == null && nueva.cultura != null ||
+      ya.coste == null && nueva.coste != null ||
+      !ya.aptaDesayuno && nueva.aptaDesayuno;
   final aGuion =
       ya.guion == null &&
       nueva.guion != null &&
@@ -132,6 +135,9 @@ Receta ponerAlDia(Receta ya, Receta nueva, {SemillaReceta? corta}) {
     estilo: ya.estilo ?? nueva.estilo,
     tecnica: ya.tecnica ?? nueva.tecnica,
     formato: ya.formato ?? nueva.formato,
+    cultura: ya.cultura ?? nueva.cultura,
+    coste: ya.coste ?? nueva.coste,
+    aptaDesayuno: ya.aptaDesayuno || nueva.aptaDesayuno,
     dietasQueCumple: faltan.isEmpty
         ? ya.dietasQueCumple
         // Sin carne, solo cuentan las dietas que excluyen los alérgenos.
@@ -164,7 +170,23 @@ Receta recetaDeSemilla(
   bool conGuion = true,
 }) {
   final g = conGuion ? guionesSemilla[s.titulo] : null;
-  final guion = g?.aGuion();
+  // Las recetas de la ampliación traen pasos claros con tiempos y
+  // fuegos; su guion es una fase con esos pasos, para que el modo
+  // cocina las lea igual que las demás.
+  final guion =
+      g?.aGuion() ??
+      (conGuion && s.bloques.isNotEmpty
+          ? GuionReceta(
+              fases: [
+                FaseGuion(
+                  titulo: 'A cocinar',
+                  tiempo: '${s.minutos} min',
+                  resumen: s.pasos.first,
+                  pasos: [for (final paso in s.pasos) PasoGuiado(accion: paso)],
+                ),
+              ],
+            )
+          : null);
   final lineas = g?.ingredientes ?? s.ingredientes;
   final alergenos = {for (final a in s.alergenos) Alergeno.values.byName(a)};
   if (!const {'cc', 'c', 'n'}.contains(s.momentos)) {
@@ -195,9 +217,18 @@ Receta recetaDeSemilla(
     guion: guion,
     temporada: temporadaSugerida(s.titulo, s.ingredientes),
     foto: fotoSemilla(s.titulo),
-    estilo: facetasSemilla[s.titulo]?.$1,
-    tecnica: facetasSemilla[s.titulo]?.$2,
-    formato: facetasSemilla[s.titulo]?.$3,
+    estilo: s.estilo == null
+        ? facetasSemilla[s.titulo]?.$1
+        : Estilo.values.byName(s.estilo!),
+    tecnica: s.tecnica == null
+        ? facetasSemilla[s.titulo]?.$2
+        : Tecnica.values.byName(s.tecnica!),
+    formato: s.formato == null
+        ? facetasSemilla[s.titulo]?.$3
+        : Formato.values.byName(s.formato!),
+    cultura: Cultura.values.byName(_culturaAnterior[s.titulo] ?? s.cultura),
+    coste: Coste.values.byName(_costeAnterior[s.titulo] ?? s.coste),
+    aptaDesayuno: s.aptaDesayuno,
   );
 }
 
@@ -228,3 +259,67 @@ Set<TipoDieta> dietasDeducidas(Set<Alergeno> alergenos, String carne) {
     if (!alergenos.contains(Alergeno.lacteos)) TipoDieta.sinLactosa,
   };
 }
+
+/// Cultura de las recetas de serie anteriores a la ampliación, cuando no
+/// es la española por defecto.
+const _culturaAnterior = <String, String>{
+  'Fajitas de pollo': 'mexico',
+  'Cuscús con verduras': 'marroqui',
+  'Hummus con crudités': 'mediterranea',
+  'Falafel con salsa de yogur': 'mediterranea',
+  'Wok de verduras y tofu': 'internacional',
+  'Tofu salteado con brócoli': 'internacional',
+  'Arroz tres delicias': 'internacional',
+  'Risotto de champiñones': 'italia',
+  'Pizza casera de verduras': 'italia',
+  'Lasaña de carne': 'italia',
+  'Macarrones con tomate': 'italia',
+  'Espaguetis a la boloñesa': 'italia',
+  'Espaguetis carbonara': 'italia',
+  'Pasta con verduras': 'italia',
+  'Macarrones gratinados con atún': 'italia',
+  'Macarrones con chorizo': 'italia',
+  'Espaguetis con almejas': 'italia',
+  'Ensalada de pasta': 'italia',
+  'Tallarines con gambas y ajo': 'italia',
+  'Pasta al pesto': 'italia',
+  'Canelones de pollo': 'italia',
+  'Quiche de verduras': 'internacional',
+  'Vichyssoise': 'internacional',
+  'Pavo al curry con arroz': 'internacional',
+};
+
+/// Coste de las recetas de serie anteriores a la ampliación, cuando no
+/// es el medio por defecto.
+const _costeAnterior = <String, String>{
+  'Lentejas estofadas': 'barato',
+  'Garbanzos con espinacas': 'barato',
+  'Alubias blancas con verduras': 'barato',
+  'Judías pintas con arroz': 'barato',
+  'Potaje de garbanzos con calabaza': 'barato',
+  'Alubias rojas con verduras': 'barato',
+  'Ensalada de lentejas': 'barato',
+  'Ensalada de garbanzos': 'barato',
+  'Hummus con crudités': 'barato',
+  'Macarrones con tomate': 'barato',
+  'Pasta con verduras': 'barato',
+  'Tortilla de patatas': 'barato',
+  'Sopa castellana': 'barato',
+  'Crema de verduras': 'barato',
+  'Judías verdes con patata': 'barato',
+  'Repollo rehogado con patatas': 'barato',
+  'Arroz con verduras y huevo': 'barato',
+  'Ensalada de arroz': 'barato',
+  'Huevos rellenos': 'barato',
+  'Cordero asado': 'caro',
+  'Pulpo a la gallega': 'caro',
+  'Rape en salsa marinera': 'caro',
+  'Arroz caldoso de marisco': 'caro',
+  'Garbanzos con langostinos': 'caro',
+  'Salmón al horno con verduras': 'caro',
+  'Salmón a la plancha con ensalada': 'caro',
+  'Dorada a la espalda': 'caro',
+  'Carrillada en salsa': 'caro',
+  'Cocido madrileño': 'caro',
+  'Fabada asturiana': 'caro',
+};

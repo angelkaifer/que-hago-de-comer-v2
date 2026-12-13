@@ -548,6 +548,12 @@ class _Cabecera extends StatelessWidget {
                 etiqueta(textos.sinAlergenos, aviso: false),
               if (receta.estilo case final e?)
                 etiqueta(e.etiqueta, aviso: false),
+              if (receta.cultura case final c?)
+                etiqueta(c.etiqueta, aviso: false),
+              if (receta.coste case final c?)
+                etiqueta(c.etiqueta, aviso: false),
+              if (receta.aptaDesayuno)
+                etiqueta(textos.momentoDesayuno, aviso: false),
               for (final d in TipoDieta.values)
                 if (receta.dietasQueCumple.contains(d))
                   etiqueta(d.etiqueta, aviso: false),
@@ -810,6 +816,24 @@ class _Ingredientes extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (receta.cultura == Cultura.marroqui) ...[
+                    Text(
+                      Textos.of(context).notaHalal,
+                      style: tema.textTheme.bodySmall?.copyWith(
+                        color: colores.textoSecundario,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                  ],
+                  if (receta.dietasQueCumple.contains(TipoDieta.sinGluten)) ...[
+                    Text(
+                      Textos.of(context).notaSinGlutenCruzada,
+                      style: tema.textTheme.bodySmall?.copyWith(
+                        color: colores.textoSecundario,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                  ],
                   Text(
                     Textos.of(context).avisoAlergenos,
                     style: tema.textTheme.bodySmall?.copyWith(

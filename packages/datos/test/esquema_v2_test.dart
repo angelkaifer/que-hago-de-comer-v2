@@ -25,7 +25,7 @@ void main() {
         "'propia', 1, 0, 'x', 'x')",
       );
       final db = BaseDatos(esquema.newConnection());
-      await verificador.migrateAndValidate(db, 8);
+      await verificador.migrateAndValidate(db, 9);
       final r = (await RepositorioRecetasSql(db, _marca).todas()).single;
       expect(r.titulo, 'Lentejas');
       expect(r.temporada, Temporada.todoElAno);
@@ -46,7 +46,7 @@ void main() {
       "4, 'propia', 1, 0, 'frio', 'x', 'x')",
     );
     final db = BaseDatos(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 8);
+    await verificador.migrateAndValidate(db, 9);
     final r = (await RepositorioRecetasSql(db, _marca).todas()).single;
     expect(r.temporada, Temporada.frio);
     expect(r.estilo, isNull);
@@ -79,7 +79,7 @@ void main() {
         "4, 'propia', 1, 0, 'frio', 'x', 'x')",
       );
     final db = BaseDatos(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 8);
+    await verificador.migrateAndValidate(db, 9);
     final recetas = RepositorioRecetasSql(db, _marca);
     final r = (await recetas.todas()).single;
     expect(r.guion, isNull);
@@ -112,7 +112,7 @@ void main() {
       "4, 'propia', 1, 0, 'frio', 'x', 'x')",
     );
     final db = BaseDatos(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 8);
+    await verificador.migrateAndValidate(db, 9);
     final restos = RepositorioRestosSql(db);
     expect(await restos.todos(), isEmpty);
     final receta = (await RepositorioRecetasSql(db, _marca).todas()).single;
@@ -151,7 +151,7 @@ void main() {
       "VALUES ('leche', '', 0)",
     );
     final db = BaseDatos(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 8);
+    await verificador.migrateAndValidate(db, 9);
     final compras = RepositorioComprasSql(db);
     final hoy = Dia(2026, 12, 10);
     final catalogo = await RepositorioRecetasSql(db, _marca).ingredientesBase();
@@ -203,7 +203,7 @@ void main() {
         "'2026-12-11', 0, 'pendiente')",
       );
     final db = BaseDatos(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 8);
+    await verificador.migrateAndValidate(db, 9);
     final restos = RepositorioRestosSql(db);
     final antiguo = (await restos.todos()).single;
     expect(antiguo.comidoEn, isNull);
@@ -222,7 +222,7 @@ void main() {
     final verificador = SchemaVerifier(GeneratedHelper());
     final esquema = await verificador.schemaAt(6);
     final db = BaseDatos(esquema.newConnection());
-    await verificador.migrateAndValidate(db, 8);
+    await verificador.migrateAndValidate(db, 9);
     final hoy = Dia(2026, 12, 10);
     final c = await RepositorioComensalesSql(
       db,

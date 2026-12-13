@@ -35,6 +35,9 @@ class Receta {
   ///   formato: papel en la comida (único, primero…), o null.
   ///   guion: pasos estructurados por fases para leer por niveles, o null
   ///     si la receta solo tiene pasos en texto.
+  ///   cultura: cocina de la que viene el plato, o null si no se sabe.
+  ///   coste: coste aproximado de los ingredientes, o null.
+  ///   aptaDesayuno: sirve también para desayuno o merienda.
   ///
   /// Throws:
   ///   ErrorDominio: si algún dato no es válido.
@@ -63,6 +66,9 @@ class Receta {
     this.tecnica,
     this.formato,
     this.guion,
+    this.cultura,
+    this.coste,
+    this.aptaDesayuno = false,
   }) : titulo = textoObligatorio(titulo, 'El título'),
        nota = (nota ?? '').trim().isEmpty ? null : nota!.trim(),
        etiquetas = Set.unmodifiable(
@@ -151,6 +157,15 @@ class Receta {
   /// Pasos estructurados por fases, para leerlos por nivel de cocina.
   final GuionReceta? guion;
 
+  /// Cocina de la que viene el plato, o null si no se sabe.
+  final Cultura? cultura;
+
+  /// Coste aproximado de los ingredientes, o null si no se sabe.
+  final Coste? coste;
+
+  /// Sirve también para desayuno o merienda.
+  final bool aptaDesayuno;
+
   /// Ingredientes base reconocidos en la receta.
   Set<int> get bases =>
       ingredientes.map((i) => i.baseId).whereType<int>().toSet();
@@ -182,6 +197,9 @@ class Receta {
     int? minutos,
     GuionReceta? guion,
     bool sinGuion = false,
+    Cultura? cultura,
+    Coste? coste,
+    bool? aptaDesayuno,
   }) => Receta(
     id: id ?? this.id,
     titulo: titulo ?? this.titulo,
@@ -207,6 +225,9 @@ class Receta {
     tecnica: tecnica ?? this.tecnica,
     formato: formato ?? this.formato,
     guion: sinGuion ? null : guion ?? this.guion,
+    cultura: cultura ?? this.cultura,
+    coste: coste ?? this.coste,
+    aptaDesayuno: aptaDesayuno ?? this.aptaDesayuno,
   );
 
   /// Completa las facetas que falten (estilo, técnica, formato) con lo que
@@ -261,6 +282,9 @@ class Receta {
     tecnica: tecnica,
     formato: formato,
     guion: guion,
+    cultura: cultura,
+    coste: coste,
+    aptaDesayuno: aptaDesayuno,
   );
 }
 

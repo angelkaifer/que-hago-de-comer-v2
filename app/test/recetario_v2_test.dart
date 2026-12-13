@@ -218,4 +218,23 @@ void main() {
     await tocar(tester, find.text('Ingredientes'));
     expect(find.text('Con lo que hay en casa'), findsNothing);
   });
+
+  testWidgets('ampliación: cultura, coste y desayuno en la ficha', (
+    tester,
+  ) async {
+    await abrir(tester, hoy, comensales: familia);
+    await tocar(tester, find.text('Recetario'));
+    await tester.enterText(find.byType(TextField), 'arepas de queso');
+    await asentar(tester);
+    await tocar(tester, find.text('Arepas de queso colombianas'));
+    expect(find.text('Colombia'), findsOneWidget);
+    expect(find.text('Coste bajo'), findsOneWidget);
+    expect(find.text('Desayuno o merienda'), findsOneWidget);
+    // Lenguaje condicionado también en sin gluten.
+    await buscar(
+      tester,
+      find.textContaining('Sin gluten según los ingredientes'),
+    );
+    expect(find.textContaining('contaminación cruzada'), findsOneWidget);
+  });
 }

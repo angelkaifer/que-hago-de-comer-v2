@@ -43,7 +43,7 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos(super.e);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -111,6 +111,12 @@ class BaseDatos extends _$BaseDatos {
       // ya crean la tabla con la columna).
       if (desde >= 5 && desde < 8) {
         await m.addColumn(restos, restos.comidoEn);
+      }
+      if (desde < 9) {
+        // Cultura, coste aproximado y desayuno/merienda del recetario.
+        await m.addColumn(recetas, recetas.cultura);
+        await m.addColumn(recetas, recetas.coste);
+        await m.addColumn(recetas, recetas.aptaDesayuno);
       }
     },
     beforeOpen: (detalles) async {

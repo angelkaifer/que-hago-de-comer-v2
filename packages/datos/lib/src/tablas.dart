@@ -103,6 +103,15 @@ class Recetas extends Table {
 
   /// Guion por fases en JSON compacto (esquema 4).
   TextColumn get guion => text().nullable()();
+
+  /// Cultura del plato (esquema 9).
+  TextColumn get cultura => textEnum<Cultura>().nullable()();
+
+  /// Coste aproximado (esquema 9).
+  TextColumn get coste => textEnum<Coste>().nullable()();
+
+  /// Sirve también para desayuno o merienda (esquema 9).
+  BoolColumn get aptaDesayuno => boolean().withDefault(const Constant(false))();
   TextColumn get creadaEn => text()();
   TextColumn get actualizadaEn => text()();
 

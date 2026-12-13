@@ -3,12 +3,16 @@
 // Cada receta declara sus alérgenos y si lleva carne o cerdo; las dietas que
 // cumple se deducen de ahí al sembrar (ver `semilla.dart`).
 
+import 'recetas_espana.dart';
+import 'recetas_hispanoamerica.dart';
 import 'recetas_mas.dart';
 
 /// Recetario inicial completo, por versiones de la semilla.
 const recetasSemilla = <SemillaReceta>[
   ...recetasSemillaV1,
   ...recetasSemillaV2,
+  ...recetasEspana,
+  ...recetasHispanoamerica,
 ];
 
 /// Receta de la semilla.
@@ -23,6 +27,13 @@ class SemillaReceta {
     this.ingredientes,
     this.pasos, {
     this.raciones = 4,
+    this.cultura = 'espana',
+    this.coste = 'medio',
+    this.bloques = const [],
+    this.aptaDesayuno = false,
+    this.estilo,
+    this.tecnica,
+    this.formato,
   });
 
   final String titulo;
@@ -42,6 +53,26 @@ class SemillaReceta {
   final List<String> ingredientes;
   final List<String> pasos;
   final int raciones;
+
+  /// Nombre de un valor de `Cultura`.
+  final String cultura;
+
+  /// Nombre de un valor de `Coste`: `barato`, `medio` o `caro`.
+  final String coste;
+
+  /// Bloques de la ampliación que cubre: `espana`, `hispanoamerica`,
+  /// `marroqui`, `vegetal`, `sinGluten`, `rapida`, `desayuno` o
+  /// `celebracion`. Una receta puede cubrir varios (solapes naturales).
+  final List<String> bloques;
+
+  /// Sirve también para desayuno o merienda.
+  final bool aptaDesayuno;
+
+  /// Nombres de valores de `Estilo`, `Tecnica` y `Formato`; si faltan se
+  /// buscan en el mapa de facetas de las recetas anteriores.
+  final String? estilo;
+  final String? tecnica;
+  final String? formato;
 }
 
 const recetasSemillaV1 = <SemillaReceta>[
