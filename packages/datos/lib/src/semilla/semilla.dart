@@ -9,7 +9,7 @@ import 'ingredientes.dart';
 import 'recetas.dart';
 
 /// Versión del recetario inicial; súbela al cambiar la semilla.
-const versionSemilla = 6;
+const versionSemilla = 7;
 
 const _claveVersion = 'version_semilla';
 
@@ -175,7 +175,7 @@ Receta recetaDeSemilla(
   // cocina las lea igual que las demás.
   final guion =
       g?.aGuion() ??
-      (conGuion && s.bloques.isNotEmpty
+      (conGuion && s.estilo != null
           ? GuionReceta(
               fases: [
                 FaseGuion(
@@ -205,7 +205,13 @@ Receta recetaDeSemilla(
     aptaCena: s.momentos != 'c',
     origen: OrigenReceta.semilla,
     alergenos: alergenos,
-    dietasQueCumple: dietasDeducidas(alergenos, s.carne),
+    dietasQueCumple: {...dietasDeducidas(alergenos, s.carne)}
+      ..removeWhere(
+        // La miel no es alérgeno, pero rompe la dieta vegana.
+        (d) =>
+            d == TipoDieta.vegana &&
+            lineas.any((l) => normalizar(l).contains(' miel')),
+      ),
     ingredientes: [
       for (final texto in lineas)
         LineaIngrediente(

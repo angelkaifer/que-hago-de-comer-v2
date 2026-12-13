@@ -236,5 +236,22 @@ void main() {
       find.textContaining('Sin gluten según los ingredientes'),
     );
     expect(find.textContaining('contaminación cruzada'), findsOneWidget);
+
+    // Marruecos: sin cerdo y nota halal condicionada.
+    await tocar(tester, find.byType(BackButton));
+    final lista = find.byWidgetPredicate(
+      (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+    );
+    tester.state<ScrollableState>(lista.first).position.jumpTo(0);
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'tajín de pollo');
+    await asentar(tester);
+    await tocar(
+      tester,
+      find.text('Tajín de pollo con limón encurtido y aceitunas'),
+    );
+    expect(find.text('Marruecos'), findsOneWidget);
+    await buscar(tester, find.textContaining('certificación halal'));
+    expect(find.textContaining('Sin cerdo según'), findsOneWidget);
   });
 }

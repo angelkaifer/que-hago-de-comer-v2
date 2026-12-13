@@ -12,10 +12,11 @@ import 'package:test/test.dart';
 
 String _marca() => '2026-12-13T10:00:00.000Z';
 
-/// Recetas de la ampliación: las que declaran bloques.
+/// Recetas de la ampliación: las que declaran estilo en la semilla
+/// (las anteriores lo traen en el mapa de facetas).
 List<SemillaReceta> get _nuevas => [
   for (final s in recetasSemilla)
-    if (s.bloques.isNotEmpty) s,
+    if (s.estilo != null) s,
 ];
 
 int _bloque(String bloque) =>
@@ -30,17 +31,19 @@ void main() {
 
   group('ampliación del recetario', () {
     test('cuotas por bloque, con solapes declarados', () {
-      // Tanda 1: España e Hispanoamérica. El resto de bloques se
-      // completa en la tanda 2 (Marruecos y resto).
-      expect(recetasSemilla, hasLength(274));
-      expect(_nuevas, hasLength(150));
+      // 124 anteriores + 276 nuevas = 400, con solapes entre bloques:
+      // una arepa cuenta en Hispanoamérica y sin gluten, un tajín de
+      // verduras en Marruecos y vegetal.
+      expect(recetasSemilla, hasLength(400));
+      expect(_nuevas, hasLength(276));
       expect(_bloque('espana'), 60);
       expect(_bloque('hispanoamerica'), 90);
-      expect(_bloque('vegetal'), greaterThanOrEqualTo(33));
-      expect(_bloque('sinGluten'), greaterThanOrEqualTo(25));
-      expect(_bloque('rapida'), greaterThanOrEqualTo(18));
-      expect(_bloque('desayuno'), greaterThanOrEqualTo(18));
-      expect(_bloque('celebracion'), greaterThanOrEqualTo(7));
+      expect(_bloque('marroqui'), 50);
+      expect(_bloque('vegetal'), 70);
+      expect(_bloque('sinGluten'), 50);
+      expect(_bloque('rapida'), 40);
+      expect(_bloque('desayuno'), 30);
+      expect(_bloque('celebracion'), 10);
     });
 
     test('sin duplicados y con ingredientes y pasos de verdad', () {
@@ -89,6 +92,10 @@ void main() {
           'argentina',
           'chile',
           'bolivia',
+          'marroqui',
+          'mediterranea',
+          'italia',
+          'internacional',
         ]),
       );
     });
@@ -147,8 +154,12 @@ void main() {
         if (s.carne == 'cerdo') {
           expect(llevaCerdo, isTrue, reason: s.titulo);
         }
-        if (_dietas(s).contains(TipoDieta.vegana)) {
-          expect(texto.contains(' miel'), isFalse, reason: s.titulo);
+        if (texto.contains(' miel')) {
+          expect(
+            recetaDeSemilla(s, const []).dietasQueCumple,
+            isNot(contains(TipoDieta.vegana)),
+            reason: s.titulo,
+          );
         }
       }
     });
@@ -161,9 +172,16 @@ void main() {
       expect(todas, hasLength(recetasSemilla.length));
       expect(todas.every((r) => r.cultura != null), isTrue);
       expect(todas.every((r) => r.coste != null), isTrue);
+      expect(todas.where((r) => r.aptaDesayuno), hasLength(30));
       expect(
-        todas.where((r) => r.aptaDesayuno).length,
-        greaterThanOrEqualTo(18),
+        todas.where((r) => r.cultura == Cultura.marroqui),
+        hasLength(51), // 50 nuevas y el cuscús anterior.
+      );
+      expect(
+        todas
+            .where((r) => r.cultura == Cultura.marroqui)
+            .every((r) => r.dietasQueCumple.contains(TipoDieta.sinCerdo)),
+        isTrue,
       );
       expect(
         todas.where((r) => Cultura.hispanoamerica.contains(r.cultura)).length,

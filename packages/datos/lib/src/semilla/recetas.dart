@@ -5,7 +5,9 @@
 
 import 'recetas_espana.dart';
 import 'recetas_hispanoamerica.dart';
+import 'recetas_marroqui.dart';
 import 'recetas_mas.dart';
+import 'recetas_otras.dart';
 
 /// Recetario inicial completo, por versiones de la semilla.
 const recetasSemilla = <SemillaReceta>[
@@ -13,6 +15,8 @@ const recetasSemilla = <SemillaReceta>[
   ...recetasSemillaV2,
   ...recetasEspana,
   ...recetasHispanoamerica,
+  ...recetasMarroqui,
+  ...recetasOtras,
 ];
 
 /// Receta de la semilla.

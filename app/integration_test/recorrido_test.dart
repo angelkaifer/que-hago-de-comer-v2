@@ -436,6 +436,24 @@ void main() {
       await tester.tap(find.byType(BackButton));
       await asentar(tester);
 
+      // Ampliación del recetario: variedad nueva sin foto honesta.
+      await tester.enterText(find.byType(TextField).first, 'arepas');
+      await asentar(tester);
+      await capturar(tester, '${prefijo}v06b-recetario-arepas');
+      await tocar(tester, find.text('Arepas de queso colombianas').first);
+      await capturar(tester, '${prefijo}v06c-ficha-arepas');
+      await tester.tap(find.byType(BackButton));
+      await asentar(tester);
+      await tester.enterText(find.byType(TextField).first, 'tajín de pollo');
+      await asentar(tester);
+      await tocar(
+        tester,
+        find.text('Tajín de pollo con limón encurtido y aceitunas').first,
+      );
+      await capturar(tester, '${prefijo}v06d-ficha-tajin');
+      await tester.tap(find.byType(BackButton));
+      await asentar(tester);
+
       await tocar(tester, find.text('Casa'));
       await tocar(tester, find.text('Comensales'));
       await capturar(tester, '${prefijo}v07-comensales');

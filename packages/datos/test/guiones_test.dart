@@ -16,8 +16,7 @@ void main() {
     // guion de una fase con sus pasos claros al sembrar.
     expect([
       for (final s in recetasSemilla)
-        if (s.bloques.isEmpty && !guionesSemilla.containsKey(s.titulo))
-          s.titulo,
+        if (s.estilo == null && !guionesSemilla.containsKey(s.titulo)) s.titulo,
     ], isEmpty);
     for (final s in recetasSemilla) {
       expect(recetaDeSemilla(s, const []).guion, isNotNull, reason: s.titulo);
