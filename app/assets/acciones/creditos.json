@@ -55,6 +55,13 @@
   "titulo": "File:Pot-au-feu - Josselin 3.jpg",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "cortar-cebolla": {
+  "autor": "Sarah5252",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chopping_Welsh_onion_(Allium_fistulosum)_on_a_wooden_cutting_board.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Chopping Welsh onion (Allium fistulosum) on a wooden cutting board.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "cortar-pan": {
   "autor": "Didriks",
   "fuente": "https://www.flickr.com/photos/49889671@N03/6032160775",
@@ -68,6 +75,27 @@
   "licencia": "CC BY 2.0",
   "titulo": "Eww! Raw Chicken",
   "urlLicencia": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "cortar-tomate": {
+  "autor": "Shixart1985",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Delicious_slices_of_cured_meat_alongside_a_fresh_ripe_tomato_on_a_wooden_cutting_board_in_a_cozy_kitchen_setting.jpg",
+  "licencia": "CC BY 2.0",
+  "titulo": "File:Delicious slices of cured meat alongside a fresh ripe tomato on a wooden cutting board in a cozy kitchen setting.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "enharinar-pescado": {
+  "autor": "Ranjith Kumar",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fish_Manchurian.JPG",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Fish Manchurian.JPG",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "escurrir-pasta": {
+  "autor": "Rickjpelleg",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mated_colander_pot_two_views_RJP.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Mated colander pot two views RJP.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "exprimir-limon": {
   "autor": "Leslie Seaton from Seattle, WA, USA",
@@ -89,6 +117,13 @@
   "licencia": "CC BY 2.0",
   "titulo": "Meatballs",
   "urlLicencia": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "freir-cebolla": {
+  "autor": "NeoBatfreak",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sichuan_pepper_chicken_-_air-fried_version_(%E5%B7%9D%E6%A4%92%E9%9B%9E_-_%E6%B0%A3%E7%82%B8%E7%89%88).jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Sichuan pepper chicken - air-fried version (川椒雞 - 氣炸版).jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "freir-huevo": {
   "autor": "Japanexperterna.se",
@@ -160,12 +195,40 @@
   "titulo": "File:CSIRO ScienceImage 2709 Cleaning Vegies in Running Water.jpg",
   "urlLicencia": "https://creativecommons.org/licenses/by/3.0"
  },
+ "marinar-carne": {
+  "autor": "Benreis",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lachs_Bowl_Karches.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Lachs Bowl Karches.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mezclar-ensalada": {
+  "autor": "jeffreyw",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tossed_salad_with_toppings.jpg",
+  "licencia": "CC BY 2.0",
+  "titulo": "File:Tossed salad with toppings.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "montar-nata": {
+  "autor": "Preeti gupte rajesh",
+  "fuente": "https://commons.wikimedia.org/wiki/File:No_Bake_Oreo_Cheesecake.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:No Bake Oreo Cheesecake.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "paella-sarten": {
   "autor": "Ben Sutherland",
   "fuente": "https://www.flickr.com/photos/60179301@N00/16932568089",
   "licencia": "CC BY 2.0",
   "titulo": "Large paella dish cooking at Portobello Market",
   "urlLicencia": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ "pelar-gambas": {
+  "autor": "JIP",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Toast_Skagen_at_Lucy_in_the_Sky.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Toast Skagen at Lucy in the Sky.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "pelar-patatas": {
   "autor": "Codename at Polish Wikipedia",
@@ -223,6 +286,20 @@
   "titulo": "Grated carrot",
   "urlLicencia": "https://creativecommons.org/licenses/by/2.0/"
  },
+ "rebozar-pollo": {
+  "autor": "Thedeafbard",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fried_Chicken_-_Homemade_-_Lucknow_-_Uttar_Pradesh_-_IMG001.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Fried Chicken - Homemade - Lucknow - Uttar Pradesh - IMG001.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "reducir-salsa": {
+  "autor": "stu_spivack",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Kuay-tiew_rad_na.jpg",
+  "licencia": "CC BY-SA 2.0",
+  "titulo": "File:Kuay-tiew rad na.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
  "remover-guiso": {
   "autor": "BobPetUK",
   "fuente": "https://www.flickr.com/photos/22179048@N05/5194572653",
@@ -271,6 +348,20 @@
   "licencia": "CC BY-SA 3.0",
   "titulo": "File:Preparación de omelet argentino con pimentón dulce en sartén antiadherente.jpg",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "tostar-pan": {
+  "autor": "Andy Li",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mushrooms_On_Toast_-_North_Laine_Caf%C3%A9_2025-09-08.jpg",
+  "licencia": "CC0",
+  "titulo": "File:Mushrooms On Toast - North Laine Café 2025-09-08.jpg",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "triturar-sopa": {
+  "autor": "Preeti gupte rajesh",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Heaalthy_Thai_Pumpkin_Soup.jpg",
+  "licencia": "CC BY-SA 4.0",
+  "titulo": "File:Heaalthy Thai Pumpkin Soup.jpg",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "vapor-verduras": {
   "autor": "osseous",
