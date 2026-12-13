@@ -38,8 +38,8 @@
   "apariencia": "Apariencia",
   "temaSistema": "Igual que el móvil",
   "temaSistemaDetalle": "Cambia solo cuando cambias el tema del sistema",
-  "temaOscuro": "Oscuro",
-  "temaClaro": "Claro",
+  "temaOscuro": "Noche en la cocina",
+  "temaClaro": "Clara y directa",
   "empezar": "Empezar",
   "quienCome": "¿Quién come?",
   "cuantoTiempo": "¿Cuánto tiempo tienes?",
@@ -730,7 +730,7 @@
       }
     }
   },
-  "lasComemos": "Las comemos",
+  "lasComemos": "Nos lo comemos",
   "yaNoEstan": "Ya no están",
   "nosLasComimos": "Nos las comimos",
   "lasTiramos": "Las tiramos",
@@ -1694,7 +1694,7 @@
   "tuPerfil": "Tu perfil",
   "tuPerfilDetalle": "Quién cocina, cómo te habla la app, tu cocina, tu tiempo y cómo compras. Cámbialo cuando quieras.",
   "confianzaMovil": "Todo queda en tu móvil. Sin cuentas y sin internet.",
-  "nombreAyuda": "Escribe tu nombre para seguir, o pulsa Saltar y lo hacemos otro día",
+  "nombreAyuda": "Si lo dejas en blanco no pasa nada: pulsa Siguiente y seguimos sin nombre. Puedes ponerlo cuando quieras en Ajustes.",
   "quienMasCome": "¿Quién más come en casa?",
   "quienMasComeDetalle": "Tu familia entera, tú incluido. Solo hace falta el nombre; lo demás lo puedes completar después en Comensales.",
   "alergiasSeguridadTitulo": "Alergias: esto es seguridad",
@@ -1713,5 +1713,57 @@
   "gustosTarjetasDetalle": "Esto es solo gusto: se puede cambiar cuando quieras.",
   "resumenAprendidoLinea": "Si algo no encaja, se corrige en Lo que ha aprendido: manda lo que digas tú.",
   "presupuestoAyuda": "Solo sirve para ajustar las ideas de platos. Puedes cambiarlo cuando quieras.",
-  "fuenteOficialAlergenos": "Los 14 alérgenos de declaración obligatoria en la UE, según la AESAN."
+  "fuenteOficialAlergenos": "Los 14 alérgenos de declaración obligatoria en la UE, según la AESAN.",
+  "bienvenidaTitulo": "¡Hola! Esto es «¿Qué hago de comer?»",
+  "bienvenidaQueHace": "Cada día te propone tres ideas de comida o cena pensadas para tu familia: lo que les gusta, lo que no pueden comer y el tiempo que tienes. Tú eliges una y la app te guía paso a paso mientras cocinas.",
+  "bienvenidaParaQuePerfil": "Para que las ideas acierten desde el primer día, te hacemos unas preguntas cortas: quién cocina, quién come en casa, alergias, gustos y tu cocina. Son dos minutos y puedes cambiarlo todo cuando quieras en Ajustes.",
+  "bienvenidaPrivacidad": "Todo queda en tu móvil. Sin cuentas y sin internet: la app funciona igual en modo avión.",
+  "crearMiPerfil": "Crear mi perfil",
+  "saltarPorAhora": "Saltar por ahora",
+  "salirSinGuardarPregunta": "Vas a salir sin guardar el perfil, ¿seguro? Puedes personalizarlo cuando quieras en Ajustes.",
+  "seguirConPerfil": "Seguir con el perfil",
+  "salirSinGuardar": "Salir sin guardar",
+  "comprasDespensaTitulo": "Despensa y lista de la compra",
+  "comprasDespensaDetalle": "La app aprende lo que suele haber en casa sin que escanees nada: marcas una vez lo que siempre hay, apuntas la compra en un gesto (o le haces una foto al ticket) y lo cocinado se descuenta solo. Con eso, las ideas de cada día aprovechan lo que ya tienes —si hay huevos y patatas, la tortilla sube en la lista— y la lista de la compra sale casi sola. Ejemplo: se acaba el arroz, lo marcas y aparece en la lista antes de que te falte cocinando.",
+  "comprasRestosTitulo": "Restos que sobran",
+  "comprasRestosDetalle": "Cuando sobra comida, la app lo apunta con su plazo: «En la nevera: lentejas, cómelo hoy». Al día siguiente te lo recuerda en Hoy antes de proponerte cocinar otra cosa, te dice según lo apuntado para quién es apto y lleva la cuenta de lo que ahorras comiéndolo en vez de tirarlo. Ejemplo: sobran dos raciones de pollo al horno el domingo y el lunes cenáis sin cocinar.",
+  "comprasSinActivar": "Puedes dejarlos apagados: la app sigue completa sin ellos y encenderlos luego no borra nada. Son una ayuda, no un requisito.",
+  "filtrosDietaNota": "Según los ingredientes apuntados en cada receta. Revisa siempre la etiqueta de cada producto: un ingrediente puede cambiar según la marca.",
+  "nosLoComemos": "Nos lo comemos",
+  "noTengo": "No tengo",
+  "noTengoEditar": "{n, plural, =0{Marcar lo que no tengo} =1{No tengo (1)} other{No tengo ({n})}}",
+  "@noTengoEditar": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "noTengoDetalle": "Marca lo que se ha acabado en casa. La app dejará de darlo por hecho en las ideas y podrá ponerlo en la lista de la compra. Si te equivocas, desmárcalo y vuelve a contar como que hay.",
+  "noTengoMarcados": "{n, plural, =0{Nada marcado como que no tienes} =1{1 cosa marcada como que no tienes} other{{n} cosas marcadas como que no tienes}}",
+  "@noTengoMarcados": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "despensaIdeaTitulo": "¿Y esto para qué sirve? Para las ideas de cada día",
+  "despensaIdeaDetalle": "Con lo que hay en casa, las tres ideas de Hoy se ordenan mejor: suben los platos que puedes hacer sin comprar nada y bajan los que piden ingredientes que no tienes. En el recetario, el filtro «Con lo que hay en casa» enseña solo esos platos, y cada tarjeta dice «Tienes todo» o qué te falta. Ejemplo: si apuntas que hay huevos, patatas y cebolla, la tortilla de patatas te saldrá entre las ideas; si marcas que no tienes huevos, dejará de salir hasta que compres.",
+  "verIdeasConLoQueHay": "Ver las ideas de hoy",
+  "aceptar": "Aceptar",
+  "opinionSinAceptar": "Marca lo que os ha parecido y pulsa Aceptar. Si cierras sin aceptar, no se guarda nada nuevo.",
+  "temaAutomatico": "Automático",
+  "temaAutomaticoDetalle": "Claro de día y «Noche en la cocina» de 20:00 a 07:00, según la hora de tu móvil",
+  "temaOscuroDetalle": "Oscuro, pensado para cocinar por la tarde y de noche",
+  "temaClaroDetalle": "Claro, para el día a día",
+  "cocinarDosPlatos": "Cocinar dos platos a la vez",
+  "cocinarDosPlatosDetalle": "Elige otro plato y la app mezcla los pasos de los dos por horas, para que terminen a la vez.",
+  "anadirOtroPlato": "Añadir otro plato a la vez",
+  "leyendoPaso": "Leyendo el paso…",
+  "lecturaPausada": "Lectura en pausa",
+  "pausarLectura": "Pausar la lectura",
+  "seguirLeyendo": "Seguir leyendo",
+  "miFotoPasoAyuda": "¿Quieres ver cómo te queda a ti? Pon tu foto de este paso: la próxima vez se enseñará aquí, en vez de la de serie.",
+  "sinFotoPasoAyuda": "Este paso no tiene foto de serie acorde. Si quieres, pon la tuya y la verás aquí la próxima vez."
 }

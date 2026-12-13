@@ -13,6 +13,9 @@ import '../l10n/app_localizations.dart';
 /// Perfil de quien cocina, en pasos sencillos al abrir por primera vez
 /// y configurable después desde Ajustes («Tu perfil»).
 ///
+/// 0. Bienvenida (solo la primera vez): qué hace la app y para qué es
+///    el perfil, antes de preguntar nada. Se puede saltar.
+///
 /// 1. Quién cocina: su nombre y cómo quiere que le hable el asistente.
 /// 2. Quién más come en casa: la familia entera, incluido él.
 /// 3. Alergias: esto es seguridad, con confirmación por persona.
@@ -46,6 +49,10 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   /// Respuesta por ingrediente base de las tarjetas rápidas.
   final Map<String, GustoIngrediente> _tarjetas = {};
   int _paso = 1;
+
+  /// Salida ya decidida (guardar, saltar o confirmar): no se vuelve a
+  /// pedir confirmación al cerrar.
+  bool _saliendo = false;
   final _scroll = ScrollController();
   bool _cargado = false;
 
@@ -74,6 +81,7 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
     final comensales = await ref.read(comensalesProvider.future);
     final perfil = await ref.read(perfilProvider.future);
     final modulos = await ref.read(modulosOpcionalesProvider.future);
+    final primeraVez = !await ref.read(bienvenidaHechaProvider.future);
     if (!mounted) return;
     setState(() {
       _existentes = comensales;
@@ -90,6 +98,9 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
       _presupuesto = perfil.presupuesto;
       _despensa = modulos[ModuloOpcional.despensa] ?? true;
       _restos = modulos[ModuloOpcional.restos] ?? true;
+      // La bienvenida solo sale la primera vez; desde Ajustes se entra
+      // directa al perfil, que ya se conoce.
+      if (primeraVez) _paso = 0;
       _cargado = true;
     });
   }
@@ -124,9 +135,8 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  bool get _paso1Listo =>
-      _cocinero.text.trim().isNotEmpty &&
-      (_nombres.isNotEmpty || _cocinero.text.trim().isNotEmpty);
+  // El nombre es opcional: sin nombre se avanza igual y el saludo va
+  // sin nombre hasta que se ponga en Ajustes.
 
   /// Ingredientes de las tarjetas rápidas, por su nombre de catálogo.
   static const _ingredientesTarjeta = [
@@ -205,6 +215,7 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
         );
     ref.invalidate(comensalesProvider);
     await ref.read(bienvenidaHechaProvider.notifier).marcarHecha();
+    _saliendo = true;
     if (mounted) context.pop();
   }
 
@@ -212,7 +223,33 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   Future<void> _saltar() async {
     await ref.read(repositorioAjustesProvider).escribir(clavePerfilHecho, '1');
     await ref.read(bienvenidaHechaProvider.notifier).marcarHecha();
+    _saliendo = true;
     if (mounted) context.pop();
+  }
+
+  /// Salir arriba a la izquierda (o con el botón atrás del móvil) pide
+  /// confirmación en llano: sin guardar, y dónde retomarlo. Si se sale,
+  /// cuenta como saltar: el perfil no se vuelve a abrir solo.
+  Future<void> _confirmarSalir() async {
+    if (_saliendo) return;
+    final textos = Textos.of(context);
+    final salir = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(textos.salirSinGuardarPregunta),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(textos.seguirConPerfil),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(textos.salirSinGuardar),
+          ),
+        ],
+      ),
+    );
+    if (salir == true && mounted) await _saltar();
   }
 
   /// Avanza un paso; en alergias, confirma persona a persona a quien no
@@ -268,59 +305,129 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(textos.bienvenidaPaso(_paso)),
-        actions: [TextButton(onPressed: _saltar, child: Text(textos.saltar))],
-      ),
-      // Atrás y Siguiente siempre visibles, sin bajar hasta el final.
-      bottomNavigationBar: !_cargado
-          ? null
-          : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                child: Row(
-                  children: [
-                    if (_paso > 1)
-                      TextButton(
-                        onPressed: () => _irA(_paso - 1),
-                        child: Text(textos.atras),
-                      ),
-                    const Spacer(),
-                    if (_paso < 7)
-                      FilledButton(
-                        onPressed: _paso == 1 && !_paso1Listo
-                            ? null
-                            : () => _siguiente(textos),
-                        child: Text(textos.siguiente),
-                      )
-                    else
-                      FilledButton(
-                        onPressed: _terminar,
-                        child: Text(textos.guardarPerfil),
-                      ),
-                  ],
+    return PopScope(
+      canPop: _saliendo,
+      onPopInvokedWithResult: (salio, _) {
+        if (!salio) _confirmarSalir();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            tooltip: textos.salirSinGuardar,
+            icon: const Icon(Icons.close),
+            onPressed: _confirmarSalir,
+          ),
+          title: Text(
+            _paso == 0 ? textos.appTitulo : textos.bienvenidaPaso(_paso),
+          ),
+          actions: [
+            if (_paso > 0)
+              TextButton(onPressed: _saltar, child: Text(textos.saltar)),
+          ],
+        ),
+        // Atrás y Siguiente siempre visibles, sin bajar hasta el final.
+        bottomNavigationBar: !_cargado
+            ? null
+            : SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: _paso == 0
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            FilledButton(
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size.fromHeight(56),
+                              ),
+                              onPressed: () => _irA(1),
+                              child: Text(textos.crearMiPerfil),
+                            ),
+                            TextButton(
+                              onPressed: _saltar,
+                              child: Text(textos.saltarPorAhora),
+                            ),
+                          ],
+                        )
+                      : Row(
+                          children: [
+                            if (_paso > 1)
+                              TextButton(
+                                onPressed: () => _irA(_paso - 1),
+                                child: Text(textos.atras),
+                              ),
+                            const Spacer(),
+                            if (_paso < 7)
+                              FilledButton(
+                                onPressed: () => _siguiente(textos),
+                                child: Text(textos.siguiente),
+                              )
+                            else
+                              FilledButton(
+                                onPressed: _terminar,
+                                child: Text(textos.guardarPerfil),
+                              ),
+                          ],
+                        ),
                 ),
               ),
-            ),
-      body: SafeArea(
-        child: !_cargado
-            ? const Center(child: CircularProgressIndicator())
-            : ListView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                children: switch (_paso) {
-                  1 => _pasoQuienCocina(textos),
-                  2 => _pasoFamilia(textos),
-                  3 => _pasoAlergias(textos),
-                  4 => _pasoTarjetas(textos),
-                  5 => _pasoCocina(textos),
-                  6 => _pasoCompras(textos),
-                  _ => _pasoResumen(textos),
-                },
-              ),
+        body: SafeArea(
+          child: !_cargado
+              ? const Center(child: CircularProgressIndicator())
+              : ListView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                  children: switch (_paso) {
+                    0 => _pasoBienvenida(textos),
+                    1 => _pasoQuienCocina(textos),
+                    2 => _pasoFamilia(textos),
+                    3 => _pasoAlergias(textos),
+                    4 => _pasoTarjetas(textos),
+                    5 => _pasoCocina(textos),
+                    6 => _pasoCompras(textos),
+                    _ => _pasoResumen(textos),
+                  },
+                ),
+        ),
       ),
     );
+  }
+
+  /// Bienvenida de la primera apertura: qué hace la app, para qué es el
+  /// perfil y la frase de confianza, antes de preguntar nada.
+  List<Widget> _pasoBienvenida(Textos textos) {
+    final tema = Theme.of(context);
+    Widget bloque(IconData icono, String texto) => Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icono, color: tema.colorScheme.primary),
+          const SizedBox(width: 12),
+          Expanded(child: Text(texto, style: tema.textTheme.bodyLarge)),
+        ],
+      ),
+    );
+    return [
+      const SizedBox(height: 16),
+      Icon(
+        Icons.restaurant_menu_outlined,
+        size: 56,
+        color: tema.colorScheme.primary,
+      ),
+      const SizedBox(height: 16),
+      Semantics(
+        header: true,
+        child: Text(
+          textos.bienvenidaTitulo,
+          style: tema.textTheme.headlineSmall,
+        ),
+      ),
+      const SizedBox(height: 20),
+      bloque(Icons.lightbulb_outline, textos.bienvenidaQueHace),
+      bloque(Icons.family_restroom_outlined, textos.bienvenidaParaQuePerfil),
+      bloque(Icons.phone_android_outlined, textos.bienvenidaPrivacidad),
+    ];
   }
 
   List<Widget> _pasoQuienCocina(Textos textos) {
@@ -553,22 +660,62 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
 
   List<Widget> _pasoCompras(Textos textos) {
     final tema = Theme.of(context);
+    // Cada módulo se presenta como lo que es: una ayuda interesante
+    // para cualquier familia, con un ejemplo concreto de lo que gana.
+    // Apagarlo no deja la app incompleta.
+    Widget modulo({
+      required IconData icono,
+      required String titulo,
+      required String detalle,
+      required bool valor,
+      required ValueChanged<bool> cambiar,
+    }) => Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(icono, color: tema.colorScheme.primary),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(titulo, style: tema.textTheme.titleMedium),
+                ),
+                Switch(value: valor, onChanged: cambiar),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(detalle, style: tema.textTheme.bodyMedium),
+          ],
+        ),
+      ),
+    );
     return [
       Text(textos.comprasTitulo, style: tema.textTheme.headlineSmall),
       const SizedBox(height: 8),
       Text(textos.comprasDetalle),
-      const SizedBox(height: 12),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(textos.moduloDespensa),
-        value: _despensa,
-        onChanged: (v) => setState(() => _despensa = v),
+      const SizedBox(height: 16),
+      modulo(
+        icono: Icons.kitchen_outlined,
+        titulo: textos.comprasDespensaTitulo,
+        detalle: textos.comprasDespensaDetalle,
+        valor: _despensa,
+        cambiar: (v) => setState(() => _despensa = v),
       ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(textos.moduloRestos),
-        value: _restos,
-        onChanged: (v) => setState(() => _restos = v),
+      modulo(
+        icono: Icons.soup_kitchen_outlined,
+        titulo: textos.comprasRestosTitulo,
+        detalle: textos.comprasRestosDetalle,
+        valor: _restos,
+        cambiar: (v) => setState(() => _restos = v),
+      ),
+      Text(
+        textos.comprasSinActivar,
+        style: tema.textTheme.bodyMedium?.copyWith(
+          color: tema.colorScheme.onSurfaceVariant,
+        ),
       ),
     ];
   }

@@ -157,6 +157,9 @@ void main() {
     expect(find.text('Seguro que hay'), findsOneWidget);
     expect(find.text('Lo que siempre hay (2)'), findsOneWidget);
 
+    // La explicación de la idea alarga la pantalla: se vuelve arriba.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
+    await asentar(tester);
     await tocar(tester, find.text('Apuntar compra'));
     await tester.enterText(
       find.descendant(

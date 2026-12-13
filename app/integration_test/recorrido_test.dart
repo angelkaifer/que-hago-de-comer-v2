@@ -194,7 +194,10 @@ void main() {
     await tester.tapAt(const Offset(20, 40));
     await asentar(tester);
     expect(find.textContaining('No es para Lucía: lleva gluten'), findsOne);
-    expect(find.text('Apto para Lucía: sin gluten.'), findsWidgets);
+    expect(
+      find.text('Según lo que has apuntado, sin gluten para Lucía.'),
+      findsWidgets,
+    );
 
     // Salir al inicio del móvil y volver: la app debe seguir respondiendo.
     for (final estado in [
@@ -215,14 +218,14 @@ void main() {
     await capturar(tester, '02-tras-segundo-plano');
 
     // Dos restos en la misma comida: ambos quedan en el historial.
-    await tocar(tester, find.text('Las comemos').first);
+    await tocar(tester, find.text('Nos lo comemos').first);
     await capturar(tester, '02b-quien-se-lo-come');
     await tocar(tester, find.text('Apuntar'));
-    await tocar(tester, find.text('Las comemos').first);
+    await tocar(tester, find.text('Nos lo comemos').first);
     await tocar(tester, find.text('Apuntar'));
     for (
       var i = 0;
-      i < 50 && find.text('Las comemos').evaluate().isNotEmpty;
+      i < 50 && find.text('Nos lo comemos').evaluate().isNotEmpty;
       i++
     ) {
       await asentar(tester);

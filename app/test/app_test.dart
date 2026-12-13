@@ -36,7 +36,9 @@ void main() {
     await abrir(tester, DateTime(2026, 12, 11, 13), bienvenidaHecha: false);
     expect(find.byType(SegmentedButton<Momento>), findsNothing);
 
-    // Paso 1: quien cocina; paso 2: la familia.
+    // Bienvenida primero; paso 1: quien cocina; paso 2: la familia.
+    expect(find.text('¡Hola! Esto es «¿Qué hago de comer?»'), findsOneWidget);
+    await tocar(tester, find.text('Crear mi perfil'));
     expect(find.text('¿Quién cocina en casa?'), findsOneWidget);
     await tester.enterText(find.byType(TextField).first, 'Carmen');
     await tocar(tester, find.text('Siguiente'));
@@ -137,12 +139,10 @@ void main() {
 
     await tester.tap(find.byTooltip('Ajustes'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Oscuro'));
-    await tester.pumpAndSettle();
+    await tocar(tester, find.text('Noche en la cocina'));
     expect(modo(), ThemeMode.dark);
 
-    await tester.tap(find.text('Claro'));
-    await tester.pumpAndSettle();
+    await tocar(tester, find.text('Clara y directa'));
     expect(modo(), ThemeMode.light);
   });
 

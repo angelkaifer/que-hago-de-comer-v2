@@ -10,9 +10,17 @@ import 'ayudantes.dart';
 
 class _VozFalsa implements Voz {
   final leidos = <String>[];
+  var pausas = 0;
+  var reanudaciones = 0;
 
   @override
   Future<void> leer(String texto) async => leidos.add(texto);
+
+  @override
+  Future<void> pausar() async => pausas++;
+
+  @override
+  Future<void> reanudar() async => reanudaciones++;
 
   @override
   Future<void> callar() async {}
@@ -276,7 +284,7 @@ void main() {
       extra: [vozProvider.overrideWithValue(voz)],
     );
     await abrirLentejas(tester);
-    await tocar(tester, find.text('Otro plato'));
+    await tocar(tester, find.text('Cocinar dos platos a la vez'));
     await tester.enterText(find.byType(TextField).last, 'pollo al horno');
     await asentar(tester);
     await tocar(tester, find.text('Pollo al horno con patatas'));

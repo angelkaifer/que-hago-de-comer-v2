@@ -99,6 +99,10 @@ GoRouter crearRutas() => GoRouter(
           builder: (context, state) => const DespensaSiemprePantalla(),
         ),
         GoRoute(
+          path: 'no-tengo',
+          builder: (context, state) => const DespensaNoTengoPantalla(),
+        ),
+        GoRoute(
           path: 'ticket',
           builder: (context, state) => switch (state.extra) {
             (final String texto, final String? foto) => TicketPantalla(

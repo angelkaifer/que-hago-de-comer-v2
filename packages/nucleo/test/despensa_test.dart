@@ -219,6 +219,21 @@ void main() {
       expect(despensa.datos.containsKey(5), isFalse);
     });
 
+    test('fijar «no tengo» marca, sustituye y se revierte', () async {
+      await caso.fijarNoTengo({3, 4}, hoy);
+      var estado = await caso.hoy(hoy);
+      expect(estado.noTengo.map((b) => b.id), [3, 4]);
+      expect(estado.con(Certeza.falta).map((b) => b.id), containsAll([3, 4]));
+      // Desmarcar el 4 lo olvida: vuelve a saberse por compras/cocina.
+      await caso.fijarNoTengo({3}, hoy);
+      estado = await caso.hoy(hoy);
+      expect(estado.noTengo.map((b) => b.id), [3]);
+      expect(despensa.datos.containsKey(4), isFalse);
+      // Y una compra posterior lo devuelve a «tengo».
+      await caso.apuntarCompra('huevo', hoy);
+      expect(despensa.datos[3]!.estado, EstadoDespensa.tengo);
+    });
+
     test('sin datos de despensa, cocinar no inventa existencias', () async {
       final r = await recetas.guardar(receta(0, [5]));
       await caso.cocinada(r.id, hoy);

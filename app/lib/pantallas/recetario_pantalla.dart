@@ -46,6 +46,16 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
     FiltroRecetario.haceTiempo,
   ];
 
+  /// Dietas directas, siempre visibles y combinables entre sí y con el
+  /// resto de filtros: nadie tiene que seleccionar ingredientes uno a
+  /// uno para ver solo lo sin gluten, vegano, vegetariano o sin cerdo.
+  static const _dietas = [
+    FiltroRecetario.sinGluten,
+    FiltroRecetario.vegana,
+    FiltroRecetario.vegetariana,
+    FiltroRecetario.sinCerdo,
+  ];
+
   /// Términos de búsqueda por ingredientes: «calabacín, huevo» o
   /// «calabacín y huevo».
   List<String> get _terminos => _texto
@@ -429,6 +439,36 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
                   ],
                 ),
               ),
+              // Dietas directas en su propia fila, a la vista sin
+              // desplazar: se combinan con «y» (p. ej. vegana y sin
+              // gluten a la vez).
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final f in _dietas)
+                      FilterChip(
+                        label: Text(f.etiqueta),
+                        selected: _filtros.contains(f),
+                        onSelected: (si) => setState(
+                          () => si ? _filtros.add(f) : _filtros.remove(f),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              if (_dietas.any(_filtros.contains))
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Text(
+                    textos.filtrosDietaNota,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               if (visibles.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(32),

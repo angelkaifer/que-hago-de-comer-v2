@@ -29,7 +29,19 @@ enum FiltroRecetario {
   haceTiempo('Hace tiempo que no coméis'),
 
   /// La despensa cubre casi todo.
-  conLoQueHay('Con lo que hay en casa');
+  conLoQueHay('Con lo que hay en casa'),
+
+  /// Sin gluten según los ingredientes apuntados.
+  sinGluten('Sin gluten'),
+
+  /// Vegana según los ingredientes apuntados.
+  vegana('Vegana'),
+
+  /// Vegetariana según los ingredientes apuntados.
+  vegetariana('Vegetariana'),
+
+  /// Sin cerdo según los ingredientes apuntados.
+  sinCerdo('Sin cerdo');
 
   const FiltroRecetario(this.etiqueta);
 
@@ -173,6 +185,32 @@ class FichaRecetario {
     FiltroRecetario.haceTiempo =>
       (diasDesde(hoy) ?? diasHaceTiempo) >= diasHaceTiempo,
     FiltroRecetario.conLoQueHay => (cobertura ?? 0) >= coberturaConLoQueHay,
+    // Dietas directas: manda lo apuntado en la receta (dietas que
+    // cumple) y, de refuerzo, los alérgenos apuntados no pueden
+    // contradecirla. Es «según los ingredientes apuntados», nunca una
+    // garantía sobre el producto que se compre.
+    FiltroRecetario.sinGluten =>
+      receta.dietasQueCumple.contains(TipoDieta.sinGluten) &&
+          !receta.alergenos.contains(Alergeno.gluten),
+    FiltroRecetario.vegana =>
+      receta.dietasQueCumple.contains(TipoDieta.vegana) &&
+          receta.alergenos.intersection(const {
+            Alergeno.huevo,
+            Alergeno.lacteos,
+            Alergeno.pescado,
+            Alergeno.crustaceos,
+            Alergeno.moluscos,
+          }).isEmpty,
+    FiltroRecetario.vegetariana =>
+      receta.dietasQueCumple.contains(TipoDieta.vegetariana) &&
+          receta.alergenos.intersection(const {
+            Alergeno.pescado,
+            Alergeno.crustaceos,
+            Alergeno.moluscos,
+          }).isEmpty,
+    FiltroRecetario.sinCerdo => receta.dietasQueCumple.contains(
+      TipoDieta.sinCerdo,
+    ),
   };
 }
 

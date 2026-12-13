@@ -146,13 +146,21 @@ class AjustesPantalla extends ConsumerWidget {
                 ),
                 RadioListTile(
                   contentPadding: EdgeInsets.zero,
+                  value: PreferenciaTema.automatico,
+                  title: Text(textos.temaAutomatico),
+                  subtitle: Text(textos.temaAutomaticoDetalle),
+                ),
+                RadioListTile(
+                  contentPadding: EdgeInsets.zero,
                   value: PreferenciaTema.oscuro,
                   title: Text(textos.temaOscuro),
+                  subtitle: Text(textos.temaOscuroDetalle),
                 ),
                 RadioListTile(
                   contentPadding: EdgeInsets.zero,
                   value: PreferenciaTema.claro,
                   title: Text(textos.temaClaro),
+                  subtitle: Text(textos.temaClaroDetalle),
                 ),
               ],
             ),

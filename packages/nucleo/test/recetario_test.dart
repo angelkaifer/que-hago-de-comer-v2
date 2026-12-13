@@ -177,6 +177,68 @@ void main() {
     expect([for (final x in orden) x.olvido(hoy)], [60, 35, 20]);
   });
 
+  test('filtros directos de dieta: solo lo que cumple, combinables', () {
+    final conCerdo = receta(
+      4,
+      'Lomo con patatas',
+      [2],
+      dietas: {TipoDieta.sinGluten},
+    );
+    final veganaSinGluten = receta(
+      5,
+      'Ensalada de calabacín',
+      [2],
+      dietas: {
+        TipoDieta.vegana,
+        TipoDieta.vegetariana,
+        TipoDieta.sinGluten,
+        TipoDieta.sinCerdo,
+      },
+    );
+    // Apuntada como sin gluten pero con gluten en alérgenos: fuera.
+    final contradictoria = receta(
+      6,
+      'Pan de la casa',
+      [4],
+      alergenos: {Alergeno.gluten},
+      dietas: {TipoDieta.sinGluten, TipoDieta.vegana, TipoDieta.vegetariana},
+    );
+    final todas = fichasRecetario(
+      recetas: [...recetas, conCerdo, veganaSinGluten, contradictoria],
+      comensales: const [],
+      hoy: hoy,
+    );
+    List<String> titulos(Set<FiltroRecetario> filtros) => [
+      for (final f in filtrarRecetario(todas, filtros: filtros, hoy: hoy))
+        f.receta.titulo,
+    ];
+    expect(titulos({FiltroRecetario.sinGluten}), [
+      'Ensalada de calabacín',
+      'Lomo con patatas',
+    ]);
+    // El pan con gluten sí es vegano y vegetariano: solo contradice
+    // el filtro sin gluten.
+    expect(titulos({FiltroRecetario.vegana}), [
+      'Crema de calabacín',
+      'Ensalada de calabacín',
+      'Pan de la casa',
+    ]);
+    expect(titulos({FiltroRecetario.vegetariana}), [
+      'Crema de calabacín',
+      'Ensalada de calabacín',
+      'Pan de la casa',
+      'Tortilla de calabacín',
+    ]);
+    expect(titulos({FiltroRecetario.sinCerdo}), ['Ensalada de calabacín']);
+    // Combinados con «y»: vegana y sin gluten a la vez.
+    expect(titulos({FiltroRecetario.vegana, FiltroRecetario.sinGluten}), [
+      'Ensalada de calabacín',
+    ]);
+    expect(titulos({FiltroRecetario.vegetariana, FiltroRecetario.sinCerdo}), [
+      'Ensalada de calabacín',
+    ]);
+  });
+
   test('buscar por ingredientes, con sinónimos o texto libre', () {
     List<String> busca(List<String> t) => [
       for (final r in conIngredientes(recetas, t, catalogo)) r.titulo,

@@ -41,7 +41,7 @@ void main() {
         hoy: guardado ?? dia.sumar(-1),
       )!;
 
-  testWidgets('Hoy ofrece el resto y «Las comemos» lo apunta y lo cierra', (
+  testWidgets('Hoy ofrece el resto y «Nos lo comemos» lo apunta y lo cierra', (
     tester,
   ) async {
     final db = await abrirCon(tester, (db, recetas) async {
@@ -57,7 +57,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tocar(tester, find.text('Las comemos'));
+    await tocar(tester, find.text('Nos lo comemos'));
     // Se elige quién se lo come; por defecto, los habituales que pueden.
     expect(find.text('¿Quién se lo come?'), findsOneWidget);
     expect(find.text('2 comensales'), findsOneWidget);
@@ -91,14 +91,14 @@ void main() {
       await repo.guardar(resto(otra));
     });
 
-    await tocar(tester, find.text('Las comemos').first);
+    await tocar(tester, find.text('Nos lo comemos').first);
     await tocar(tester, find.text('Apuntar'));
     await esperarA(tester, find.text('Apuntado. Buen provecho.'));
-    await tocar(tester, find.text('Las comemos').first);
+    await tocar(tester, find.text('Nos lo comemos').first);
     await tocar(tester, find.text('Apuntar'));
     for (
       var i = 0;
-      i < 100 && find.text('Las comemos').evaluate().isNotEmpty;
+      i < 100 && find.text('Nos lo comemos').evaluate().isNotEmpty;
       i++
     ) {
       await asentar(tester);
@@ -275,7 +275,7 @@ void main() {
         )!,
       );
     });
-    await tocar(tester, find.text('Las comemos'));
+    await tocar(tester, find.text('Nos lo comemos'));
     await tocar(tester, find.text('Queda algo'));
     await tocar(tester, find.text('Apuntar'));
     await esperarA(tester, find.text('Apuntado. Buen provecho.'));

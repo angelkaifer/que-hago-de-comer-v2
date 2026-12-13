@@ -95,6 +95,15 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
   bool _preparando = true;
   bool _terminado = false;
   bool _escuchando = false;
+
+  /// Estado de la lectura del paso, visible en pantalla.
+  EstadoVoz _estadoVoz = EstadoVoz.parada;
+
+  /// Lectura vigente: las que terminan tarde no pisan el estado nuevo.
+  int _lectura = 0;
+
+  /// Segundo plato elegido desde la preparación, si se añadió aquí.
+  int? _otroElegido;
   bool _recordando = false;
   bool _despues = false;
   DateTime? _inicio;
@@ -146,11 +155,50 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     _avisos.cancelar(_idAvisoTemporizador + id).catchError((Object _) {}),
   );
 
+  /// Id del segundo plato: el de la ficha o el añadido en preparación.
+  int? get _otroId => _otroElegido ?? widget.datos.otro;
+
   /// Segundo plato, si se cocina a la vez y ya está cargado.
-  Receta? get _otra => switch (widget.datos.otro) {
+  Receta? get _otra => switch (_otroId) {
     final id? => ref.watch(recetaProvider(id)).value,
     null => null,
   };
+
+  /// Elige un segundo plato desde la preparación y cocina los dos a la
+  /// vez, sin salir del modo cocina.
+  Future<void> _elegirOtro() async {
+    final textos = Textos.of(context);
+    final recetas = await ref.read(recetasProvider.future);
+    if (!mounted) return;
+    final otro = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          children: [
+            ListTile(
+              title: Text(
+                textos.cocinarDosPlatos,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              subtitle: Text(textos.cocinarDosPlatosDetalle),
+            ),
+            for (final r in recetas)
+              if (r.id != widget.id && r.guion != null && !r.archivada)
+                ListTile(
+                  leading: const Icon(Icons.restaurant_menu_outlined),
+                  title: Text(r.titulo),
+                  subtitle: Text(textos.minutos(r.minutos)),
+                  onTap: () => Navigator.pop(context, r.id),
+                ),
+          ],
+        ),
+      ),
+    );
+    if (otro != null && mounted) setState(() => _otroElegido = otro);
+  }
 
   /// Receta de cada plato (0 la principal, 1 la segunda).
   Receta _recetaDe(int plato, Receta receta) =>
@@ -305,8 +353,12 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
   }
 
   void _ir(int paso) {
+    _lectura++;
     unawaited(_voz.callar());
-    setState(() => _paso = paso);
+    setState(() {
+      _paso = paso;
+      _estadoVoz = EstadoVoz.parada;
+    });
   }
 
   void _empezar() => setState(() {
@@ -461,18 +513,49 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     final (paso, _, plato) = pasos[i.clamp(0, pasos.length - 1)];
     final textos = Textos.of(context);
     final receta = ref.read(recetaProvider(widget.id)).value;
+    final lectura = ++_lectura;
+    setState(() => _estadoVoz = EstadoVoz.leyendo);
     unawaited(
-      _voz.leer(
-        [
-          '${textos.pasoDe(i + 1, pasos.length)}.',
-          if (receta != null)
-            _prefijo(plato, receta) + paso.texto
-          else
-            paso.texto,
-          ?paso.listoCuando,
-          ...paso.criticos,
-        ].join(' '),
-      ),
+      _voz
+          .leer(
+            [
+              '${textos.pasoDe(i + 1, pasos.length)}.',
+              if (receta != null)
+                _prefijo(plato, receta) + paso.texto
+              else
+                paso.texto,
+              ?paso.listoCuando,
+              ...paso.criticos,
+            ].join(' '),
+          )
+          .then((_) {
+            // Al terminar sola vuelve a «parada»; si se pausó, el estado
+            // ya es otro y no se pisa.
+            if (mounted &&
+                lectura == _lectura &&
+                _estadoVoz == EstadoVoz.leyendo) {
+              setState(() => _estadoVoz = EstadoVoz.parada);
+            }
+          }),
+    );
+  }
+
+  /// Pausa la lectura del paso donde va.
+  void _pausarLectura() {
+    setState(() => _estadoVoz = EstadoVoz.pausada);
+    unawaited(_voz.pausar());
+  }
+
+  /// Sigue leyendo el paso donde se pausó.
+  void _reanudarLectura() {
+    final lectura = _lectura;
+    setState(() => _estadoVoz = EstadoVoz.leyendo);
+    unawaited(
+      _voz.reanudar().then((_) {
+        if (mounted && lectura == _lectura && _estadoVoz == EstadoVoz.leyendo) {
+          setState(() => _estadoVoz = EstadoVoz.parada);
+        }
+      }),
     );
   }
 
@@ -633,7 +716,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                       )
                     : _terminado
                     ? _fin(context, receta)
-                    : widget.datos.otro != null && _otra == null
+                    : _otroId != null && _otra == null
                     ? const Center(child: CircularProgressIndicator())
                     : _preparando
                     ? PreparacionVista(
@@ -649,6 +732,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                         combinado: _combinado(receta),
                         despues: _despues,
                         alCambiarDespues: (v) => setState(() => _despues = v),
+                        alAnadirOtro: receta.guion == null ? null : _elegirOtro,
                       )
                     : _pasoActual(context, receta),
               ),
@@ -832,12 +916,21 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                   texto,
                   style: tema.textTheme.headlineSmall?.copyWith(height: 1.3),
                 ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: () => _ponerFotoPropia(suya.id, indice),
-                    icon: const Icon(Icons.add_a_photo_outlined),
-                    label: Text(textos.miFotoPaso),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () => _ponerFotoPropia(suya.id, indice),
+                  icon: const Icon(Icons.add_a_photo_outlined),
+                  label: Text(textos.miFotoPaso),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    fotoAccionPara(texto, usa) == null
+                        ? textos.sinFotoPasoAyuda
+                        : textos.miFotoPasoAyuda,
+                    style: tema.textTheme.bodySmall?.copyWith(
+                      color: c.textoSecundario,
+                    ),
                   ),
                 ),
                 DetallesPaso(paso),
@@ -946,15 +1039,67 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
               ),
             ),
           ),
+        if (_estadoVoz != EstadoVoz.parada)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              children: [
+                Icon(
+                  _estadoVoz == EstadoVoz.leyendo
+                      ? Icons.volume_up_outlined
+                      : Icons.pause_circle_outline,
+                  color: c.acento,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    _estadoVoz == EstadoVoz.leyendo
+                        ? textos.leyendoPaso
+                        : textos.lecturaPausada,
+                    style: tema.textTheme.titleMedium?.copyWith(
+                      color: c.acento,
+                    ),
+                  ),
+                ),
+                FilledButton.tonalIcon(
+                  onPressed: _estadoVoz == EstadoVoz.leyendo
+                      ? _pausarLectura
+                      : _reanudarLectura,
+                  icon: Icon(
+                    _estadoVoz == EstadoVoz.leyendo
+                        ? Icons.pause
+                        : Icons.play_arrow,
+                  ),
+                  label: Text(
+                    _estadoVoz == EstadoVoz.leyendo
+                        ? textos.pausarLectura
+                        : textos.seguirLeyendo,
+                  ),
+                ),
+              ],
+            ),
+          ),
         Row(
           children: [
             SizedBox(
               width: 64,
               height: 64,
               child: IconButton.outlined(
-                tooltip: textos.leerPaso,
-                onPressed: () => _leerPaso(pasos, indice),
-                icon: const Icon(Icons.volume_up_outlined),
+                tooltip: switch (_estadoVoz) {
+                  EstadoVoz.parada => textos.leerPaso,
+                  EstadoVoz.leyendo => textos.pausarLectura,
+                  EstadoVoz.pausada => textos.seguirLeyendo,
+                },
+                onPressed: switch (_estadoVoz) {
+                  EstadoVoz.parada => () => _leerPaso(pasos, indice),
+                  EstadoVoz.leyendo => _pausarLectura,
+                  EstadoVoz.pausada => _reanudarLectura,
+                },
+                icon: Icon(switch (_estadoVoz) {
+                  EstadoVoz.parada => Icons.volume_up_outlined,
+                  EstadoVoz.leyendo => Icons.pause,
+                  EstadoVoz.pausada => Icons.play_arrow,
+                }),
               ),
             ),
             const SizedBox(width: 10),

@@ -37,8 +37,10 @@ void main() {
       bienvenidaHecha: false,
     );
 
-    // Sin tocar nada: el perfil se abre solo al arrancar en frío, con la
-    // frase de confianza y la ayuda bajo el nombre vacío.
+    // Sin tocar nada: primero la bienvenida y, al crear el perfil, el
+    // paso de quién cocina con la ayuda bajo el nombre vacío.
+    expect(find.text('¡Hola! Esto es «¿Qué hago de comer?»'), findsOneWidget);
+    await tocar(tester, find.text('Crear mi perfil'));
     expect(find.text('¿Quién cocina en casa?'), findsOneWidget);
     expect(
       find.text('Todo queda en tu móvil. Sin cuentas y sin internet.'),
@@ -46,7 +48,7 @@ void main() {
     );
     expect(
       find.text(
-        'Escribe tu nombre para seguir, o pulsa Saltar y lo hacemos otro día',
+        'Si lo dejas en blanco no pasa nada: pulsa Siguiente y seguimos sin nombre. Puedes ponerlo cuando quieras en Ajustes.',
       ),
       findsOneWidget,
     );
@@ -54,7 +56,7 @@ void main() {
     await asentar(tester);
     expect(
       find.text(
-        'Escribe tu nombre para seguir, o pulsa Saltar y lo hacemos otro día',
+        'Si lo dejas en blanco no pasa nada: pulsa Siguiente y seguimos sin nombre. Puedes ponerlo cuando quieras en Ajustes.',
       ),
       findsNothing,
     );
@@ -115,6 +117,7 @@ void main() {
     );
 
     // Sin pedir nombres otra vez: familia precargada en su paso.
+    await tocar(tester, find.text('Crear mi perfil'));
     expect(find.text('¿Quién cocina en casa?'), findsOneWidget);
     await tester.enterText(find.byType(TextField).first, 'Carmen');
     await tocar(tester, find.text('Siguiente'));
@@ -157,8 +160,8 @@ void main() {
       bienvenidaHecha: false,
     );
 
-    expect(find.text('¿Quién cocina en casa?'), findsOneWidget);
-    await tocar(tester, find.text('Saltar'));
+    expect(find.text('¡Hola! Esto es «¿Qué hago de comer?»'), findsOneWidget);
+    await tocar(tester, find.text('Saltar por ahora'));
 
     expect(find.text('Empezar'), findsOneWidget);
     final ajustes = RepositorioAjustesSql(db);
@@ -188,10 +191,18 @@ void main() {
 
     await tocar(tester, find.byTooltip('Ajustes'));
     await buscar(tester, find.text('Y además, si quieres'));
+    await buscar(tester, find.text('Despensa y lista de la compra'));
     await tocar(
       tester,
-      find.widgetWithText(SwitchListTile, 'Despensa y lista de la compra'),
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('Despensa y lista de la compra'),
+          matching: find.byType(SwitchListTile),
+        ),
+        matching: find.byType(Switch),
+      ),
     );
+    await asentar(tester);
     await tocar(tester, find.byType(BackButton));
 
     expect(find.text('Dame tres ideas'), findsOneWidget);
@@ -249,7 +260,8 @@ void main() {
       bienvenidaHecha: false,
     );
 
-    // 1. Quién cocina y trato.
+    // Bienvenida y 1. Quién cocina y trato.
+    await tocar(tester, find.text('Crear mi perfil'));
     await tester.enterText(find.byType(TextField).first, 'Angel');
     await tocar(tester, find.textContaining('Con humor'));
     await tocar(tester, find.text('Siguiente'));
@@ -278,10 +290,18 @@ void main() {
     await tocar(tester, find.text('Siguiente'));
 
     // 6. Compras: sin despensa y sin preguntar el presupuesto.
+    await buscar(tester, find.text('Despensa y lista de la compra'));
     await tocar(
       tester,
-      find.widgetWithText(SwitchListTile, 'Despensa y lista de la compra'),
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('Despensa y lista de la compra'),
+          matching: find.byType(SwitchListTile),
+        ),
+        matching: find.byType(Switch),
+      ),
     );
+    await asentar(tester);
     expect(find.text('Presupuesto de la compra'), findsNothing);
     await tocar(tester, find.text('Siguiente'));
 

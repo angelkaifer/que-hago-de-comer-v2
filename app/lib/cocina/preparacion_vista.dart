@@ -32,6 +32,7 @@ class PreparacionVista extends ConsumerWidget {
     this.combinado,
     this.despues = false,
     this.alCambiarDespues,
+    this.alAnadirOtro,
     super.key,
   });
 
@@ -61,6 +62,10 @@ class PreparacionVista extends ConsumerWidget {
 
   /// Cambia si el segundo plato se sirve después.
   final ValueChanged<bool>? alCambiarDespues;
+
+  /// Añade un segundo plato para cocinar los dos a la vez; null si ya
+  /// hay dos o la receta no admite plan combinado.
+  final VoidCallback? alAnadirOtro;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -163,6 +168,35 @@ class PreparacionVista extends ConsumerWidget {
                   ),
                   value: despues,
                   onChanged: alCambiarDespues,
+                ),
+              ],
+              if (otra == null && alAnadirOtro != null) ...[
+                const SizedBox(height: 16),
+                // Dos platos a la vez, encontrable también desde aquí:
+                // quien entra directo a cocinar no tiene que volver a
+                // la ficha a buscar la opción.
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          textos.cocinarDosPlatos,
+                          style: tema.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(textos.cocinarDosPlatosDetalle, style: secundario),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: alAnadirOtro,
+                          icon: const Icon(Icons.add),
+                          label: Text(textos.anadirOtroPlato),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
               if (ultimaAnotacion(receta.nota) case final nota?) ...[

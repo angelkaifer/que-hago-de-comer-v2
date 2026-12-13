@@ -355,36 +355,29 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: FilledButton.icon(
-                            style: FilledButton.styleFrom(
-                              minimumSize: const Size.fromHeight(56),
-                            ),
-                            onPressed: receta.pasos.isEmpty
-                                ? null
-                                : () => _empezar(raciones, nivel),
-                            icon: const Icon(Icons.play_arrow_rounded),
-                            label: Text(textos.empezarCocinar),
-                          ),
-                        ),
-                        if (receta.guion != null) ...[
-                          const SizedBox(width: 8),
-                          Tooltip(
-                            message: textos.cocinarConOtro,
-                            child: OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: const Size(0, 56),
-                              ),
-                              onPressed: () => _conOtro(raciones, nivel),
-                              icon: const Icon(Icons.add),
-                              label: Text(textos.otroPlato),
-                            ),
-                          ),
-                        ],
-                      ],
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(56),
+                      ),
+                      onPressed: receta.pasos.isEmpty
+                          ? null
+                          : () => _empezar(raciones, nivel),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(textos.empezarCocinar),
                     ),
+                    if (receta.guion != null) ...[
+                      const SizedBox(height: 8),
+                      // Dos platos a la vez, con su nombre entero: antes
+                      // era un «Otro plato» pequeño que no se encontraba.
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        onPressed: () => _conOtro(raciones, nivel),
+                        icon: const Icon(Icons.restaurant_menu_outlined),
+                        label: Text(textos.cocinarDosPlatos),
+                      ),
+                    ],
                     const SizedBox(height: 4),
                     if (_apunte case final a?)
                       Row(
@@ -469,28 +462,42 @@ class _Cabecera extends StatelessWidget {
         ),
       ),
     );
-    Widget etiqueta(String texto, {required bool aviso}) => Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: aviso
-            ? colores.aviso.withValues(alpha: 0.18)
-            : colores.fondoPositivo,
-        borderRadius: BorderRadius.circular(99),
+    // La etiqueta nunca se sale por el borde: como mucho ocupa el ancho
+    // disponible (pantalla menos márgenes) y el texto envuelve a dos
+    // líneas si hace falta, sin recortar ni perder letras. La frase de
+    // «Sin alérgenos apuntados…» es larga y en un móvil estrecho no
+    // cabe en una línea.
+    Widget etiqueta(String texto, {required bool aviso}) => ConstrainedBox(
+      constraints: BoxConstraints(
+        maxWidth: MediaQuery.sizeOf(context).width - 40,
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (aviso) ...[
-            Icon(Icons.warning_amber_rounded, size: 16, color: colores.texto),
-            const SizedBox(width: 6),
-          ],
-          Text(
-            texto,
-            style: tema.textTheme.bodySmall?.copyWith(
-              color: aviso ? colores.texto : colores.positivo,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: aviso
+              ? colores.aviso.withValues(alpha: 0.18)
+              : colores.fondoPositivo,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (aviso) ...[
+              Icon(Icons.warning_amber_rounded, size: 16, color: colores.texto),
+              const SizedBox(width: 6),
+            ],
+            Flexible(
+              child: Text(
+                texto,
+                softWrap: true,
+                style: tema.textTheme.bodySmall?.copyWith(
+                  color: aviso ? colores.texto : colores.positivo,
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
     final alergenos = receta.alergenos.length;

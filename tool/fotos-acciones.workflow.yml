@@ -1,0 +1,50 @@
+# Fotos de los pasos (banco de acciones).
+#
+# Las 40 fotos del banco viven como WebP en app/assets/acciones/, pero la
+# subida por instantánea de texto no admite binarios: este trabajo las
+# descarga de sus fuentes con licencia libre (las URL revisadas a ojo
+# están en tool/acciones_fijadas.json), las recomprime a WebP y las deja
+# en el repositorio, para que entren en el APK.
+#
+# Uso (un solo paso): copiar este fichero a
+# .github/workflows/fotos-acciones.yml y subirlo a main; al subirlo se
+# ejecuta solo. También se puede lanzar a mano desde Actions. Si las 40
+# fotos ya están, no hace nada.
+
+name: Fotos de los pasos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/fotos-acciones.yml
+      - tool/acciones_fijadas.json
+      - tool/fotos_acciones.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  acciones:
+    name: Descargar el banco de acciones
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Descargar y recomprimir las 40 fotos
+        run: |
+          if [ "$(ls app/assets/acciones/*.webp 2>/dev/null | wc -l)" -ge 40 ]; then
+            echo "El banco de acciones ya está completo; nada que hacer."
+            exit 0
+          fi
+          python3 -m pip install --quiet Pillow
+          python3 tool/fotos_acciones.py
+          ls app/assets/acciones/*.webp | wc -l
+      - name: Dejar las fotos en el repositorio
+        run: |
+          git config user.name "Angel Kaifer Guzman"
+          git config user.email "267691279+angelkaifer@users.noreply.github.com"
+          git add app/assets/acciones
+          git commit -m "feat(cocina): banco de fotos de acciones para los pasos" || exit 0
+          git push

@@ -4,6 +4,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (primer testeo con la app en la mano)
+
+- Primera apertura: pantalla de bienvenida que explica qué hace la app y para qué es el perfil, con «Crear mi perfil» y «Saltar por ahora», antes de configurar nada. El nombre de quien cocina es opcional: «Siguiente» avanza sin nombre. Salir arriba a la izquierda pide confirmación en llano («Vas a salir sin guardar el perfil, ¿seguro? Puedes personalizarlo cuando quieras en Ajustes»).
+- «Cómo compras y guardas» presenta Despensa y Restos como módulos con ejemplos concretos de lo que gana la familia, sin hacer sentir incompleta la app si no se activan.
+- La etiqueta «Sin alérgenos apuntados en los ingredientes de esta receta» ya cabe entera en móviles estrechos (envuelve a dos líneas, sin perder letras por el borde).
+- Recetario: filtros directos y combinables «Sin gluten», «Vegana», «Vegetariana» y «Sin cerdo», siempre visibles y con nota condicionada («según los ingredientes apuntados en cada receta»).
+- Modo cocina: la lectura del paso se puede pausar y reanudar con el estado visible («Leyendo el paso…» / «Lectura en pausa»). «Cocinar dos platos a la vez» se encuentra en la ficha y en la preparación. La foto propia del paso se ofrece con su explicación en el propio paso; el banco de 40 fotos de acciones entra en el repositorio con el trabajo `tool/fotos-acciones.workflow.yml` (descarga las fuentes con licencia libre ya revisadas).
+- Restos en Hoy: cada cosa en su línea («En la nevera: …», la seguridad condicionada aparte) y botones «Ya no están» / «Nos lo comemos».
+- Despensa: botón «No tengo» junto a «Lo que siempre hay», con efecto real y reversible, y explicación en la propia pantalla de cómo la despensa ordena las ideas de cada día.
+- Al preguntar si gustó hay botón «Aceptar»: tocar fuera no cierra ni manda ningún resultado, y cancelar no guarda nada.
+- Ajustes: el tema oscuro se llama «Noche en la cocina» (y el claro, «Clara y directa»), con opción «Automático»: claro de día y oscuro de 20:00 a 07:00 según la hora del móvil, persistente.
+
 ### Cambiado
 
 - La promesa manda: «qué cocino hoy para que les guste a todos y nadie coma lo que no puede». Hoy es la app; despensa, restos, gasto y tickets pasan a opcionales con interruptor en Ajustes (apagarlos no borra datos ni deja la app incompleta) y quedan congelados hasta validar con familias.

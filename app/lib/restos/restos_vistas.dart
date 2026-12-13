@@ -388,10 +388,13 @@ class _TarjetaResto extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.only(top: 16),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // Cada cosa en su línea: qué hay, cuánto y hasta cuándo, la
+            // seguridad condicionada y, aparte, los botones. Nada se lee
+            // como una sola frase rota.
             InkWell(
               onTap: () => context.push('/receta/${receta.id}'),
               // Zona táctil mínima de 48 dp (pautas de accesibilidad).
@@ -410,6 +413,7 @@ class _TarjetaResto extends ConsumerWidget {
             ),
             const SizedBox(height: 4),
             Text(detalle, style: tema.textTheme.bodySmall),
+            const SizedBox(height: 6),
             AlergiasDelResto(receta: receta, alergicos: alergicos),
             if (conservacionDe(receta).sensible)
               Padding(
@@ -647,19 +651,26 @@ class TarjetaQueTal extends ConsumerWidget {
                 FilledButton.tonal(
                   onPressed: () async {
                     final mensajero = ScaffoldMessenger.of(context);
-                    await showModalBottomSheet<void>(
+                    // Tocar fuera no cierra ni manda nada: se acepta con
+                    // su botón o se cancela, sin resultados a medias.
+                    final aceptado = await showModalBottomSheet<bool>(
                       context: context,
                       isScrollControlled: true,
+                      isDismissible: false,
+                      enableDrag: false,
                       builder: (context) => SafeArea(
                         child: SingleChildScrollView(
                           padding: const EdgeInsets.all(20),
                           child: OpinionesComensales(
                             receta: receta,
                             titulo: textos.queOsHaParecido,
+                            alAceptar: () => Navigator.pop(context, true),
+                            alCancelar: () => Navigator.pop(context, false),
                           ),
                         ),
                       ),
                     );
+                    if (aceptado != true) return;
                     await control.olvidar();
                     agradecer(mensajero, textos.graciasOpinion);
                   },

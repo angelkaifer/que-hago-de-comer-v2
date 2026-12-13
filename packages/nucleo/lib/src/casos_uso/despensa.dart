@@ -34,6 +34,16 @@ class EstadoDespensaHoy {
       if (probable.certeza(id) == certeza) ?catalogo[id],
   ]..sort((a, b) => a.nombre.compareTo(b.nombre));
 
+  /// Ingredientes marcados a mano como «no tengo» (se acabaron).
+  ///
+  /// Returns:
+  ///   Los ingredientes base, ordenados por nombre.
+  List<IngredienteBase> get noTengo => [
+    for (final id in probable.conocidos)
+      if (probable.articulo(id)?.estado == EstadoDespensa.noTengo)
+        ?catalogo[id],
+  ]..sort((a, b) => a.nombre.compareTo(b.nombre));
+
   /// Ingredientes marcados como «siempre hay».
   ///
   /// Returns:
@@ -154,6 +164,24 @@ class GestionarDespensa {
       for (final b in catalogo)
         if (ids.contains(b.id)) b,
     ]..sort((a, b) => a.nombre.compareTo(b.nombre));
+  }
+
+  /// Deja la lista de «no tengo» exactamente como se indica.
+  ///
+  /// Lo marcado se da por acabado: las ideas dejan de darlo por hecho y
+  /// puede ir a la lista de la compra. Lo que se desmarca se olvida y
+  /// vuelve a saberse por las compras y lo cocinado: es reversible.
+  ///
+  /// Args:
+  ///   ids: ingredientes que no hay en casa.
+  ///   hoy: día del gesto.
+  Future<void> fijarNoTengo(Set<int> ids, Dia hoy) async {
+    for (final a in await despensa.todo()) {
+      if (a.estado == EstadoDespensa.noTengo && !ids.contains(a.baseId)) {
+        await despensa.olvidar(a.baseId);
+      }
+    }
+    await marcar(ids, EstadoDespensa.noTengo, hoy);
   }
 
   /// Responde a la pregunta del día («¿Te quedan huevos?»).

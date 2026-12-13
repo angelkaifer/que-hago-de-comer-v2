@@ -17,16 +17,28 @@ List<Comensal> _quienes(WidgetRef ref) {
   return hoy.isEmpty ? [...todos.where((c) => c.activo)] : hoy;
 }
 
-/// Opinión de cada comensal sobre una receta, editable con un toque.
+/// Opinión de cada comensal sobre una receta.
+///
+/// Marcar no guarda nada: se guarda solo al pulsar «Aceptar». Cerrar o
+/// cancelar sin aceptar no manda ningún resultado, para que un toque
+/// fuera no se convierta en una opinión que nadie quiso dar.
 ///
 /// Muestra también los ingredientes de la receta que alguien no come.
-class OpinionesComensales extends ConsumerWidget {
+class OpinionesComensales extends ConsumerStatefulWidget {
   /// Crea la lista de opiniones.
   ///
   /// Args:
   ///   receta: receta valorada.
   ///   titulo: cabecera; si es null, «¿Para quién?».
-  const OpinionesComensales({required this.receta, this.titulo, super.key});
+  ///   alAceptar: se llama tras guardar las opiniones marcadas.
+  ///   alCancelar: se llama al cancelar, sin guardar nada.
+  const OpinionesComensales({
+    required this.receta,
+    this.titulo,
+    this.alAceptar,
+    this.alCancelar,
+    super.key,
+  });
 
   /// Receta valorada.
   final Receta receta;
@@ -34,13 +46,37 @@ class OpinionesComensales extends ConsumerWidget {
   /// Cabecera opcional.
   final String? titulo;
 
+  /// Tras guardar con «Aceptar».
+  final VoidCallback? alAceptar;
+
+  /// Al cancelar sin guardar.
+  final VoidCallback? alCancelar;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OpinionesComensales> createState() =>
+      _OpinionesComensalesState();
+}
+
+class _OpinionesComensalesState extends ConsumerState<OpinionesComensales> {
+  /// Opinión marcada por comensal, aún sin guardar; null = sin marcar.
+  final Map<int, GustoReceta?> _marcadas = {};
+  bool _precargadas = false;
+  bool _guardando = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final receta = widget.receta;
     final textos = Textos.of(context);
     final tema = Theme.of(context);
     final quienes = _quienes(ref);
     if (quienes.isEmpty) return const SizedBox.shrink();
-    final gustos = ref.watch(gustosRecetaProvider).value ?? const {};
+    final gustos = ref.watch(gustosRecetaProvider).value;
+    if (gustos != null && !_precargadas) {
+      _precargadas = true;
+      for (final c in quienes) {
+        _marcadas[c.id] = gustos[(c.id, receta.id)];
+      }
+    }
     final porIngrediente =
         ref.watch(gustosIngredienteProvider).value ?? const {};
     final catalogo = <int, String>{
@@ -54,9 +90,14 @@ class OpinionesComensales extends ConsumerWidget {
         if (l.baseId != null) l.baseId!,
     };
 
-    Future<void> fijar(int comensalId, GustoReceta? gusto) async {
-      await ref.read(valorarProvider).receta(comensalId, receta.id, gusto);
+    Future<void> aceptar() async {
+      setState(() => _guardando = true);
+      final valorar = ref.read(valorarProvider);
+      for (final c in quienes) {
+        await valorar.receta(c.id, receta.id, _marcadas[c.id]);
+      }
       ref.invalidate(gustosRecetaProvider);
+      if (mounted) widget.alAceptar?.call();
     }
 
     return Column(
@@ -65,7 +106,7 @@ class OpinionesComensales extends ConsumerWidget {
         Semantics(
           header: true,
           child: Text(
-            titulo ?? textos.paraQuien,
+            widget.titulo ?? textos.paraQuien,
             style: tema.textTheme.titleSmall?.copyWith(
               color: tema.colorScheme.onSurfaceVariant,
             ),
@@ -106,14 +147,37 @@ class OpinionesComensales extends ConsumerWidget {
                     ])
                       ChoiceChip(
                         label: Text(etiqueta),
-                        selected: gustos[(c.id, receta.id)] == gusto,
-                        onSelected: (si) => fijar(c.id, si ? gusto : null),
+                        selected: _marcadas[c.id] == gusto,
+                        onSelected: (si) =>
+                            setState(() => _marcadas[c.id] = si ? gusto : null),
                       ),
                   ],
                 ),
               ],
             ),
           ),
+        const SizedBox(height: 12),
+        Text(
+          textos.opinionSinAceptar,
+          style: tema.textTheme.bodySmall?.copyWith(
+            color: tema.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            if (widget.alCancelar != null)
+              TextButton(
+                onPressed: _guardando ? null : widget.alCancelar,
+                child: Text(textos.cancelar),
+              ),
+            const Spacer(),
+            FilledButton(
+              onPressed: _guardando ? null : aceptar,
+              child: Text(textos.aceptar),
+            ),
+          ],
+        ),
       ],
     );
   }

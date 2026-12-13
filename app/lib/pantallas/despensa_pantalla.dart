@@ -220,6 +220,11 @@ class _Contenido extends ConsumerWidget {
                     onPressed: () => context.push('/despensa/siempre'),
                     child: Text(textos.despensaSiempre),
                   ),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    onPressed: () => context.push('/despensa/no-tengo'),
+                    child: Text(textos.noTengoEditar(estado.noTengo.length)),
+                  ),
                 ],
               ),
             ),
@@ -308,19 +313,55 @@ class _Contenido extends ConsumerWidget {
             ],
           ],
         ),
+        const SizedBox(height: 16),
+        // Para qué sirve la despensa, en llano y en la propia pantalla:
+        // las ideas de cada día se ordenan con lo que hay en casa.
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  textos.despensaIdeaTitulo,
+                  style: tema.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(textos.despensaIdeaDetalle),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () => context.go('/hoy'),
+                  icon: const Icon(Icons.lightbulb_outline),
+                  label: Text(textos.verIdeasConLoQueHay),
+                ),
+              ],
+            ),
+          ),
+        ),
         if (seguras.isNotEmpty) seccion(textos.despensaHay, seguras),
         if (dudosas.isNotEmpty)
           seccion(textos.despensaQuiza, dudosas, textos.despensaQuizaAyuda),
         if (faltan.isNotEmpty)
           seccion(textos.despensaFalta, faltan, textos.despensaFaltaAyuda),
-        if (!estado.vacia) ...[
-          const SizedBox(height: 16),
-          TextButton.icon(
-            onPressed: () => context.push('/despensa/siempre'),
-            icon: const Icon(Icons.edit_outlined),
-            label: Text(textos.despensaSiempreEditar(estado.siempre.length)),
-          ),
-        ],
+        const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: () => context.push('/despensa/siempre'),
+              icon: const Icon(Icons.push_pin_outlined),
+              label: Text(textos.despensaSiempreEditar(estado.siempre.length)),
+            ),
+            // Junto a «Lo que siempre hay», su contrario: «No tengo».
+            OutlinedButton.icon(
+              onPressed: () => context.push('/despensa/no-tengo'),
+              icon: const Icon(Icons.remove_shopping_cart_outlined),
+              label: Text(textos.noTengoEditar(estado.noTengo.length)),
+            ),
+          ],
+        ),
         const SizedBox(height: 12),
         Text(
           textos.despensaComoFunciona,
@@ -777,4 +818,88 @@ class _FondoGesto extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Marcar lo que no hay en casa («No tengo»), junto a «Lo que siempre
+/// hay»: se acabó, las ideas dejan de darlo por hecho y puede ir a la
+/// lista de la compra. Desmarcar lo revierte.
+class DespensaNoTengoPantalla extends ConsumerStatefulWidget {
+  /// Crea la pantalla.
+  const DespensaNoTengoPantalla({super.key});
+
+  @override
+  ConsumerState<DespensaNoTengoPantalla> createState() => _NoTengoState();
+}
+
+class _NoTengoState extends ConsumerState<DespensaNoTengoPantalla> {
+  Set<int>? _marcados;
+  String _filtro = '';
+
+  Future<void> _guardar() async {
+    await ref
+        .read(gestionarDespensaProvider)
+        .fijarNoTengo(_marcados ?? {}, Dia.de(ref.read(relojProvider).ahora()));
+    ref.invalidate(despensaProvider);
+    if (mounted) context.pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Textos.of(context);
+    final tema = Theme.of(context);
+    final estado = ref.watch(despensaProvider).value;
+    final catalogo = ref.watch(ingredientesBaseProvider).value;
+    if (estado == null || catalogo == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    final marcados = _marcados ??= {for (final b in estado.noTengo) b.id};
+    final filtro = normalizar(_filtro);
+    final visibles =
+        [
+          for (final b in catalogo)
+            if (filtro.isEmpty || b.nombre.contains(filtro)) b,
+        ]..sort((a, b) {
+          final marcado =
+              (marcados.contains(b.id) ? 1 : 0) -
+              (marcados.contains(a.id) ? 1 : 0);
+          return marcado != 0 ? marcado : a.nombre.compareTo(b.nombre);
+        });
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(textos.noTengo),
+        actions: [TextButton(onPressed: _guardar, child: Text(textos.guardar))],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Text(textos.noTengoDetalle),
+          const SizedBox(height: 12),
+          TextField(
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search),
+              hintText: textos.buscarIngrediente,
+            ),
+            onChanged: (v) => setState(() => _filtro = v),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            textos.noTengoMarcados(marcados.length),
+            style: tema.textTheme.labelLarge,
+          ),
+          for (final b in visibles)
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: marcados.contains(b.id),
+              title: Text(nombreLegible(b)),
+              subtitle: marcados.contains(b.id) ? Text(textos.noTengo) : null,
+              onChanged: (si) => setState(
+                () =>
+                    (si ?? false) ? marcados.add(b.id) : marcados.remove(b.id),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
