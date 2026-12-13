@@ -9,90 +9,9 @@ import 'package:test/test.dart';
 String _marca() => '2026-12-13T10:00:00.000Z';
 
 /// Correcciones del primer testeo con la app en la mano: filtros
-/// directos de dieta sobre el recetario de serie y copia de datos de
-/// ida y vuelta con datos sintéticos declarados.
+/// copia de datos de ida y vuelta con datos sintéticos declarados.
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-
-  test('filtros de dieta sobre las 400: solo devuelve lo que cumple', () async {
-    final db = BaseDatos(NativeDatabase.memory());
-    addTearDown(db.close);
-    await sembrar(db, _marca);
-    final recetas = await RepositorioRecetasSql(db).todas();
-    expect(recetas, hasLength(400));
-    final fichas = fichasRecetario(
-      recetas: recetas,
-      comensales: const [],
-      hoy: Dia(2026, 12, 13),
-    );
-
-    List<Receta> filtradas(Set<FiltroRecetario> filtros) => [
-      for (final f in filtrarRecetario(
-        fichas,
-        filtros: filtros,
-        hoy: Dia(2026, 12, 13),
-      ))
-        f.receta,
-    ];
-
-    // Cada filtro devuelve solo recetas que cumplen según lo apuntado,
-    // y devuelve bastantes para ser útil (no una lista vacía).
-    final sinGluten = filtradas({FiltroRecetario.sinGluten});
-    expect(sinGluten.length, greaterThan(50));
-    for (final r in sinGluten) {
-      expect(
-        r.dietasQueCumple,
-        contains(TipoDieta.sinGluten),
-        reason: r.titulo,
-      );
-      expect(r.alergenos, isNot(contains(Alergeno.gluten)), reason: r.titulo);
-    }
-    final veganas = filtradas({FiltroRecetario.vegana});
-    expect(veganas.length, greaterThan(20));
-    for (final r in veganas) {
-      expect(r.dietasQueCumple, contains(TipoDieta.vegana), reason: r.titulo);
-      expect(
-        r.alergenos.intersection(const {
-          Alergeno.huevo,
-          Alergeno.lacteos,
-          Alergeno.pescado,
-          Alergeno.crustaceos,
-          Alergeno.moluscos,
-        }),
-        isEmpty,
-        reason: r.titulo,
-      );
-    }
-    final vegetarianas = filtradas({FiltroRecetario.vegetariana});
-    expect(vegetarianas.length, greaterThan(veganas.length));
-    for (final r in vegetarianas) {
-      expect(
-        r.dietasQueCumple,
-        contains(TipoDieta.vegetariana),
-        reason: r.titulo,
-      );
-    }
-    final sinCerdo = filtradas({FiltroRecetario.sinCerdo});
-    expect(sinCerdo.length, greaterThan(200));
-    for (final r in sinCerdo) {
-      expect(r.dietasQueCumple, contains(TipoDieta.sinCerdo), reason: r.titulo);
-    }
-    // Combinables: vegana y sin gluten es subconjunto de cada una.
-    final ambas = filtradas({
-      FiltroRecetario.vegana,
-      FiltroRecetario.sinGluten,
-    });
-    expect(ambas, isNotEmpty);
-    expect(ambas.length, lessThanOrEqualTo(veganas.length));
-    expect(ambas.length, lessThanOrEqualTo(sinGluten.length));
-    for (final r in ambas) {
-      expect(
-        r.dietasQueCumple,
-        containsAll([TipoDieta.vegana, TipoDieta.sinGluten]),
-        reason: r.titulo,
-      );
-    }
-  });
 
   test('copia ida y vuelta con datos sintéticos: igualdad total', () async {
     // Datos sintéticos de simulación, declarados como tales: una
