@@ -14,10 +14,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Arranque en frío: tercer paso de bienvenida con doce tarjetas rápidas por familia («en casa sí / no gusta / ni probarlo») y aviso de primeras ideas de serie muy probadas.
 - Pantalla «Lo que ha aprendido de tu familia»: gustos por plato e ingrediente, visibles y editables.
 - Recordatorio amable de copia si pasa un mes sin exportar la copia completa (familia, recetas, historial y gustos en un fichero).
+- Perfil de quien cocina en pasos sencillos al abrir por primera vez (quién cocina y cómo quiere que le hable la app, familia, alergias como seguridad con confirmación por persona, tarjetas de gustos con su consecuencia, su cocina y tiempo, compras y resumen editable), configurable después en Ajustes en «Tu perfil»; el presupuesto no se pregunta al abrir, vive en Ajustes con Normal por defecto. «Todo queda en tu móvil. Sin cuentas y sin internet.» Los comensales siguen siendo la familia entera, incluido quien cocina; Hoy saluda con el trato elegido y preselecciona el tiempo habitual.
 - Integración continua en GitHub: formato, análisis y pruebas en cada push a main, con el APK de Android como artefacto descargable.
 
 ### Corregido
 
+- La bienvenida se abre sola al arrancar en frío (antes había que tocar «Empezar» y crear comensales a mano la saltaba entera): sin comensales pide nombres y alergias, con comensales ya creados los precarga en el perfil sin duplicarlos, y saltarlo no vuelve a insistir.
 - Alérgenos de serie: sulfitos en los platos con vinagre y pescado en los arroces y la fideuá con caldo de pescado. Una prueba comprueba ahora que los alérgenos declarados cubren los que delatan los ingredientes.
 
 ### Añadido

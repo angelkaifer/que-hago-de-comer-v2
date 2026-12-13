@@ -8,6 +8,7 @@ import 'package:nucleo/nucleo.dart';
 import '../ajustes/avisos.dart';
 import '../ajustes/modo_sencillo.dart';
 import '../ajustes/modulos_opcionales.dart';
+import '../ajustes/perfil.dart';
 import '../ajustes/preferencia_tema.dart';
 import '../ajustes/servicios.dart';
 import '../ajustes/tu_cocina.dart';
@@ -123,6 +124,8 @@ class AjustesPantalla extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         children: [
+          const _TuPerfil(),
+          const _Presupuesto(),
           TituloBloque(textos.apariencia),
           RadioGroup<PreferenciaTema>(
             groupValue: preferencia,
@@ -370,6 +373,90 @@ class _RecordatorioCopia extends ConsumerWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Entrada al perfil de quien cocina: se reabre con lo guardado
+/// precargado y permite cambiar cualquier paso sin duplicar comensales.
+class _TuPerfil extends ConsumerWidget {
+  const _TuPerfil();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textos = Textos.of(context);
+    final perfil = ref.watch(perfilProvider).value;
+    final trato = switch (perfil?.trato) {
+      Trato.directo => textos.tratoDirecto,
+      Trato.conHumor => textos.tratoHumor,
+      _ => textos.tratoCercano,
+    };
+    final presupuesto = switch (perfil?.presupuesto) {
+      Presupuesto.ajustado => textos.presupuestoAjustado,
+      Presupuesto.normal => textos.presupuestoNormal,
+      Presupuesto.holgado => textos.presupuestoHolgado,
+      _ => textos.presupuestoSinFijar,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TituloBloque(textos.tuPerfil),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.person_outline),
+          title: Text(textos.tuPerfil),
+          subtitle: Text(
+            perfil == null || perfil.nombre.isEmpty
+                ? textos.tuPerfilDetalle
+                : '${perfil.nombre} · $trato · '
+                      '${textos.tuCocinaDetalle(perfil.fuegos, perfil.horno ? 'si' : 'no')} · '
+                      '${textos.presupuestoTitulo}: $presupuesto',
+          ),
+          onTap: () => context.push('/bienvenida'),
+        ),
+      ],
+    );
+  }
+}
+
+/// Presupuesto de la compra: no se pregunta en la primera apertura,
+/// vive aquí con Normal por defecto.
+class _Presupuesto extends ConsumerWidget {
+  const _Presupuesto();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textos = Textos.of(context);
+    final perfil = ref.watch(perfilProvider).value;
+    if (perfil == null) return const SizedBox.shrink();
+    final etiquetas = {
+      Presupuesto.ajustado: textos.presupuestoAjustado,
+      Presupuesto.normal: textos.presupuestoNormal,
+      Presupuesto.holgado: textos.presupuestoHolgado,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TituloBloque(textos.presupuestoTitulo),
+        Text(textos.presupuestoAyuda),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final presupuesto in etiquetas.keys)
+              ChoiceChip(
+                label: Text(etiquetas[presupuesto]!),
+                selected: perfil.presupuesto == presupuesto,
+                onSelected: (_) => unawaited(
+                  ref
+                      .read(perfilProvider.notifier)
+                      .guardar(perfil.copiar(presupuesto: presupuesto)),
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

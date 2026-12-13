@@ -23,6 +23,7 @@ class PeticionPropuestas {
     this.presentes,
     this.presentesPara,
     this.minutos,
+    this.minutosTocados = false,
   });
 
   /// Momento elegido a mano, o null.
@@ -36,6 +37,10 @@ class PeticionPropuestas {
 
   /// Minutos disponibles, o null.
   final int? minutos;
+
+  /// Si el tiempo se eligió a mano; si no, manda el tiempo habitual del
+  /// perfil de quien cocina.
+  final bool minutosTocados;
 
   /// Momento efectivo.
   ///
@@ -73,11 +78,13 @@ class PeticionPropuestas {
     (Dia, Momento)? presentesPara,
     int? minutos,
     bool sinLimite = false,
+    bool? minutosTocados,
   }) => PeticionPropuestas(
     momento: momento ?? this.momento,
     presentes: presentes ?? this.presentes,
     presentesPara: presentesPara ?? this.presentesPara,
     minutos: sinLimite ? null : (minutos ?? this.minutos),
+    minutosTocados: minutosTocados ?? this.minutosTocados,
   );
 }
 
@@ -119,8 +126,11 @@ class PeticionControlador extends Notifier<PeticionPropuestas> {
   ///
   /// Args:
   ///   minutos: minutos, o null sin límite.
-  void elegirMinutos(int? minutos) =>
-      state = state._con(minutos: minutos, sinLimite: minutos == null);
+  void elegirMinutos(int? minutos) => state = state._con(
+    minutos: minutos,
+    sinLimite: minutos == null,
+    minutosTocados: true,
+  );
 }
 
 /// Proveedor de la petición en curso.

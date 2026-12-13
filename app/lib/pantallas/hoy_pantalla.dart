@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -6,6 +8,7 @@ import 'package:nucleo/nucleo.dart';
 
 import '../ajustes/modo_sencillo.dart';
 import '../ajustes/modulos_opcionales.dart';
+import '../ajustes/perfil.dart';
 import '../comun/cargando.dart';
 import '../comun/estado_vacio.dart';
 import '../comun/reloj.dart';
@@ -18,12 +21,32 @@ import '../l10n/app_localizations.dart';
 import '../restos/restos_vistas.dart';
 
 /// Pantalla principal: momento, quién come, tiempo y la semana.
-class HoyPantalla extends ConsumerWidget {
+class HoyPantalla extends ConsumerStatefulWidget {
   /// Crea la pantalla Hoy.
   const HoyPantalla({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HoyPantalla> createState() => _HoyState();
+}
+
+class _HoyState extends ConsumerState<HoyPantalla> {
+  @override
+  void initState() {
+    super.initState();
+    // Primera apertura: sin perfil hecho se abre solo, también con
+    // comensales ya creados a mano (se precargan, sin duplicarlos).
+    // Saltarlo lo marca hecho y no vuelve a insistir. Se lee del
+    // repositorio para no dejar proveedores cacheados en Hoy.
+    Future.microtask(() async {
+      final hecho = await ref
+          .read(repositorioAjustesProvider)
+          .leer(clavePerfilHecho);
+      if (hecho != '1' && mounted) unawaited(context.push('/bienvenida'));
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
     final ahora = ref.watch(relojProvider).ahora();
@@ -64,6 +87,19 @@ class HoyPantalla extends ConsumerWidget {
                             color: tema.colorScheme.onSurfaceVariant,
                           ),
                         ),
+                        if (ref.watch(perfilProvider).value case final perfil?
+                            when perfil.nombre.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(switch (perfil.trato) {
+                            Trato.directo => textos.saludoDirecto(
+                              perfil.nombre,
+                            ),
+                            Trato.cercano => textos.saludoCercano(
+                              perfil.nombre,
+                            ),
+                            Trato.conHumor => textos.saludoHumor(perfil.nombre),
+                          }, style: tema.textTheme.bodyMedium),
+                        ],
                       ],
                     ),
                   ),
@@ -115,6 +151,14 @@ class _Formulario extends ConsumerWidget {
     final tema = Theme.of(context);
     final peticion = ref.watch(peticionProvider);
     final control = ref.read(peticionProvider.notifier);
+    // Sin tocar el tiempo, preselecciona el habitual del perfil
+    // (entre semana o fin de semana); al tocarlo manda la elección.
+    final perfil = ref.watch(perfilProvider).value;
+    final minutosEfectivos = peticion.minutosTocados
+        ? peticion.minutos
+        : (perfil != null && perfil.nombre.isNotEmpty
+              ? perfil.tiempoPara(ahora)
+              : peticion.minutos);
     final presentes = ref.watch(presentesProvider);
     final sencillo = ref.watch(modoSencilloProvider).value ?? false;
     final todos = ref.watch(comensalesTodosProvider).value ?? comensales;
@@ -177,7 +221,7 @@ class _Formulario extends ConsumerWidget {
               for (final m in opcionesMinutos)
                 ChoiceChip(
                   label: Text(m == null ? textos.sinLimite : textos.minutos(m)),
-                  selected: peticion.minutos == m,
+                  selected: minutosEfectivos == m,
                   onSelected: (_) => control.elegirMinutos(m),
                 ),
             ],
@@ -187,7 +231,12 @@ class _Formulario extends ConsumerWidget {
         FilledButton(
           onPressed: presentes.isEmpty
               ? null
-              : () => context.push('/hoy/propuestas'),
+              : () {
+                  if (!peticion.minutosTocados) {
+                    control.elegirMinutos(minutosEfectivos);
+                  }
+                  context.push('/hoy/propuestas');
+                },
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
           child: Text(textos.dameTresIdeas),
         ),

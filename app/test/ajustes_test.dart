@@ -189,6 +189,8 @@ void main() {
       extra: [avisosProvider.overrideWithValue(avisos)],
     );
     await abrirAjustes(tester);
+    // «Tu perfil» y el presupuesto van arriba: el aviso queda más abajo.
+    await buscar(tester, find.text('11:00'));
     expect(find.text('11:00'), findsOneWidget);
   });
 

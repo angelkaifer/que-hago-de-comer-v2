@@ -61,7 +61,7 @@
   },
   "hoyMinuscula": "Hoy",
   "ayer": "Ayer",
-  "bienvenidaPaso": "Primer uso, paso {paso} de 3",
+  "bienvenidaPaso": "Tu perfil, paso {paso} de 7",
   "@bienvenidaPaso": {
     "placeholders": {
       "paso": {
@@ -1586,9 +1586,9 @@
   },
   "bienvenidaTarjetas": "Esto en casa…",
   "bienvenidaTarjetasDetalle": "Doce tarjetas rápidas para que las primeras ideas ya sepan algo de tu familia. Puedes saltarlo y corregirlo cuando quieras en «Lo que ha aprendido».",
-  "tarjetaSi": "En casa sí",
+  "tarjetaSi": "En casa gusta",
   "tarjetaNo": "No gusta",
-  "tarjetaNiProbarlo": "Ni probarlo",
+  "tarjetaNiProbarlo": "Ni probarlo: fuera de las ideas",
   "primerasIdeas": "Primeras ideas: recetas de serie muy probadas. Con lo que cocinéis, la app irá aprendiendo los gustos de tu familia.",
   "modulosOpcionales": "Y además, si quieres",
   "modulosOpcionalesDetalle": "Despensa, restos, gasto y tickets acompañan a «Hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.",
@@ -1604,5 +1604,86 @@
   "quitarAprendido": "Quitar",
   "copiaRecordatorio": "Hace más de un mes de tu última copia. Exporta una y guárdala fuera del móvil: lleva tu familia, tus recetas, el historial y los gustos.",
   "copiaCompletaDetalle": "Un solo fichero con tu familia, tus recetas, el historial y los gustos. Guárdalo en Drive, iCloud o el correo.",
+  "quienCocinaCasa": "¿Quién cocina en casa?",
+  "quienCocinaCasaDetalle": "La app habla contigo, que eres quien suele cocinar. Tu familia entera, tú incluido, queda en Comensales: de sus gustos y alergias aprenden las ideas de cada día.",
+  "tuNombre": "Tu nombre",
+  "tratoTitulo": "¿Cómo quieres que te hable?",
+  "tratoDirecto": "Directo",
+  "tratoDirectoDetalle": "Al grano, sin rodeos",
+  "tratoCercano": "Cercano",
+  "tratoCercanoDetalle": "Como de la familia",
+  "tratoHumor": "Con humor",
+  "tratoHumorDetalle": "Un toque de guasa",
+  "familiaTitulo": "¿Para quién cocinas?",
+  "familiaDetalle": "Añade a cada persona que suele comer en casa, tú incluido. Solo hace falta el nombre; lo demás lo puedes completar después en Comensales.",
+  "gustosTitulo": "Gustos y vetos",
+  "gustosDetalle": "Primero las alergias de cada comensal y después doce tarjetas rápidas de la familia.",
+  "tiempoSemana": "Entre semana suelo tener",
+  "tiempoFinde": "El fin de semana suelo tener",
+  "comprasTitulo": "Cómo compras y guardas",
+  "comprasDetalle": "Despensa y restos acompañan a «Hoy», pero no hacen falta: apagarlos no borra sus datos y la app sigue completa sin ellos.",
+  "presupuestoTitulo": "Presupuesto de la compra",
+  "presupuestoSinFijar": "Sin fijar",
+  "presupuestoAjustado": "Ajustado",
+  "presupuestoNormal": "Normal",
+  "presupuestoHolgado": "Holgado",
+  "resumenTitulo": "Así te conoce la app",
+  "resumenDetalle": "Esto es lo que has elegido. Puedes cambiar cualquier paso ahora o cuando quieras en Ajustes, en «Tu perfil».",
+  "atras": "Atrás",
+  "guardarPerfil": "Guardar mi perfil",
+  "tarjetasMarcadas": "{n, plural, =0{Ninguna tarjeta marcada} =1{1 tarjeta marcada} other{{n} tarjetas marcadas}}",
+  "@tarjetasMarcadas": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "saludoDirecto": "Hola, {nombre}.",
+  "@saludoDirecto": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "saludoCercano": "Hola, {nombre}. ¿Qué cocinamos hoy?",
+  "@saludoCercano": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "saludoHumor": "Hola, {nombre}. A ver qué sale hoy de esa cocina.",
+  "@saludoHumor": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "tuPerfil": "Tu perfil",
+  "tuPerfilDetalle": "Quién cocina, cómo te habla la app, tu cocina, tu tiempo y cómo compras. Cámbialo cuando quieras.",
+  "confianzaMovil": "Todo queda en tu móvil. Sin cuentas y sin internet.",
+  "nombreAyuda": "Escribe tu nombre para seguir, o pulsa Saltar y lo hacemos otro día",
+  "quienMasCome": "¿Quién más come en casa?",
+  "quienMasComeDetalle": "Tu familia entera, tú incluido. Solo hace falta el nombre; lo demás lo puedes completar después en Comensales.",
+  "alergiasSeguridadTitulo": "Alergias: esto es seguridad",
+  "alergiasSeguridadDetalle": "Según lo que apuntes aquí, la app no propondrá platos con eso. Revisa siempre la etiqueta.",
+  "ningunaAlergiaPregunta": "¿{nombre} no tiene ninguna alergia?",
+  "@ningunaAlergiaPregunta": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "ninguna": "Ninguna",
+  "volverAMirar": "Volver a mirar",
+  "gustosTarjetasTitulo": "Y de gustos, ¿qué tal?",
+  "gustosTarjetasDetalle": "Esto es solo gusto: se puede cambiar cuando quieras.",
+  "resumenAprendidoLinea": "Si algo no encaja, se corrige en Lo que ha aprendido: manda lo que digas tú.",
+  "presupuestoAyuda": "Solo sirve para ajustar las ideas de platos. Puedes cambiarlo cuando quieras.",
   "fuenteOficialAlergenos": "Los 14 alérgenos de declaración obligatoria en la UE, según la AESAN."
 }

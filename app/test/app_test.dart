@@ -30,24 +30,33 @@ void main() {
     expect(_momentoSeleccionado(tester), Momento.cena);
   });
 
-  testWidgets('sin comensales invita a empezar y la bienvenida los crea', (
+  testWidgets('sin comensales el perfil se abre solo y los crea', (
     tester,
   ) async {
-    await abrir(tester, DateTime(2026, 12, 11, 13));
+    await abrir(tester, DateTime(2026, 12, 11, 13), bienvenidaHecha: false);
     expect(find.byType(SegmentedButton<Momento>), findsNothing);
 
-    await tocar(tester, find.text('Empezar'));
-    expect(find.text('¿Para quién cocinas?'), findsOneWidget);
-    for (final nombre in ['Carmen', 'Lucía']) {
-      await tester.enterText(find.byType(TextField), nombre);
-      await tocar(tester, find.text('Añadir'));
-    }
+    // Paso 1: quien cocina; paso 2: la familia.
+    expect(find.text('¿Quién cocina en casa?'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Carmen');
     await tocar(tester, find.text('Siguiente'));
+    await buscar(tester, find.text('Añadir'));
+    await tester.enterText(find.byType(TextField).last, 'Lucía');
+    await tocar(tester, find.text('Añadir'));
+    await tocar(tester, find.text('Siguiente'));
+    // Paso 3: alergias, con confirmación para Carmen.
     await tocar(tester, find.widgetWithText(FilterChip, 'Gluten').last);
     await tocar(tester, find.text('Siguiente'));
-    await buscar(tester, find.text('Listo'));
-    await tocar(tester, find.text('Listo'));
+    expect(find.text('¿Carmen no tiene ninguna alergia?'), findsOneWidget);
+    await tocar(tester, find.text('Ninguna'));
+    // Pasos 4 a 6: tarjetas, cocina y compras.
+    await tocar(tester, find.text('Siguiente'));
+    await tocar(tester, find.text('Siguiente'));
+    await tocar(tester, find.text('Siguiente'));
+    expect(find.text('Así te conoce la app'), findsOneWidget);
+    await tocar(tester, find.text('Guardar mi perfil'));
 
+    await buscar(tester, find.text('Ideas para Carmen y Lucía'));
     expect(find.text('Ideas para Carmen y Lucía'), findsOneWidget);
     expect(find.textContaining('Lucía: alergia a gluten'), findsOneWidget);
   });

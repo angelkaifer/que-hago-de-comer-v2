@@ -59,6 +59,7 @@ Future<BaseDatos> abrir(
   DateTime ahora, {
   BaseDatos? base,
   List<Comensal> comensales = const [],
+  bool bienvenidaHecha = true,
   List<Override> extra = const [],
   RelojMovil? relojMovil,
 }) async {
@@ -67,6 +68,12 @@ Future<BaseDatos> abrir(
     final repo = RepositorioComensalesSql(db);
     for (final c in comensales) {
       await repo.guardar(c);
+    }
+    if (bienvenidaHecha) {
+      // Perfil ya hecho: no se abre solo en cada test. Los tests de
+      // arranque en frío pasan bienvenidaHecha: false.
+      await RepositorioAjustesSql(db).escribir('bienvenida_hecha', '1');
+      await RepositorioAjustesSql(db).escribir('perfil_hecho', '1');
     }
     final carpeta = await Directory.systemTemp.createTemp('fotos');
     addTearDown(() => tester.runAsync(() => carpeta.delete(recursive: true)));

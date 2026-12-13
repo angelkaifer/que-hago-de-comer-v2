@@ -49,9 +49,20 @@ class ComensalesPantalla extends ConsumerWidget {
       body: Cargando(
         valor: ref.watch(comensalesTodosProvider),
         datos: (comensales) => comensales.isEmpty
-            ? EstadoVacio(
-                icono: Icons.people_outline,
-                texto: textos.comensalesVacio,
+            ? ListView(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                children: [
+                  EstadoVacio(
+                    icono: Icons.people_outline,
+                    texto: textos.comensalesVacio,
+                  ),
+                  Center(
+                    child: FilledButton(
+                      onPressed: () => context.push('/bienvenida'),
+                      child: Text(textos.empezar),
+                    ),
+                  ),
+                ],
               )
             : ListView(
                 padding: const EdgeInsets.only(bottom: 88),
