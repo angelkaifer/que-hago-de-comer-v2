@@ -91,30 +91,31 @@ void main() {
     });
   });
 
-  testWidgets('las cuatro pestañas son Hoy, Recetario, Cocina y Casa', (
-    tester,
-  ) async {
-    await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
-    for (final pestana in ['Hoy', 'Recetario', 'Cocina', 'Casa']) {
-      expect(
+  testWidgets(
+    'las cuatro pestañas son Ideas de hoy, Recetario, Cocina y Casa',
+    (tester) async {
+      await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
+      for (final pestana in ['Ideas de hoy', 'Recetario', 'Cocina', 'Casa']) {
+        expect(
+          find.descendant(
+            of: find.byType(NavigationBar),
+            matching: find.text(pestana),
+          ),
+          findsOneWidget,
+        );
+      }
+      await tocar(
+        tester,
         find.descendant(
           of: find.byType(NavigationBar),
-          matching: find.text(pestana),
+          matching: find.text('Casa'),
         ),
-        findsOneWidget,
       );
-    }
-    await tocar(
-      tester,
-      find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.text('Casa'),
-      ),
-    );
-    expect(find.text('Comensales'), findsOneWidget);
-    expect(find.text('Historial'), findsOneWidget);
-    expect(find.text('Lo que ha aprendido de tu familia'), findsOneWidget);
-  });
+      expect(find.text('Comensales'), findsOneWidget);
+      expect(find.text('Historial'), findsOneWidget);
+      expect(find.text('Lo que ha aprendido de tu familia'), findsOneWidget);
+    },
+  );
 
   testWidgets('tres ideas con foto de fondo, porqué y contexto', (
     tester,

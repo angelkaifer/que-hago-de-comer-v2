@@ -1,0 +1,53 @@
+# Fotos de las 402 recetas.
+#
+# Cada receta de la semilla tiene su foto concreta fijada en
+# tool/recetas_fijadas.json: elegida a ojo (el plato que se ve es el de
+# la receta), con licencia libre revisada y crédito. La subida por
+# instantánea de texto no admite binarios: este trabajo descarga las
+# 402 fotos de sus fuentes, las recomprime a WebP (800 px, calidad 75),
+# regenera los créditos y clavesConFoto, borra los JPG antiguos y deja
+# todo en el repositorio, para que entren en el APK.
+#
+# Uso (un solo paso): copiar este fichero a
+# .github/workflows/fotos-recetas.yml y subirlo a main; al subirlo se
+# ejecuta solo. También se puede lanzar a mano desde Actions. Si las
+# 402 fotos ya están, no hace nada.
+
+name: Fotos de las recetas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/fotos-recetas.yml
+      - tool/recetas_fijadas.json
+      - tool/fotos_recetas.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recetas:
+    name: Descargar las 402 fotos
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Descargar y recomprimir las 402 fotos
+        run: |
+          if [ "$(ls app/assets/recetas/*.webp 2>/dev/null | wc -l)" -ge 402 ]; then
+            echo "Las 402 fotos ya están; nada que hacer."
+            exit 0
+          fi
+          python3 -m pip install --quiet Pillow
+          python3 tool/fotos_recetas.py
+          ls app/assets/recetas/*.webp | wc -l
+          du -sh app/assets/recetas
+      - name: Dejar las fotos en el repositorio
+        run: |
+          git config user.name "Angel Kaifer Guzman"
+          git config user.email "267691279+angelkaifer@users.noreply.github.com"
+          git add app/assets/recetas packages/datos/lib/src/semilla/fotos.dart
+          git commit -m "feat(recetario): foto acorde con crédito para las 402 recetas" || exit 0
+          git push

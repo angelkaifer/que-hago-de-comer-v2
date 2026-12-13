@@ -185,7 +185,7 @@ void main() {
       tester,
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Hoy'),
+        matching: find.text('Ideas de hoy'),
       ),
     );
 

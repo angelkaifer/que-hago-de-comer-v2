@@ -256,7 +256,7 @@ void main() {
 
       await tester.tap(find.byType(BackButton).first);
       await asentar(tester);
-      await tocar(tester, find.text('Hoy'));
+      await tocar(tester, find.text('Ideas de hoy'));
       await tocar(tester, find.byTooltip('Ajustes'));
       await buscar(tester, find.text('Automático'));
       await capturar(tester, n('19-ajustes-tema'));

@@ -324,7 +324,7 @@ class _TuCocina extends ConsumerWidget {
   }
 }
 
-/// Interruptores de los módulos que acompañan a «Hoy» sin ser la promesa.
+/// Interruptores de los módulos que acompañan a «Ideas de hoy» sin ser la promesa.
 class _ModulosOpcionales extends ConsumerWidget {
   const _ModulosOpcionales();
 

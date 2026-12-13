@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 
-/// Marco con las cuatro pestañas: Hoy, Recetario, Cocina y Casa.
+/// Marco con las cuatro pestañas: Ideas de hoy, Recetario, Cocina y Casa.
 ///
-/// Los ajustes van arriba (en Hoy y en Casa), no en la barra: la barra es
+/// Los ajustes van arriba (en Ideas de hoy y en Casa), no en la barra: la barra es
 /// para lo de cada día. Despensa, comensales e historial viven dentro de
 /// Cocina y Casa, sin pestaña propia.
 class MarcoPrincipal extends ConsumerWidget {

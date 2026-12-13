@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 import 'package:nucleo/nucleo.dart';
 
@@ -180,6 +182,12 @@ class RepositorioRecetasSql implements RepositorioRecetas {
           cultura: f.cultura,
           coste: f.coste,
           aptaDesayuno: f.aptaDesayuno,
+          alias: f.alias == null
+              ? const []
+              : [
+                  for (final a in jsonDecode(f.alias!) as List<Object?>)
+                    a as String,
+                ],
           guion: f.guion == null ? null : GuionReceta.desdeTexto(f.guion!),
           etiquetas: {
             for (final e in etiquetas)
@@ -231,6 +239,7 @@ class RepositorioRecetasSql implements RepositorioRecetas {
       cultura: Value(receta.cultura),
       coste: Value(receta.coste),
       aptaDesayuno: Value(receta.aptaDesayuno),
+      alias: Value(receta.alias.isEmpty ? null : jsonEncode(receta.alias)),
       guion: Value(receta.guion?.aTexto()),
       actualizadaEn: Value(marca),
     );

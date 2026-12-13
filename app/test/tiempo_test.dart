@@ -164,7 +164,7 @@ void main() {
     );
   });
 
-  testWidgets('40. lo congelado sale en Hoy cuando le quedan 7 días', (
+  testWidgets('40. lo congelado sale en Ideas de hoy cuando le quedan 7 días', (
     tester,
   ) async {
     final (_, reloj) = await abrirConReloj(tester, (db, recetas) async {

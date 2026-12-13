@@ -213,7 +213,7 @@ void main() {
       await tocar(tester, find.text('Siguiente'));
       await tocar(tester, find.text('Guardar mi perfil'));
 
-      // 21. Resto en Hoy, cada cosa en su línea; y el «¿qué tal?».
+      // 21. Resto en Ideas de hoy, cada cosa en su línea; y el «¿qué tal?».
       await capturar(tester, n('05-hoy-resto'));
       await buscar(tester, find.text('Opinar'));
       await tocar(tester, find.text('Opinar'));
@@ -303,7 +303,7 @@ void main() {
       // 25. Ajustes: «Noche en la cocina» y Automático con sus horas.
       await tester.tap(find.byType(BackButton).first);
       await asentar(tester);
-      await tocar(tester, find.text('Hoy'));
+      await tocar(tester, find.text('Ideas de hoy'));
       await tocar(tester, find.byTooltip('Ajustes'));
       await buscar(tester, find.text('Automático'));
       await capturar(tester, n('19-ajustes-tema'));

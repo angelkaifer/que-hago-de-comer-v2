@@ -523,6 +523,15 @@ class _Cabecera extends StatelessWidget {
             header: true,
             child: Text(receta.titulo, style: tema.textTheme.headlineSmall),
           ),
+          if (receta.alias.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              textos.aliasTambien(receta.alias.join(' · ')),
+              style: tema.textTheme.bodyMedium?.copyWith(
+                color: tema.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
           const SizedBox(height: 14),
           Row(
             children: [
@@ -1113,10 +1122,9 @@ class _ElegirOtroPlatoEstado extends State<_ElegirOtroPlato> {
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
-    final f = normalizar(_filtro);
     final lista = [
       for (final r in widget.recetas)
-        if (f.isEmpty || normalizar(r.titulo).contains(f)) r,
+        if (r.coincideConBusqueda(_filtro)) r,
     ]..sort((a, b) => normalizar(a.titulo).compareTo(normalizar(b.titulo)));
     return SafeArea(
       child: SizedBox(

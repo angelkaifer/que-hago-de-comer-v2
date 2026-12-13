@@ -114,7 +114,9 @@ void main() {
 
     await tocar(tester, find.text('Recetario'));
     expect(
-      find.text('Buscar por nombre o ingredientes (calabacín, huevo)'),
+      find.text(
+        'Buscar por nombre, alias o ingredientes (papas, frijoles, huevo)',
+      ),
       findsOneWidget,
     );
 

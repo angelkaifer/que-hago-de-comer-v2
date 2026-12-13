@@ -83,6 +83,10 @@ class AvisosSeccion extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(textos.recordatorioCocinarDetalle),
+        ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(textos.avisosAutomaticos),

@@ -59,7 +59,13 @@ void main() {
   testWidgets('valora una receta por comensal', (tester) async {
     final db = await abrir(tester, hoy, comensales: familia);
     await tocar(tester, find.text('Recetario'));
+    // La rejilla es perezosa y con 402 platos «Lentejas estofadas» no
+    // está construida al abrir: se busca primero, como haría la familia.
+    await tester.enterText(find.byType(TextField), 'lentejas estofadas');
+    await asentar(tester);
     await tocar(tester, find.text('Lentejas estofadas'));
+    // La ficha es larga: los gustos quedan bajo el pliegue.
+    await buscar(tester, find.widgetWithText(ChoiceChip, 'Le gusta').first);
     await tocar(tester, find.widgetWithText(ChoiceChip, 'Le gusta').first);
 
     final gustos = (await tester.runAsync(

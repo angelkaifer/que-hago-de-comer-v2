@@ -112,6 +112,9 @@ class Recetas extends Table {
 
   /// Sirve también para desayuno o merienda (esquema 9).
   BoolColumn get aptaDesayuno => boolean().withDefault(const Constant(false))();
+
+  /// Alias locales en JSON (esquema 10): otros nombres del plato.
+  TextColumn get alias => text().nullable()();
   TextColumn get creadaEn => text()();
   TextColumn get actualizadaEn => text()();
 

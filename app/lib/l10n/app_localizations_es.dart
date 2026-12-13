@@ -13,7 +13,7 @@ class TextosEs extends Textos {
   String get appTitulo => '¿Qué hago de comer?';
 
   @override
-  String get navHoy => 'Hoy';
+  String get navHoy => 'Ideas de hoy';
 
   @override
   String get navRecetario => 'Recetario';
@@ -115,10 +115,10 @@ class TextosEs extends Textos {
       'Cambia solo cuando cambias el tema del sistema';
 
   @override
-  String get temaOscuro => 'Oscuro';
+  String get temaOscuro => 'Noche en la cocina';
 
   @override
-  String get temaClaro => 'Claro';
+  String get temaClaro => 'Clara y directa';
 
   @override
   String get empezar => 'Empezar';
@@ -489,7 +489,7 @@ class TextosEs extends Textos {
 
   @override
   String get activoDetalle =>
-      'Si lo desactivas, deja de salir en Hoy, pero se conserva su historial.';
+      'Si lo desactivas, deja de salir en «Ideas de hoy», pero se conserva su historial.';
 
   @override
   String get alergias => 'Alergias';
@@ -586,13 +586,15 @@ class TextosEs extends Textos {
   String get avisoComidaTitulo => '¿Qué hago de comer?';
 
   @override
-  String get avisoComidaCuerpo => 'Tienes tres ideas para la comida.';
+  String get avisoComidaCuerpo =>
+      'Hora de pensar la comida. Toca para ver las ideas o añadir un plato.';
 
   @override
   String get avisoCenaTitulo => '¿Qué hago de cenar?';
 
   @override
-  String get avisoCenaCuerpo => 'Tienes tres ideas para la cena.';
+  String get avisoCenaCuerpo =>
+      'Hora de pensar la cena. Toca para ver las ideas o añadir un plato.';
 
   @override
   String get avisosConNombre => 'Avisos con nombre';
@@ -1073,7 +1075,7 @@ class TextosEs extends Textos {
 
   @override
   String get buscarRecetaIngredientes =>
-      'Buscar por nombre o ingredientes (calabacín, huevo)';
+      'Buscar por nombre, alias o ingredientes (papas, frijoles, huevo)';
 
   @override
   String get avisoAlergenos =>
@@ -1299,7 +1301,7 @@ class TextosEs extends Textos {
   }
 
   @override
-  String get lasComemos => 'Las comemos';
+  String get lasComemos => 'Nos lo comemos';
 
   @override
   String get yaNoEstan => 'Ya no están';
@@ -1510,7 +1512,8 @@ class TextosEs extends Textos {
   String get modoSencillo => 'Modo sencillo';
 
   @override
-  String get modoSencilloDetalle => 'Letra más grande y menos opciones en Hoy.';
+  String get modoSencilloDetalle =>
+      'Letra más grande y menos opciones en «Ideas de hoy».';
 
   @override
   String get invitacionDespensa => '¿Te ayudo con la despensa?';
@@ -2358,7 +2361,7 @@ class TextosEs extends Textos {
 
   @override
   String get modulosOpcionalesDetalle =>
-      'Despensa, restos, gasto y tickets acompañan a «Hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.';
+      'Despensa, restos, gasto y tickets acompañan a «Ideas de hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.';
 
   @override
   String get moduloDespensa => 'Despensa y lista de la compra';
@@ -2456,7 +2459,7 @@ class TextosEs extends Textos {
 
   @override
   String get comprasDetalle =>
-      'Despensa y restos acompañan a «Hoy», pero no hacen falta: apagarlos no borra sus datos y la app sigue completa sin ellos.';
+      'Despensa y restos acompañan a «Ideas de hoy», pero no hacen falta: apagarlos no borra sus datos y la app sigue completa sin ellos.';
 
   @override
   String get presupuestoTitulo => 'Presupuesto de la compra';
@@ -2526,7 +2529,7 @@ class TextosEs extends Textos {
 
   @override
   String get nombreAyuda =>
-      'Escribe tu nombre para seguir, o pulsa Saltar y lo hacemos otro día';
+      'Si lo dejas en blanco no pasa nada: pulsa Siguiente y seguimos sin nombre. Puedes ponerlo cuando quieras en Ajustes.';
 
   @override
   String get quienMasCome => '¿Quién más come en casa?';
@@ -2571,4 +2574,278 @@ class TextosEs extends Textos {
   @override
   String get fuenteOficialAlergenos =>
       'Los 14 alérgenos de declaración obligatoria en la UE, según la AESAN.';
+
+  @override
+  String get bienvenidaTitulo => '¡Hola! Esto es «¿Qué hago de comer?»';
+
+  @override
+  String get bienvenidaQueHace =>
+      'Cada día te propone tres ideas de comida o cena pensadas para tu familia: lo que les gusta, lo que no pueden comer y el tiempo que tienes. Tú eliges una y la app te guía paso a paso mientras cocinas.';
+
+  @override
+  String get bienvenidaParaQuePerfil =>
+      'Para que las ideas acierten desde el primer día, te hacemos unas preguntas cortas: quién cocina, quién come en casa, alergias, gustos y tu cocina. Son dos minutos y puedes cambiarlo todo cuando quieras en Ajustes.';
+
+  @override
+  String get bienvenidaPrivacidad =>
+      'Todo queda en tu móvil. Sin cuentas y sin internet: la app funciona igual en modo avión.';
+
+  @override
+  String get crearMiPerfil => 'Crear mi perfil';
+
+  @override
+  String get saltarPorAhora => 'Saltar por ahora';
+
+  @override
+  String get salirSinGuardarPregunta =>
+      'Vas a salir sin guardar el perfil, ¿seguro? Puedes personalizarlo cuando quieras en Ajustes.';
+
+  @override
+  String get seguirConPerfil => 'Seguir con el perfil';
+
+  @override
+  String get salirSinGuardar => 'Salir sin guardar';
+
+  @override
+  String get comprasDespensaTitulo => 'Despensa y lista de la compra';
+
+  @override
+  String get comprasDespensaDetalle =>
+      'La app aprende lo que suele haber en casa sin que escanees nada: marcas una vez lo que siempre hay, apuntas la compra en un gesto (o le haces una foto al ticket) y lo cocinado se descuenta solo. Con eso, las ideas de cada día aprovechan lo que ya tienes —si hay huevos y patatas, la tortilla sube en la lista— y la lista de la compra sale casi sola. Ejemplo: se acaba el arroz, lo marcas y aparece en la lista antes de que te falte cocinando.';
+
+  @override
+  String get comprasRestosTitulo => 'Restos que sobran';
+
+  @override
+  String get comprasRestosDetalle =>
+      'Cuando sobra comida, la app lo apunta con su plazo: «En la nevera: lentejas, cómelo hoy». Al día siguiente te lo recuerda en «Ideas de hoy» antes de proponerte cocinar otra cosa, te dice según lo apuntado para quién es apto y lleva la cuenta de lo que ahorras comiéndolo en vez de tirarlo. Ejemplo: sobran dos raciones de pollo al horno el domingo y el lunes cenáis sin cocinar.';
+
+  @override
+  String get comprasSinActivar =>
+      'Puedes dejarlos apagados: la app sigue completa sin ellos y encenderlos luego no borra nada. Son una ayuda, no un requisito.';
+
+  @override
+  String get filtrosDietaNota =>
+      'Según los ingredientes apuntados en cada receta. Revisa siempre la etiqueta de cada producto: un ingrediente puede cambiar según la marca.';
+
+  @override
+  String get nosLoComemos => 'Nos lo comemos';
+
+  @override
+  String get noTengo => 'No tengo';
+
+  @override
+  String noTengoEditar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'No tengo ($n)',
+      one: 'No tengo (1)',
+      zero: 'Marcar lo que no tengo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noTengoDetalle =>
+      'Marca lo que se ha acabado en casa. La app dejará de darlo por hecho en las ideas y podrá ponerlo en la lista de la compra. Si te equivocas, desmárcalo y vuelve a contar como que hay.';
+
+  @override
+  String noTengoMarcados(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cosas marcadas como que no tienes',
+      one: '1 cosa marcada como que no tienes',
+      zero: 'Nada marcado como que no tienes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get despensaIdeaTitulo =>
+      '¿Y esto para qué sirve? Para las ideas de cada día';
+
+  @override
+  String get despensaIdeaDetalle =>
+      'Con lo que hay en casa, las tres ideas de «Ideas de hoy» se ordenan mejor: suben los platos que puedes hacer sin comprar nada y bajan los que piden ingredientes que no tienes. En el recetario, el filtro «Con lo que hay en casa» enseña solo esos platos, y cada tarjeta dice «Tienes todo» o qué te falta. Ejemplo: si apuntas que hay huevos, patatas y cebolla, la tortilla de patatas te saldrá entre las ideas; si marcas que no tienes huevos, dejará de salir hasta que compres.';
+
+  @override
+  String get verIdeasConLoQueHay => 'Ver las ideas de hoy';
+
+  @override
+  String get aceptar => 'Aceptar';
+
+  @override
+  String get opinionSinAceptar =>
+      'Marca lo que os ha parecido y pulsa Aceptar. Si cierras sin aceptar, no se guarda nada nuevo.';
+
+  @override
+  String get temaAutomatico => 'Automático';
+
+  @override
+  String get temaAutomaticoDetalle =>
+      'Claro de día y «Noche en la cocina» de 20:00 a 07:00, según la hora de tu móvil';
+
+  @override
+  String get temaOscuroDetalle =>
+      'Oscuro, pensado para cocinar por la tarde y de noche';
+
+  @override
+  String get temaClaroDetalle => 'Claro, para el día a día';
+
+  @override
+  String get cocinarDosPlatos => 'Cocinar dos platos a la vez';
+
+  @override
+  String get cocinarDosPlatosDetalle =>
+      'Elige otro plato y la app mezcla los pasos de los dos por horas, para que terminen a la vez.';
+
+  @override
+  String get anadirOtroPlato => 'Añadir otro plato a la vez';
+
+  @override
+  String get leyendoPaso => 'Leyendo el paso…';
+
+  @override
+  String get lecturaPausada => 'Lectura en pausa';
+
+  @override
+  String get pausarLectura => 'Pausar la lectura';
+
+  @override
+  String get seguirLeyendo => 'Seguir leyendo';
+
+  @override
+  String get miFotoPasoAyuda =>
+      '¿Quieres ver cómo te queda a ti? Pon tu foto de este paso: la próxima vez se enseñará aquí, en vez de la de serie.';
+
+  @override
+  String get sinFotoPasoAyuda =>
+      'Este paso no tiene foto de serie acorde. Si quieres, pon la tuya y la verás aquí la próxima vez.';
+
+  @override
+  String get anadirPlato => 'Añadir un plato';
+
+  @override
+  String get anadirPlatoDetalle =>
+      'Elige un plato del recetario y apúntalo para ahora, sin pasar por las tres ideas.';
+
+  @override
+  String get menuTitulo => 'Menú de la semana';
+
+  @override
+  String get menuDetalle =>
+      'La app propone el menú con el patrón que elijas. Puedes ir a un día concreto, cambiar un plato o saltarte un día o un plato sin castigo: el resto del menú no se rompe.';
+
+  @override
+  String get menuPatron => 'Patrón del menú';
+
+  @override
+  String menuPatronFuente(String fuente) {
+    return 'Respaldo: $fuente';
+  }
+
+  @override
+  String get menuSemana => 'Semana';
+
+  @override
+  String get menuMes => 'Mes';
+
+  @override
+  String get menuDia => 'Día';
+
+  @override
+  String get menuProponer => 'Proponer menú';
+
+  @override
+  String get menuRegenerar => 'Volver a proponer';
+
+  @override
+  String get menuSaltarDia => 'Saltarme este día';
+
+  @override
+  String get menuSaltarPlato => 'Saltarme este plato';
+
+  @override
+  String get menuSaltado =>
+      'Saltado, sin castigo. El resto del menú sigue igual.';
+
+  @override
+  String get menuDeshacerSalto => 'Ya no me lo salto';
+
+  @override
+  String get menuSinPlato =>
+      'Sin plato que encaje según lo apuntado. Prueba otro patrón o revisa alergias y restricciones.';
+
+  @override
+  String get menuCambiarPlato => 'Cambiar este plato';
+
+  @override
+  String get menuIrAlDia => 'Ir a este día';
+
+  @override
+  String get menuHoy => 'Hoy en el menú';
+
+  @override
+  String get menuRestriccionesTitulo => 'Restricciones, aparte del patrón';
+
+  @override
+  String get menuRestriccionesDetalle =>
+      '«Sin cerdo» y «sin gluten» no son patrones: son restricciones de una persona. Se marcan en su ficha y la app las aplica en los filtros, en las ideas y en el menú, según los ingredientes apuntados en cada receta. Revisa siempre la etiqueta de cada producto.';
+
+  @override
+  String get menuSeguridad =>
+      'Según los ingredientes apuntados en cada receta y las alergias y restricciones de tu familia. Revisa siempre la etiqueta de cada producto: un ingrediente puede cambiar según la marca.';
+
+  @override
+  String aparteTitulo(String nombre) {
+    return 'Y para $nombre, un plato aparte';
+  }
+
+  @override
+  String aparteDetalle(String nombre) {
+    return 'La recomendación de arriba es la común para el resto de la familia. A $nombre no le encaja según lo apuntado, así que este plato es solo para $nombre, seguro según los ingredientes apuntados y lo que tienes marcado de $nombre.';
+  }
+
+  @override
+  String get aparteCocinar => 'Cocinar el aparte';
+
+  @override
+  String get queComisteisTitulo => 'Ayer no apuntaste nada. ¿Qué comisteis?';
+
+  @override
+  String get queComisteisDetalle =>
+      'Cuéntalo y la app aprende la rotación sin suponer que seguiste su recomendación. No te pregunta si gustó antes de probarlo: solo qué fue.';
+
+  @override
+  String get queComisteisReceta => 'Una receta de la app';
+
+  @override
+  String get queComisteisOtra => 'Otra cosa';
+
+  @override
+  String get queComisteisFuera => 'Fuera de casa';
+
+  @override
+  String get queComisteisOtraHint => 'Qué fue, en pocas palabras';
+
+  @override
+  String get queComisteisGuardar => 'Apuntarlo';
+
+  @override
+  String get queComisteisAhoraNo => 'Ahora no';
+
+  @override
+  String get queComisteisGracias =>
+      'Apuntado. La rotación lo tendrá en cuenta.';
+
+  @override
+  String get recordatorioCocinarDetalle =>
+      'A la hora de cocinar te avisa y, al tocar el aviso, puedes añadir un plato en ese momento. Solo suena si lo activas aquí y das permiso; ningún aviso más.';
+
+  @override
+  String aliasTambien(String alias) {
+    return 'También se conoce como: $alias';
+  }
 }

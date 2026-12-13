@@ -99,8 +99,13 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
     if (mounted) setState(() => _respondidas.add(baseId));
   }
 
-  Future<void> _elegir(Receta receta) async {
+  Future<void> _elegir(Receta receta, {int? aparteId}) async {
     final dia = Dia.de(ref.read(relojProvider).ahora());
+    // Con plato aparte, la común es para el resto: no se apunta como
+    // comida de quien tiene su plato propio.
+    final presentes = aparteId == null
+        ? _presentes
+        : _presentes.where((id) => id != aparteId).toSet();
     try {
       final previa = await ref
           .read(registrarComidaProvider)
@@ -108,7 +113,7 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
             dia: dia,
             momento: _momento,
             recetaId: receta.id,
-            presentes: _presentes,
+            presentes: presentes,
           );
       ref.invalidate(historialProvider);
       if (!mounted) return;
@@ -219,11 +224,20 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                       for (final b in p.preguntar)
                         if (!_respondidas.contains(b)) b,
                     ],
-                    alElegir: () => _elegir(p.receta),
+                    alElegir: () => _elegir(
+                      p.receta,
+                      aparteId: resultado.aparte?.comensalId,
+                    ),
                     alVer: () => context.push('/receta/${p.receta.id}'),
                     alHoyNo: () => _hoyNo(p.receta),
                     alResponder: _responder,
                   ),
+              if (resultado.aparte case final aparte?)
+                _TarjetaAparte(
+                  aparte: aparte,
+                  alVer: () =>
+                      context.push('/receta/${aparte.propuesta.receta.id}'),
+                ),
               const SizedBox(height: 8),
               if (resultado.propuestas.isNotEmpty)
                 Row(
@@ -445,6 +459,57 @@ class _Descartes extends StatelessWidget {
             trailing: Text('$n'),
           ),
       ],
+    );
+  }
+}
+
+/// Plato aparte para quien no encaja en la recomendación común.
+class _TarjetaAparte extends ConsumerWidget {
+  const _TarjetaAparte({required this.aparte, required this.alVer});
+
+  final PlatoAparte aparte;
+  final VoidCallback alVer;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textos = Textos.of(context);
+    final tema = Theme.of(context);
+    final receta = aparte.propuesta.receta;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              textos.aparteTitulo(aparte.nombre),
+              style: tema.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              textos.aparteDetalle(aparte.nombre),
+              style: tema.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '${receta.titulo} · ${textos.minutos(receta.minutos)}',
+              style: tema.textTheme.titleSmall,
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                FilledButton.tonal(
+                  onPressed: alVer,
+                  child: Text(textos.aparteCocinar),
+                ),
+                OutlinedButton(onPressed: alVer, child: Text(textos.verReceta)),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

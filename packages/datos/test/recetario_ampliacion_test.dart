@@ -31,12 +31,12 @@ void main() {
 
   group('ampliación del recetario', () {
     test('cuotas por bloque, con solapes declarados', () {
-      // 124 anteriores + 276 nuevas = 400, con solapes entre bloques:
+      // 124 anteriores + 278 nuevas = 402, con solapes entre bloques:
       // una arepa cuenta en Hispanoamérica y sin gluten, un tajín de
       // verduras en Marruecos y vegetal.
-      expect(recetasSemilla, hasLength(400));
-      expect(_nuevas, hasLength(276));
-      expect(_bloque('espana'), 60);
+      expect(recetasSemilla, hasLength(402));
+      expect(_nuevas, hasLength(278));
+      expect(_bloque('espana'), 62);
       expect(_bloque('hispanoamerica'), 90);
       expect(_bloque('marroqui'), 50);
       expect(_bloque('vegetal'), 70);
@@ -196,6 +196,29 @@ void main() {
       }
     });
 
+    test('las 402 fotos están fijadas con licencia libre y crédito', () {
+      final fijadas = jsonDecode(
+        File('../../tool/recetas_fijadas.json').readAsStringSync(),
+      ) as Map<String, Object?>;
+      expect(fijadas, hasLength(402));
+      final licenciaLibre = RegExp(
+        r'^(cc0|public domain|pd|cc by(-sa)? [0-9.]+)',
+        caseSensitive: false,
+      );
+      for (final r in recetasSemilla) {
+        final clave = claveFoto(r.titulo);
+        expect(fijadas, contains(clave), reason: r.titulo);
+        final foto = fijadas[clave]! as Map<String, Object?>;
+        expect(foto['autor'], isNotEmpty, reason: clave);
+        expect(foto['url'], isNotEmpty, reason: clave);
+        expect(
+          licenciaLibre.hasMatch(foto['licencia']! as String),
+          isTrue,
+          reason: '$clave: ${foto['licencia']}',
+        );
+      }
+    });
+
     test('cada foto de serie tiene crédito y fichero', () {
       final creditos = jsonDecode(
         File('../../app/assets/recetas/creditos.json').readAsStringSync(),
@@ -206,7 +229,8 @@ void main() {
         expect(credito['autor'], isNotEmpty, reason: clave);
         expect(credito['licencia'], isNotEmpty, reason: clave);
         expect(
-          File('../../app/assets/recetas/$clave.jpg').existsSync(),
+          File('../../app/assets/recetas/$clave.jpg').existsSync() ||
+              File('../../app/assets/recetas/$clave.webp').existsSync(),
           isTrue,
           reason: clave,
         );

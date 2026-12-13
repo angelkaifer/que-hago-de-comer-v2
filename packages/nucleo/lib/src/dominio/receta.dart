@@ -38,6 +38,9 @@ class Receta {
   ///   cultura: cocina de la que viene el plato, o null si no se sabe.
   ///   coste: coste aproximado de los ingredientes, o null.
   ///   aptaDesayuno: sirve también para desayuno o merienda.
+  ///   alias: otros nombres con los que se conoce el plato en cada
+  ///     sitio («papas» por patatas, «frijoles» por judías…); el
+  ///     buscador encuentra la receta por cualquiera de ellos.
   ///
   /// Throws:
   ///   ErrorDominio: si algún dato no es válido.
@@ -69,6 +72,7 @@ class Receta {
     this.cultura,
     this.coste,
     this.aptaDesayuno = false,
+    List<String> alias = const [],
   }) : titulo = textoObligatorio(titulo, 'El título'),
        nota = (nota ?? '').trim().isEmpty ? null : nota!.trim(),
        etiquetas = Set.unmodifiable(
@@ -79,6 +83,9 @@ class Receta {
        ingredientes = List.unmodifiable(ingredientes),
        pasos = List.unmodifiable(
          pasos.map((p) => p.trim()).where((p) => p.isNotEmpty),
+       ),
+       alias = List.unmodifiable(
+         alias.map((a) => a.trim()).where((a) => a.isNotEmpty),
        ) {
     exigir(aptaComida || aptaCena, 'La receta debe servir para comida o cena.');
     exigir(minutos > 0, 'El tiempo debe ser mayor que cero.');
@@ -166,6 +173,27 @@ class Receta {
   /// Sirve también para desayuno o merienda.
   final bool aptaDesayuno;
 
+  /// Otros nombres del plato según el sitio; se busca también por ellos.
+  final List<String> alias;
+
+  /// Indica si el texto buscado encaja con el título o con algún alias,
+  /// sin acentos ni mayúsculas.
+  ///
+  /// Args:
+  ///   texto: lo que escribió la familia en el buscador.
+  ///
+  /// Returns:
+  ///   True si el texto vacío o contenido en el título o en un alias.
+  bool coincideConBusqueda(String texto) {
+    // Sin acentos y con la ñ como n: quien busca «espanola» o «tajin»
+    // encuentra la tortilla española y el tajín.
+    String plano(String s) => normalizar(s.trim()).replaceAll('ñ', 'n');
+    final buscado = plano(texto);
+    if (buscado.isEmpty) return true;
+    return plano(titulo).contains(buscado) ||
+        alias.any((a) => plano(a).contains(buscado));
+  }
+
   /// Ingredientes base reconocidos en la receta.
   Set<int> get bases =>
       ingredientes.map((i) => i.baseId).whereType<int>().toSet();
@@ -200,6 +228,7 @@ class Receta {
     Cultura? cultura,
     Coste? coste,
     bool? aptaDesayuno,
+    List<String>? alias,
   }) => Receta(
     id: id ?? this.id,
     titulo: titulo ?? this.titulo,
@@ -228,6 +257,7 @@ class Receta {
     cultura: cultura ?? this.cultura,
     coste: coste ?? this.coste,
     aptaDesayuno: aptaDesayuno ?? this.aptaDesayuno,
+    alias: alias ?? this.alias,
   );
 
   /// Completa las facetas que falten (estilo, técnica, formato) con lo que

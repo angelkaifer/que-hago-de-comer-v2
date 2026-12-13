@@ -43,7 +43,7 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos(super.e);
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -117,6 +117,10 @@ class BaseDatos extends _$BaseDatos {
         await m.addColumn(recetas, recetas.cultura);
         await m.addColumn(recetas, recetas.coste);
         await m.addColumn(recetas, recetas.aptaDesayuno);
+      }
+      if (desde < 10) {
+        // Alias locales: otros nombres del plato para el buscador.
+        await m.addColumn(recetas, recetas.alias);
       }
     },
     beforeOpen: (detalles) async {

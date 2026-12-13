@@ -2,6 +2,7 @@ import 'package:nucleo/nucleo.dart';
 
 import '../base_datos.dart';
 import '../repositorios.dart';
+import 'alias.dart';
 import 'facetas.dart';
 import 'fotos.dart';
 import 'guiones.dart';
@@ -9,7 +10,7 @@ import 'ingredientes.dart';
 import 'recetas.dart';
 
 /// Versión del recetario inicial; súbela al cambiar la semilla.
-const versionSemilla = 7;
+const versionSemilla = 8;
 
 const _claveVersion = 'version_semilla';
 
@@ -114,13 +115,19 @@ Receta ponerAlDia(Receta ya, Receta nueva, {SemillaReceta? corta}) {
       ya.cultura == null && nueva.cultura != null ||
       ya.coste == null && nueva.coste != null ||
       !ya.aptaDesayuno && nueva.aptaDesayuno;
+  final sinAlias = ya.alias.isEmpty && nueva.alias.isNotEmpty;
   final aGuion =
       ya.guion == null &&
       nueva.guion != null &&
       corta != null &&
       _iguales(ya.pasos, corta.pasos) &&
       _iguales([for (final l in ya.ingredientes) l.texto], corta.ingredientes);
-  if (faltan.isEmpty && !sinFoto && !sinTemporada && !sinFacetas && !aGuion) {
+  if (faltan.isEmpty &&
+      !sinFoto &&
+      !sinTemporada &&
+      !sinFacetas &&
+      !sinAlias &&
+      !aGuion) {
     return ya;
   }
   final alergenos = {...ya.alergenos, ...faltan};
@@ -138,6 +145,7 @@ Receta ponerAlDia(Receta ya, Receta nueva, {SemillaReceta? corta}) {
     cultura: ya.cultura ?? nueva.cultura,
     coste: ya.coste ?? nueva.coste,
     aptaDesayuno: ya.aptaDesayuno || nueva.aptaDesayuno,
+    alias: ya.alias.isEmpty ? nueva.alias : ya.alias,
     dietasQueCumple: faltan.isEmpty
         ? ya.dietasQueCumple
         // Sin carne, solo cuentan las dietas que excluyen los alérgenos.
@@ -235,6 +243,7 @@ Receta recetaDeSemilla(
     cultura: Cultura.values.byName(_culturaAnterior[s.titulo] ?? s.cultura),
     coste: Coste.values.byName(_costeAnterior[s.titulo] ?? s.coste),
     aptaDesayuno: s.aptaDesayuno,
+    alias: aliasDe(s.titulo),
   );
 }
 

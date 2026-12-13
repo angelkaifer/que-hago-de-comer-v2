@@ -99,7 +99,7 @@ abstract class Textos {
   /// No description provided for @navHoy.
   ///
   /// In es, this message translates to:
-  /// **'Hoy'**
+  /// **'Ideas de hoy'**
   String get navHoy;
 
   /// No description provided for @navRecetario.
@@ -279,13 +279,13 @@ abstract class Textos {
   /// No description provided for @temaOscuro.
   ///
   /// In es, this message translates to:
-  /// **'Oscuro'**
+  /// **'Noche en la cocina'**
   String get temaOscuro;
 
   /// No description provided for @temaClaro.
   ///
   /// In es, this message translates to:
-  /// **'Claro'**
+  /// **'Clara y directa'**
   String get temaClaro;
 
   /// No description provided for @empezar.
@@ -891,7 +891,7 @@ abstract class Textos {
   /// No description provided for @activoDetalle.
   ///
   /// In es, this message translates to:
-  /// **'Si lo desactivas, deja de salir en Hoy, pero se conserva su historial.'**
+  /// **'Si lo desactivas, deja de salir en «Ideas de hoy», pero se conserva su historial.'**
   String get activoDetalle;
 
   /// No description provided for @alergias.
@@ -1071,7 +1071,7 @@ abstract class Textos {
   /// No description provided for @avisoComidaCuerpo.
   ///
   /// In es, this message translates to:
-  /// **'Tienes tres ideas para la comida.'**
+  /// **'Hora de pensar la comida. Toca para ver las ideas o añadir un plato.'**
   String get avisoComidaCuerpo;
 
   /// No description provided for @avisoCenaTitulo.
@@ -1083,7 +1083,7 @@ abstract class Textos {
   /// No description provided for @avisoCenaCuerpo.
   ///
   /// In es, this message translates to:
-  /// **'Tienes tres ideas para la cena.'**
+  /// **'Hora de pensar la cena. Toca para ver las ideas o añadir un plato.'**
   String get avisoCenaCuerpo;
 
   /// No description provided for @avisosConNombre.
@@ -1809,7 +1809,7 @@ abstract class Textos {
   /// No description provided for @buscarRecetaIngredientes.
   ///
   /// In es, this message translates to:
-  /// **'Buscar por nombre o ingredientes (calabacín, huevo)'**
+  /// **'Buscar por nombre, alias o ingredientes (papas, frijoles, huevo)'**
   String get buscarRecetaIngredientes;
 
   /// No description provided for @avisoAlergenos.
@@ -2211,7 +2211,7 @@ abstract class Textos {
   /// No description provided for @lasComemos.
   ///
   /// In es, this message translates to:
-  /// **'Las comemos'**
+  /// **'Nos lo comemos'**
   String get lasComemos;
 
   /// No description provided for @yaNoEstan.
@@ -2547,7 +2547,7 @@ abstract class Textos {
   /// No description provided for @modoSencilloDetalle.
   ///
   /// In es, this message translates to:
-  /// **'Letra más grande y menos opciones en Hoy.'**
+  /// **'Letra más grande y menos opciones en «Ideas de hoy».'**
   String get modoSencilloDetalle;
 
   /// No description provided for @invitacionDespensa.
@@ -3699,7 +3699,7 @@ abstract class Textos {
   /// No description provided for @modulosOpcionalesDetalle.
   ///
   /// In es, this message translates to:
-  /// **'Despensa, restos, gasto y tickets acompañan a «Hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.'**
+  /// **'Despensa, restos, gasto y tickets acompañan a «Ideas de hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.'**
   String get modulosOpcionalesDetalle;
 
   /// No description provided for @moduloDespensa.
@@ -3879,7 +3879,7 @@ abstract class Textos {
   /// No description provided for @comprasDetalle.
   ///
   /// In es, this message translates to:
-  /// **'Despensa y restos acompañan a «Hoy», pero no hacen falta: apagarlos no borra sus datos y la app sigue completa sin ellos.'**
+  /// **'Despensa y restos acompañan a «Ideas de hoy», pero no hacen falta: apagarlos no borra sus datos y la app sigue completa sin ellos.'**
   String get comprasDetalle;
 
   /// No description provided for @presupuestoTitulo.
@@ -3981,7 +3981,7 @@ abstract class Textos {
   /// No description provided for @nombreAyuda.
   ///
   /// In es, this message translates to:
-  /// **'Escribe tu nombre para seguir, o pulsa Saltar y lo hacemos otro día'**
+  /// **'Si lo dejas en blanco no pasa nada: pulsa Siguiente y seguimos sin nombre. Puedes ponerlo cuando quieras en Ajustes.'**
   String get nombreAyuda;
 
   /// No description provided for @quienMasCome.
@@ -4055,6 +4055,450 @@ abstract class Textos {
   /// In es, this message translates to:
   /// **'Los 14 alérgenos de declaración obligatoria en la UE, según la AESAN.'**
   String get fuenteOficialAlergenos;
+
+  /// No description provided for @bienvenidaTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Hola! Esto es «¿Qué hago de comer?»'**
+  String get bienvenidaTitulo;
+
+  /// No description provided for @bienvenidaQueHace.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada día te propone tres ideas de comida o cena pensadas para tu familia: lo que les gusta, lo que no pueden comer y el tiempo que tienes. Tú eliges una y la app te guía paso a paso mientras cocinas.'**
+  String get bienvenidaQueHace;
+
+  /// No description provided for @bienvenidaParaQuePerfil.
+  ///
+  /// In es, this message translates to:
+  /// **'Para que las ideas acierten desde el primer día, te hacemos unas preguntas cortas: quién cocina, quién come en casa, alergias, gustos y tu cocina. Son dos minutos y puedes cambiarlo todo cuando quieras en Ajustes.'**
+  String get bienvenidaParaQuePerfil;
+
+  /// No description provided for @bienvenidaPrivacidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo queda en tu móvil. Sin cuentas y sin internet: la app funciona igual en modo avión.'**
+  String get bienvenidaPrivacidad;
+
+  /// No description provided for @crearMiPerfil.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear mi perfil'**
+  String get crearMiPerfil;
+
+  /// No description provided for @saltarPorAhora.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltar por ahora'**
+  String get saltarPorAhora;
+
+  /// No description provided for @salirSinGuardarPregunta.
+  ///
+  /// In es, this message translates to:
+  /// **'Vas a salir sin guardar el perfil, ¿seguro? Puedes personalizarlo cuando quieras en Ajustes.'**
+  String get salirSinGuardarPregunta;
+
+  /// No description provided for @seguirConPerfil.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir con el perfil'**
+  String get seguirConPerfil;
+
+  /// No description provided for @salirSinGuardar.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir sin guardar'**
+  String get salirSinGuardar;
+
+  /// No description provided for @comprasDespensaTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Despensa y lista de la compra'**
+  String get comprasDespensaTitulo;
+
+  /// No description provided for @comprasDespensaDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'La app aprende lo que suele haber en casa sin que escanees nada: marcas una vez lo que siempre hay, apuntas la compra en un gesto (o le haces una foto al ticket) y lo cocinado se descuenta solo. Con eso, las ideas de cada día aprovechan lo que ya tienes —si hay huevos y patatas, la tortilla sube en la lista— y la lista de la compra sale casi sola. Ejemplo: se acaba el arroz, lo marcas y aparece en la lista antes de que te falte cocinando.'**
+  String get comprasDespensaDetalle;
+
+  /// No description provided for @comprasRestosTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Restos que sobran'**
+  String get comprasRestosTitulo;
+
+  /// No description provided for @comprasRestosDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando sobra comida, la app lo apunta con su plazo: «En la nevera: lentejas, cómelo hoy». Al día siguiente te lo recuerda en «Ideas de hoy» antes de proponerte cocinar otra cosa, te dice según lo apuntado para quién es apto y lleva la cuenta de lo que ahorras comiéndolo en vez de tirarlo. Ejemplo: sobran dos raciones de pollo al horno el domingo y el lunes cenáis sin cocinar.'**
+  String get comprasRestosDetalle;
+
+  /// No description provided for @comprasSinActivar.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes dejarlos apagados: la app sigue completa sin ellos y encenderlos luego no borra nada. Son una ayuda, no un requisito.'**
+  String get comprasSinActivar;
+
+  /// No description provided for @filtrosDietaNota.
+  ///
+  /// In es, this message translates to:
+  /// **'Según los ingredientes apuntados en cada receta. Revisa siempre la etiqueta de cada producto: un ingrediente puede cambiar según la marca.'**
+  String get filtrosDietaNota;
+
+  /// No description provided for @nosLoComemos.
+  ///
+  /// In es, this message translates to:
+  /// **'Nos lo comemos'**
+  String get nosLoComemos;
+
+  /// No description provided for @noTengo.
+  ///
+  /// In es, this message translates to:
+  /// **'No tengo'**
+  String get noTengo;
+
+  /// No description provided for @noTengoEditar.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =0{Marcar lo que no tengo} =1{No tengo (1)} other{No tengo ({n})}}'**
+  String noTengoEditar(int n);
+
+  /// No description provided for @noTengoDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca lo que se ha acabado en casa. La app dejará de darlo por hecho en las ideas y podrá ponerlo en la lista de la compra. Si te equivocas, desmárcalo y vuelve a contar como que hay.'**
+  String get noTengoDetalle;
+
+  /// No description provided for @noTengoMarcados.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =0{Nada marcado como que no tienes} =1{1 cosa marcada como que no tienes} other{{n} cosas marcadas como que no tienes}}'**
+  String noTengoMarcados(int n);
+
+  /// No description provided for @despensaIdeaTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Y esto para qué sirve? Para las ideas de cada día'**
+  String get despensaIdeaTitulo;
+
+  /// No description provided for @despensaIdeaDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Con lo que hay en casa, las tres ideas de «Ideas de hoy» se ordenan mejor: suben los platos que puedes hacer sin comprar nada y bajan los que piden ingredientes que no tienes. En el recetario, el filtro «Con lo que hay en casa» enseña solo esos platos, y cada tarjeta dice «Tienes todo» o qué te falta. Ejemplo: si apuntas que hay huevos, patatas y cebolla, la tortilla de patatas te saldrá entre las ideas; si marcas que no tienes huevos, dejará de salir hasta que compres.'**
+  String get despensaIdeaDetalle;
+
+  /// No description provided for @verIdeasConLoQueHay.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver las ideas de hoy'**
+  String get verIdeasConLoQueHay;
+
+  /// No description provided for @aceptar.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get aceptar;
+
+  /// No description provided for @opinionSinAceptar.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca lo que os ha parecido y pulsa Aceptar. Si cierras sin aceptar, no se guarda nada nuevo.'**
+  String get opinionSinAceptar;
+
+  /// No description provided for @temaAutomatico.
+  ///
+  /// In es, this message translates to:
+  /// **'Automático'**
+  String get temaAutomatico;
+
+  /// No description provided for @temaAutomaticoDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro de día y «Noche en la cocina» de 20:00 a 07:00, según la hora de tu móvil'**
+  String get temaAutomaticoDetalle;
+
+  /// No description provided for @temaOscuroDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro, pensado para cocinar por la tarde y de noche'**
+  String get temaOscuroDetalle;
+
+  /// No description provided for @temaClaroDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro, para el día a día'**
+  String get temaClaroDetalle;
+
+  /// No description provided for @cocinarDosPlatos.
+  ///
+  /// In es, this message translates to:
+  /// **'Cocinar dos platos a la vez'**
+  String get cocinarDosPlatos;
+
+  /// No description provided for @cocinarDosPlatosDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige otro plato y la app mezcla los pasos de los dos por horas, para que terminen a la vez.'**
+  String get cocinarDosPlatosDetalle;
+
+  /// No description provided for @anadirOtroPlato.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir otro plato a la vez'**
+  String get anadirOtroPlato;
+
+  /// No description provided for @leyendoPaso.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo el paso…'**
+  String get leyendoPaso;
+
+  /// No description provided for @lecturaPausada.
+  ///
+  /// In es, this message translates to:
+  /// **'Lectura en pausa'**
+  String get lecturaPausada;
+
+  /// No description provided for @pausarLectura.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar la lectura'**
+  String get pausarLectura;
+
+  /// No description provided for @seguirLeyendo.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir leyendo'**
+  String get seguirLeyendo;
+
+  /// No description provided for @miFotoPasoAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quieres ver cómo te queda a ti? Pon tu foto de este paso: la próxima vez se enseñará aquí, en vez de la de serie.'**
+  String get miFotoPasoAyuda;
+
+  /// No description provided for @sinFotoPasoAyuda.
+  ///
+  /// In es, this message translates to:
+  /// **'Este paso no tiene foto de serie acorde. Si quieres, pon la tuya y la verás aquí la próxima vez.'**
+  String get sinFotoPasoAyuda;
+
+  /// No description provided for @anadirPlato.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir un plato'**
+  String get anadirPlato;
+
+  /// No description provided for @anadirPlatoDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un plato del recetario y apúntalo para ahora, sin pasar por las tres ideas.'**
+  String get anadirPlatoDetalle;
+
+  /// No description provided for @menuTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú de la semana'**
+  String get menuTitulo;
+
+  /// No description provided for @menuDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'La app propone el menú con el patrón que elijas. Puedes ir a un día concreto, cambiar un plato o saltarte un día o un plato sin castigo: el resto del menú no se rompe.'**
+  String get menuDetalle;
+
+  /// No description provided for @menuPatron.
+  ///
+  /// In es, this message translates to:
+  /// **'Patrón del menú'**
+  String get menuPatron;
+
+  /// No description provided for @menuPatronFuente.
+  ///
+  /// In es, this message translates to:
+  /// **'Respaldo: {fuente}'**
+  String menuPatronFuente(String fuente);
+
+  /// No description provided for @menuSemana.
+  ///
+  /// In es, this message translates to:
+  /// **'Semana'**
+  String get menuSemana;
+
+  /// No description provided for @menuMes.
+  ///
+  /// In es, this message translates to:
+  /// **'Mes'**
+  String get menuMes;
+
+  /// No description provided for @menuDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Día'**
+  String get menuDia;
+
+  /// No description provided for @menuProponer.
+  ///
+  /// In es, this message translates to:
+  /// **'Proponer menú'**
+  String get menuProponer;
+
+  /// No description provided for @menuRegenerar.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a proponer'**
+  String get menuRegenerar;
+
+  /// No description provided for @menuSaltarDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltarme este día'**
+  String get menuSaltarDia;
+
+  /// No description provided for @menuSaltarPlato.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltarme este plato'**
+  String get menuSaltarPlato;
+
+  /// No description provided for @menuSaltado.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltado, sin castigo. El resto del menú sigue igual.'**
+  String get menuSaltado;
+
+  /// No description provided for @menuDeshacerSalto.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya no me lo salto'**
+  String get menuDeshacerSalto;
+
+  /// No description provided for @menuSinPlato.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin plato que encaje según lo apuntado. Prueba otro patrón o revisa alergias y restricciones.'**
+  String get menuSinPlato;
+
+  /// No description provided for @menuCambiarPlato.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar este plato'**
+  String get menuCambiarPlato;
+
+  /// No description provided for @menuIrAlDia.
+  ///
+  /// In es, this message translates to:
+  /// **'Ir a este día'**
+  String get menuIrAlDia;
+
+  /// No description provided for @menuHoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy en el menú'**
+  String get menuHoy;
+
+  /// No description provided for @menuRestriccionesTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Restricciones, aparte del patrón'**
+  String get menuRestriccionesTitulo;
+
+  /// No description provided for @menuRestriccionesDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'«Sin cerdo» y «sin gluten» no son patrones: son restricciones de una persona. Se marcan en su ficha y la app las aplica en los filtros, en las ideas y en el menú, según los ingredientes apuntados en cada receta. Revisa siempre la etiqueta de cada producto.'**
+  String get menuRestriccionesDetalle;
+
+  /// No description provided for @menuSeguridad.
+  ///
+  /// In es, this message translates to:
+  /// **'Según los ingredientes apuntados en cada receta y las alergias y restricciones de tu familia. Revisa siempre la etiqueta de cada producto: un ingrediente puede cambiar según la marca.'**
+  String get menuSeguridad;
+
+  /// No description provided for @aparteTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Y para {nombre}, un plato aparte'**
+  String aparteTitulo(String nombre);
+
+  /// No description provided for @aparteDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'La recomendación de arriba es la común para el resto de la familia. A {nombre} no le encaja según lo apuntado, así que este plato es solo para {nombre}, seguro según los ingredientes apuntados y lo que tienes marcado de {nombre}.'**
+  String aparteDetalle(String nombre);
+
+  /// No description provided for @aparteCocinar.
+  ///
+  /// In es, this message translates to:
+  /// **'Cocinar el aparte'**
+  String get aparteCocinar;
+
+  /// No description provided for @queComisteisTitulo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayer no apuntaste nada. ¿Qué comisteis?'**
+  String get queComisteisTitulo;
+
+  /// No description provided for @queComisteisDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuéntalo y la app aprende la rotación sin suponer que seguiste su recomendación. No te pregunta si gustó antes de probarlo: solo qué fue.'**
+  String get queComisteisDetalle;
+
+  /// No description provided for @queComisteisReceta.
+  ///
+  /// In es, this message translates to:
+  /// **'Una receta de la app'**
+  String get queComisteisReceta;
+
+  /// No description provided for @queComisteisOtra.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra cosa'**
+  String get queComisteisOtra;
+
+  /// No description provided for @queComisteisFuera.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuera de casa'**
+  String get queComisteisFuera;
+
+  /// No description provided for @queComisteisOtraHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué fue, en pocas palabras'**
+  String get queComisteisOtraHint;
+
+  /// No description provided for @queComisteisGuardar.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntarlo'**
+  String get queComisteisGuardar;
+
+  /// No description provided for @queComisteisAhoraNo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get queComisteisAhoraNo;
+
+  /// No description provided for @queComisteisGracias.
+  ///
+  /// In es, this message translates to:
+  /// **'Apuntado. La rotación lo tendrá en cuenta.'**
+  String get queComisteisGracias;
+
+  /// No description provided for @recordatorioCocinarDetalle.
+  ///
+  /// In es, this message translates to:
+  /// **'A la hora de cocinar te avisa y, al tocar el aviso, puedes añadir un plato en ese momento. Solo suena si lo activas aquí y das permiso; ningún aviso más.'**
+  String get recordatorioCocinarDetalle;
+
+  /// No description provided for @aliasTambien.
+  ///
+  /// In es, this message translates to:
+  /// **'También se conoce como: {alias}'**
+  String aliasTambien(String alias);
 }
 
 class _TextosDelegate extends LocalizationsDelegate<Textos> {

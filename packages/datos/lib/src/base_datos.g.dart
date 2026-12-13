@@ -1637,6 +1637,15 @@ class $RecetasTable extends Recetas with TableInfo<$RecetasTable, FilaReceta> {
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _aliasMeta = const VerificationMeta('alias');
+  @override
+  late final GeneratedColumn<String> alias = GeneratedColumn<String>(
+    'alias',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _creadaEnMeta = const VerificationMeta(
     'creadaEn',
   );
@@ -1683,6 +1692,7 @@ class $RecetasTable extends Recetas with TableInfo<$RecetasTable, FilaReceta> {
     cultura,
     coste,
     aptaDesayuno,
+    alias,
     creadaEn,
     actualizadaEn,
   ];
@@ -1795,6 +1805,12 @@ class $RecetasTable extends Recetas with TableInfo<$RecetasTable, FilaReceta> {
           data['apta_desayuno']!,
           _aptaDesayunoMeta,
         ),
+      );
+    }
+    if (data.containsKey('alias')) {
+      context.handle(
+        _aliasMeta,
+        alias.isAcceptableOrUnknown(data['alias']!, _aliasMeta),
       );
     }
     if (data.containsKey('creada_en')) {
@@ -1929,6 +1945,10 @@ class $RecetasTable extends Recetas with TableInfo<$RecetasTable, FilaReceta> {
         DriftSqlType.bool,
         data['${effectivePrefix}apta_desayuno'],
       )!,
+      alias: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}alias'],
+      ),
       creadaEn: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}creada_en'],
@@ -2018,6 +2038,9 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
 
   /// Sirve también para desayuno o merienda (esquema 9).
   final bool aptaDesayuno;
+
+  /// Alias locales en JSON (esquema 10): otros nombres del plato.
+  final String? alias;
   final String creadaEn;
   final String actualizadaEn;
   const FilaReceta({
@@ -2043,6 +2066,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
     this.cultura,
     this.coste,
     required this.aptaDesayuno,
+    this.alias,
     required this.creadaEn,
     required this.actualizadaEn,
   });
@@ -2113,6 +2137,9 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
       );
     }
     map['apta_desayuno'] = Variable<bool>(aptaDesayuno);
+    if (!nullToAbsent || alias != null) {
+      map['alias'] = Variable<String>(alias);
+    }
     map['creada_en'] = Variable<String>(creadaEn);
     map['actualizada_en'] = Variable<String>(actualizadaEn);
     return map;
@@ -2158,6 +2185,9 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
           ? const Value.absent()
           : Value(coste),
       aptaDesayuno: Value(aptaDesayuno),
+      alias: alias == null && nullToAbsent
+          ? const Value.absent()
+          : Value(alias),
       creadaEn: Value(creadaEn),
       actualizadaEn: Value(actualizadaEn),
     );
@@ -2207,6 +2237,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
         serializer.fromJson<String?>(json['coste']),
       ),
       aptaDesayuno: serializer.fromJson<bool>(json['aptaDesayuno']),
+      alias: serializer.fromJson<String?>(json['alias']),
       creadaEn: serializer.fromJson<String>(json['creadaEn']),
       actualizadaEn: serializer.fromJson<String>(json['actualizadaEn']),
     );
@@ -2253,6 +2284,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
         $RecetasTable.$convertercosten.toJson(coste),
       ),
       'aptaDesayuno': serializer.toJson<bool>(aptaDesayuno),
+      'alias': serializer.toJson<String?>(alias),
       'creadaEn': serializer.toJson<String>(creadaEn),
       'actualizadaEn': serializer.toJson<String>(actualizadaEn),
     };
@@ -2281,6 +2313,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
     Value<Cultura?> cultura = const Value.absent(),
     Value<Coste?> coste = const Value.absent(),
     bool? aptaDesayuno,
+    Value<String?> alias = const Value.absent(),
     String? creadaEn,
     String? actualizadaEn,
   }) => FilaReceta(
@@ -2306,6 +2339,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
     cultura: cultura.present ? cultura.value : this.cultura,
     coste: coste.present ? coste.value : this.coste,
     aptaDesayuno: aptaDesayuno ?? this.aptaDesayuno,
+    alias: alias.present ? alias.value : this.alias,
     creadaEn: creadaEn ?? this.creadaEn,
     actualizadaEn: actualizadaEn ?? this.actualizadaEn,
   );
@@ -2339,6 +2373,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
       aptaDesayuno: data.aptaDesayuno.present
           ? data.aptaDesayuno.value
           : this.aptaDesayuno,
+      alias: data.alias.present ? data.alias.value : this.alias,
       creadaEn: data.creadaEn.present ? data.creadaEn.value : this.creadaEn,
       actualizadaEn: data.actualizadaEn.present
           ? data.actualizadaEn.value
@@ -2371,6 +2406,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
           ..write('cultura: $cultura, ')
           ..write('coste: $coste, ')
           ..write('aptaDesayuno: $aptaDesayuno, ')
+          ..write('alias: $alias, ')
           ..write('creadaEn: $creadaEn, ')
           ..write('actualizadaEn: $actualizadaEn')
           ..write(')'))
@@ -2401,6 +2437,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
     cultura,
     coste,
     aptaDesayuno,
+    alias,
     creadaEn,
     actualizadaEn,
   ]);
@@ -2430,6 +2467,7 @@ class FilaReceta extends DataClass implements Insertable<FilaReceta> {
           other.cultura == this.cultura &&
           other.coste == this.coste &&
           other.aptaDesayuno == this.aptaDesayuno &&
+          other.alias == this.alias &&
           other.creadaEn == this.creadaEn &&
           other.actualizadaEn == this.actualizadaEn);
 }
@@ -2457,6 +2495,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
   final Value<Cultura?> cultura;
   final Value<Coste?> coste;
   final Value<bool> aptaDesayuno;
+  final Value<String?> alias;
   final Value<String> creadaEn;
   final Value<String> actualizadaEn;
   const RecetasCompanion({
@@ -2482,6 +2521,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
     this.cultura = const Value.absent(),
     this.coste = const Value.absent(),
     this.aptaDesayuno = const Value.absent(),
+    this.alias = const Value.absent(),
     this.creadaEn = const Value.absent(),
     this.actualizadaEn = const Value.absent(),
   });
@@ -2508,6 +2548,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
     this.cultura = const Value.absent(),
     this.coste = const Value.absent(),
     this.aptaDesayuno = const Value.absent(),
+    this.alias = const Value.absent(),
     required String creadaEn,
     required String actualizadaEn,
   }) : titulo = Value(titulo),
@@ -2543,6 +2584,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
     Expression<String>? cultura,
     Expression<String>? coste,
     Expression<bool>? aptaDesayuno,
+    Expression<String>? alias,
     Expression<String>? creadaEn,
     Expression<String>? actualizadaEn,
   }) {
@@ -2569,6 +2611,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
       if (cultura != null) 'cultura': cultura,
       if (coste != null) 'coste': coste,
       if (aptaDesayuno != null) 'apta_desayuno': aptaDesayuno,
+      if (alias != null) 'alias': alias,
       if (creadaEn != null) 'creada_en': creadaEn,
       if (actualizadaEn != null) 'actualizada_en': actualizadaEn,
     });
@@ -2597,6 +2640,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
     Value<Cultura?>? cultura,
     Value<Coste?>? coste,
     Value<bool>? aptaDesayuno,
+    Value<String?>? alias,
     Value<String>? creadaEn,
     Value<String>? actualizadaEn,
   }) {
@@ -2623,6 +2667,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
       cultura: cultura ?? this.cultura,
       coste: coste ?? this.coste,
       aptaDesayuno: aptaDesayuno ?? this.aptaDesayuno,
+      alias: alias ?? this.alias,
       creadaEn: creadaEn ?? this.creadaEn,
       actualizadaEn: actualizadaEn ?? this.actualizadaEn,
     );
@@ -2713,6 +2758,9 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
     if (aptaDesayuno.present) {
       map['apta_desayuno'] = Variable<bool>(aptaDesayuno.value);
     }
+    if (alias.present) {
+      map['alias'] = Variable<String>(alias.value);
+    }
     if (creadaEn.present) {
       map['creada_en'] = Variable<String>(creadaEn.value);
     }
@@ -2747,6 +2795,7 @@ class RecetasCompanion extends UpdateCompanion<FilaReceta> {
           ..write('cultura: $cultura, ')
           ..write('coste: $coste, ')
           ..write('aptaDesayuno: $aptaDesayuno, ')
+          ..write('alias: $alias, ')
           ..write('creadaEn: $creadaEn, ')
           ..write('actualizadaEn: $actualizadaEn')
           ..write(')'))
@@ -11139,6 +11188,7 @@ typedef $$RecetasTableCreateCompanionBuilder = RecetasCompanion Function({
   Value<Cultura?> cultura,
   Value<Coste?> coste,
   Value<bool> aptaDesayuno,
+  Value<String?> alias,
   required String creadaEn,
   required String actualizadaEn,
 });
@@ -11165,6 +11215,7 @@ typedef $$RecetasTableUpdateCompanionBuilder = RecetasCompanion Function({
   Value<Cultura?> cultura,
   Value<Coste?> coste,
   Value<bool> aptaDesayuno,
+  Value<String?> alias,
   Value<String> creadaEn,
   Value<String> actualizadaEn,
 });
@@ -11520,6 +11571,11 @@ class $$RecetasTableFilterComposer
 
   ColumnFilters<bool> get aptaDesayuno => $composableBuilder(
     column: $table.aptaDesayuno,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get alias => $composableBuilder(
+    column: $table.alias,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11946,6 +12002,11 @@ class $$RecetasTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get alias => $composableBuilder(
+    column: $table.alias,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get creadaEn => $composableBuilder(
     column: $table.creadaEn,
     builder: (column) => ColumnOrderings(column),
@@ -12057,6 +12118,9 @@ class $$RecetasTableAnnotationComposer
     column: $table.aptaDesayuno,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get alias =>
+      $composableBuilder(column: $table.alias, builder: (column) => column);
 
   GeneratedColumn<String> get creadaEn =>
       $composableBuilder(column: $table.creadaEn, builder: (column) => column);
@@ -12429,6 +12493,7 @@ class $$RecetasTableTableManager
                 Value<Cultura?> cultura = const Value.absent(),
                 Value<Coste?> coste = const Value.absent(),
                 Value<bool> aptaDesayuno = const Value.absent(),
+                Value<String?> alias = const Value.absent(),
                 Value<String> creadaEn = const Value.absent(),
                 Value<String> actualizadaEn = const Value.absent(),
               }) => RecetasCompanion(
@@ -12454,6 +12519,7 @@ class $$RecetasTableTableManager
                 cultura: cultura,
                 coste: coste,
                 aptaDesayuno: aptaDesayuno,
+                alias: alias,
                 creadaEn: creadaEn,
                 actualizadaEn: actualizadaEn,
               ),
@@ -12481,6 +12547,7 @@ class $$RecetasTableTableManager
                 Value<Cultura?> cultura = const Value.absent(),
                 Value<Coste?> coste = const Value.absent(),
                 Value<bool> aptaDesayuno = const Value.absent(),
+                Value<String?> alias = const Value.absent(),
                 required String creadaEn,
                 required String actualizadaEn,
               }) => RecetasCompanion.insert(
@@ -12506,6 +12573,7 @@ class $$RecetasTableTableManager
                 cultura: cultura,
                 coste: coste,
                 aptaDesayuno: aptaDesayuno,
+                alias: alias,
                 creadaEn: creadaEn,
                 actualizadaEn: actualizadaEn,
               ),

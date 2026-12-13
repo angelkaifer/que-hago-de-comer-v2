@@ -96,6 +96,13 @@ abstract interface class Avisos {
   Future<void> cancelarTodos();
 }
 
+/// Carga que llevan los avisos de comida y cena: al tocarlos se abre
+/// «Ideas de hoy» para ver las ideas o añadir un plato en ese momento.
+const cargaAnadirPlato = 'anadir-plato';
+
+/// Qué hacer cuando se toca un aviso; lo fija la raíz de la app.
+void Function(String carga)? alTocarAviso;
+
 /// Implementación con flutter_local_notifications y la zona del móvil.
 class AvisosLocales implements Avisos {
   /// Crea el servicio.
@@ -110,6 +117,10 @@ class AvisosLocales implements Avisos {
     final zona = await FlutterTimezone.getLocalTimezone();
     tz.setLocalLocation(tz.getLocation(zona.identifier));
     await _plugin.initialize(
+      onDidReceiveNotificationResponse: (respuesta) {
+        final carga = respuesta.payload;
+        if (carga != null) alTocarAviso?.call(carga);
+      },
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(
@@ -120,6 +131,12 @@ class AvisosLocales implements Avisos {
       ),
     );
     _listo = true;
+    // Si la app se abrió tocando el aviso, se entrega esa carga ahora.
+    final arranque = await _plugin.getNotificationAppLaunchDetails();
+    final carga = arranque?.notificationResponse?.payload;
+    if ((arranque?.didNotificationLaunchApp ?? false) && carga != null) {
+      alTocarAviso?.call(carga);
+    }
   }
 
   @override
@@ -170,6 +187,9 @@ class AvisosLocales implements Avisos {
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
+      // Solo los avisos de comida (1) y cena (2) abren «añadir un plato»;
+      // los avisos con nombre no llevan a ningún sitio.
+      payload: aviso.id <= 2 ? cargaAnadirPlato : null,
     );
   }
 

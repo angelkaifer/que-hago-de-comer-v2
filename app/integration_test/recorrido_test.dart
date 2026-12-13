@@ -234,7 +234,7 @@ void main() {
     await capturar(tester, '03-historial-dos-restos');
     expect(find.textContaining('y el resto de'), findsOneWidget);
 
-    await tocar(tester, find.text('Hoy'));
+    await tocar(tester, find.text('Ideas de hoy'));
     await tocar(tester, find.byIcon(Icons.notifications_outlined));
     await capturar(tester, '04-avisos-mes');
     expect(find.textContaining('en la cocina'), findsOneWidget);
@@ -470,7 +470,7 @@ void main() {
       await tocar(tester, find.text('Historial'));
       await capturar(tester, '${prefijo}v09-historial');
 
-      await tocar(tester, find.text('Hoy'));
+      await tocar(tester, find.text('Ideas de hoy'));
       await tocar(tester, find.byTooltip('Ajustes'));
       await capturar(tester, '${prefijo}v10-ajustes');
       await tester.tap(find.byType(BackButton));

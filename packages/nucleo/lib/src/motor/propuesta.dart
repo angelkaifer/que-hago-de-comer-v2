@@ -140,6 +140,31 @@ enum Filtro {
   conResto,
 }
 
+/// Plato aparte para el comensal que no encaja en la recomendación común.
+///
+/// La recomendación común es para toda la familia; si a alguien no le
+/// encaja (por su alergia, su restricción o su dieta), se le propone un
+/// plato propio, seguro para esa persona según lo apuntado, sin obligar
+/// al resto a comer lo mismo ni a esa persona a quedarse sin plato.
+@immutable
+class PlatoAparte {
+  /// Crea el plato aparte.
+  const PlatoAparte({
+    required this.comensalId,
+    required this.nombre,
+    required this.propuesta,
+  });
+
+  /// Comensal para quien es el plato aparte.
+  final int comensalId;
+
+  /// Su nombre, para decirlo en llano.
+  final String nombre;
+
+  /// Plato propuesto solo para esa persona.
+  final Propuesta propuesta;
+}
+
 /// Resultado del motor: propuestas y por qué se descartó el resto.
 @immutable
 class ResultadoPropuestas {
@@ -147,10 +172,14 @@ class ResultadoPropuestas {
   const ResultadoPropuestas({
     required this.propuestas,
     required this.descartes,
+    this.aparte,
   });
 
-  /// Hasta tres propuestas de grupos distintos.
+  /// Hasta tres propuestas comunes de grupos distintos.
   final List<Propuesta> propuestas;
+
+  /// Plato aparte para quien no encaja en la común, si lo hay.
+  final PlatoAparte? aparte;
 
   /// Recetas descartadas por cada filtro (cuenta el primero que aplica).
   final Map<Filtro, int> descartes;

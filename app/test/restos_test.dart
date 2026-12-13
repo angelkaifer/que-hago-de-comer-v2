@@ -233,7 +233,18 @@ void main() {
       await RepositorioAjustesSql(db)
           .escribir('que_tal', '{"r":$id,"d":"2026-12-11T12:00:00.000"}');
     });
-    await tocar(tester, find.text('Ahora no'));
+    // Hay dos «Ahora no» en Hoy (el «¿qué tal?» y el «¿qué comisteis
+    // ayer?»): se toca el de la tarjeta del «¿qué tal?».
+    await tocar(
+      tester,
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('¿Qué tal Lentejas estofadas?'),
+          matching: find.byType(Card),
+        ),
+        matching: find.text('Ahora no'),
+      ),
+    );
     expect(find.text('¿Qué tal Lentejas estofadas?'), findsNothing);
     expect(
       await tester.runAsync(() => RepositorioAjustesSql(db).leer('que_tal')),

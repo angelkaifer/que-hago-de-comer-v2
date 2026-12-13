@@ -1,0 +1,318 @@
+import 'package:meta/meta.dart';
+
+import '../dominio/comensal.dart';
+import '../dominio/dia.dart';
+import '../dominio/dieta.dart';
+import '../dominio/momento.dart';
+import '../dominio/patron.dart';
+import '../dominio/receta.dart';
+
+/// Un hueco del menú: un día y un momento, con plato o saltado.
+@immutable
+class HuecoMenu {
+  /// Crea un hueco.
+  ///
+  /// Args:
+  ///   dia: fecha.
+  ///   momento: comida o cena.
+  ///   recetaId: plato propuesto, o null si no hay plato que encaje.
+  ///   saltado: la familia decidió saltárselo; no es un castigo ni una
+  ///     señal de gusto, y el resto del menú no se rehace por ello.
+  const HuecoMenu({
+    required this.dia,
+    required this.momento,
+    this.recetaId,
+    this.saltado = false,
+  });
+
+  /// Fecha.
+  final Dia dia;
+
+  /// Comida o cena.
+  final Momento momento;
+
+  /// Plato propuesto, o null.
+  final int? recetaId;
+
+  /// Saltado por decisión de la familia.
+  final bool saltado;
+
+  /// Copia con cambios.
+  ///
+  /// Args:
+  ///   recetaId: plato nuevo.
+  ///   saltado: si queda saltado.
+  ///
+  /// Returns:
+  ///   El hueco cambiado.
+  HuecoMenu copiar({int? recetaId, bool? saltado}) => HuecoMenu(
+    dia: dia,
+    momento: momento,
+    recetaId: recetaId ?? this.recetaId,
+    saltado: saltado ?? this.saltado,
+  );
+
+  /// Lee un hueco guardado.
+  ///
+  /// Args:
+  ///   datos: mapa guardado.
+  ///
+  /// Returns:
+  ///   El hueco, o null si los datos no cuadran.
+  static HuecoMenu? desde(Map<String, Object?> datos) {
+    try {
+      return HuecoMenu(
+        dia: Dia.parse(datos['dia']! as String),
+        momento: Momento.values.byName(datos['momento']! as String),
+        recetaId: datos['receta'] as int?,
+        saltado: datos['saltado'] == true,
+      );
+    } on Object {
+      return null;
+    }
+  }
+
+  /// Datos para guardar.
+  ///
+  /// Returns:
+  ///   Mapa con día, momento, receta y saltado.
+  Map<String, Object?> aDatos() => {
+    'dia': dia.iso,
+    'momento': momento.name,
+    'receta': recetaId,
+    'saltado': saltado,
+  };
+}
+
+/// Menú propuesto para un tramo de días, con su patrón.
+@immutable
+class MenuPropuesto {
+  /// Crea un menú.
+  ///
+  /// Args:
+  ///   patron: patrón alimentario elegido.
+  ///   huecos: huecos en orden de día y momento.
+  MenuPropuesto({required this.patron, required List<HuecoMenu> huecos})
+    : huecos = List.unmodifiable(huecos);
+
+  /// Patrón alimentario del menú.
+  final PatronAlimentario patron;
+
+  /// Huecos en orden.
+  final List<HuecoMenu> huecos;
+
+  /// Primer día del menú, o null si está vacío.
+  Dia? get primerDia => huecos.isEmpty ? null : huecos.first.dia;
+
+  /// Hueco de un día y momento, o null.
+  ///
+  /// Args:
+  ///   dia: fecha.
+  ///   momento: comida o cena.
+  ///
+  /// Returns:
+  ///   El hueco, o null si ese día no está en el menú.
+  HuecoMenu? hueco(Dia dia, Momento momento) {
+    for (final h in huecos) {
+      if (h.dia == dia && h.momento == momento) return h;
+    }
+    return null;
+  }
+
+  /// Salta un plato o un día entero sin tocar el resto del menú.
+  ///
+  /// Saltarse algo no deja señal de gusto ni rehace los demás días: el
+  /// hueco queda marcado y la familia come otra cosa, fuera o nada de
+  /// lo propuesto, sin castigo.
+  ///
+  /// Args:
+  ///   dia: fecha a saltar.
+  ///   momento: momento a saltar, o null para el día entero.
+  ///   saltado: true para saltar, false para deshacerlo.
+  ///
+  /// Returns:
+  ///   El menú con ese hueco marcado.
+  MenuPropuesto saltar(Dia dia, {Momento? momento, bool saltado = true}) =>
+      MenuPropuesto(
+        patron: patron,
+        huecos: [
+          for (final h in huecos)
+            if (h.dia == dia && (momento == null || h.momento == momento))
+              h.copiar(saltado: saltado)
+            else
+              h,
+        ],
+      );
+
+  /// Cambia el plato de un hueco sin tocar el resto.
+  ///
+  /// Args:
+  ///   dia: fecha.
+  ///   momento: comida o cena.
+  ///   recetaId: plato nuevo.
+  ///
+  /// Returns:
+  ///   El menú cambiado; el hueco deja de estar saltado.
+  MenuPropuesto cambiarPlato(Dia dia, Momento momento, int recetaId) =>
+      MenuPropuesto(
+        patron: patron,
+        huecos: [
+          for (final h in huecos)
+            if (h.dia == dia && h.momento == momento)
+              HuecoMenu(dia: dia, momento: momento, recetaId: recetaId)
+            else
+              h,
+        ],
+      );
+
+  /// Datos para guardar el menú entero.
+  ///
+  /// Returns:
+  ///   Mapa con patrón y huecos.
+  Map<String, Object?> aDatos() => {
+    'patron': patron.name,
+    'huecos': [for (final h in huecos) h.aDatos()],
+  };
+
+  /// Lee un menú guardado.
+  ///
+  /// Args:
+  ///   datos: mapa guardado, o null.
+  ///
+  /// Returns:
+  ///   El menú, o null si no hay datos válidos.
+  static MenuPropuesto? desde(Map<String, Object?>? datos) {
+    if (datos == null) return null;
+    final lista = datos['huecos'];
+    if (lista is! List) return null;
+    final huecos = <HuecoMenu>[];
+    for (final h in lista) {
+      if (h is Map<String, Object?>) {
+        final hueco = HuecoMenu.desde(h);
+        if (hueco != null) huecos.add(hueco);
+      }
+    }
+    if (huecos.isEmpty) return null;
+    return MenuPropuesto(
+      patron: PatronAlimentario.desde(datos['patron'] as String?),
+      huecos: huecos,
+    );
+  }
+}
+
+/// Indica si un plato es seguro para quienes comen, según lo apuntado.
+///
+/// Seguridad condicionada: se mira lo que la receta declara en sus
+/// ingredientes apuntados. Un alérgeno de un comensal descarta el plato
+/// siempre; una restricción estricta vigente (sin cerdo, sin gluten…)
+/// también. Las flexibles no descartan en el menú: ordenan, no prohíben.
+///
+/// Args:
+///   receta: plato candidato.
+///   comensales: quienes comen.
+///   dia: día del hueco, para la vigencia de las restricciones.
+///
+/// Returns:
+///   true si ningún comensal queda expuesto según lo apuntado.
+bool esSeguraPara(Receta receta, List<Comensal> comensales, Dia dia) {
+  for (final c in comensales) {
+    if (c.alergenos.intersection(receta.alergenos).isNotEmpty) return false;
+    if (c.tieneAlergias && !receta.alergenosRevisados) return false;
+    for (final d in c.dietas) {
+      if (d.flexibilidad == Flexibilidad.estricta &&
+          d.vigenteEn(dia) &&
+          !receta.dietasQueCumple.contains(d.tipo)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+/// Propone un menú de [dias] días desde [desde] con un patrón.
+///
+/// Es una función pura y determinista: con los mismos datos sale el
+/// mismo menú. Ordena por el patrón, la variedad de grupos, cuánto hace
+/// que no se come cada plato y el tiempo (la cena, más ligera de
+/// tiempo). Nunca repite plato dentro del menú si hay alternativas, y
+/// nunca propone un plato inseguro para un comensal según lo apuntado.
+/// Los huecos saltados o ya cambiados a mano en [conservar] se quedan
+/// como están: regenerar no castiga ni deshace decisiones.
+///
+/// Args:
+///   recetas: recetario candidato.
+///   comensales: quienes comen en casa.
+///   patron: patrón alimentario elegido.
+///   desde: primer día.
+///   dias: cuántos días (7 semana, 30 mes, 1 día).
+///   ultimaVez: última fecha en que se comió cada receta.
+///   conservar: menú anterior del que se respetan saltados y cambios
+///     de los huecos que caigan en el tramo, si es del mismo patrón.
+///
+/// Returns:
+///   El menú propuesto, con hueco sin plato donde nada encaje.
+MenuPropuesto generarMenu({
+  required List<Receta> recetas,
+  required List<Comensal> comensales,
+  required PatronAlimentario patron,
+  required Dia desde,
+  required int dias,
+  Map<int, Dia> ultimaVez = const {},
+  MenuPropuesto? conservar,
+}) {
+  final conservados = <(Dia, Momento), HuecoMenu>{
+    if (conservar != null && conservar.patron == patron)
+      for (final h in conservar.huecos) (h.dia, h.momento): h,
+  };
+  final usadas = <int>{for (final h in conservados.values) ?h.recetaId};
+  final gruposRecientes = <Object>[];
+  final huecos = <HuecoMenu>[];
+  for (var i = 0; i < dias; i++) {
+    final dia = desde.sumar(i);
+    for (final momento in Momento.values) {
+      final previo = conservados[(dia, momento)];
+      if (previo != null && (previo.saltado || previo.recetaId != null)) {
+        huecos.add(previo);
+        continue;
+      }
+      Receta? mejor;
+      var mejorPuntos = double.negativeInfinity;
+      for (final receta in recetas) {
+        if (receta.archivada ||
+            !receta.sirvePara(momento) ||
+            usadas.contains(receta.id) ||
+            !patron.admite(receta) ||
+            !esSeguraPara(receta, comensales, dia)) {
+          continue;
+        }
+        var puntos = patron.ajuste(receta) * 3;
+        // Variedad: el grupo de ayer y anteayer baja.
+        final recientes = gruposRecientes.reversed.take(4).toList();
+        if (recientes.isNotEmpty && recientes.first == receta.grupo) {
+          puntos -= 4;
+        }
+        if (recientes.contains(receta.grupo)) puntos -= 1.5;
+        // Rotación: cuanto más hace que no se come, más sube.
+        final ultima = ultimaVez[receta.id];
+        puntos += ultima == null
+            ? 2
+            : (dia.diasDesde(ultima) / 14).clamp(0, 3).toDouble();
+        // La cena, sin platos largos; la comida admite más tiempo.
+        if (momento == Momento.cena && receta.minutos > 45) puntos -= 2;
+        if (receta.minutos <= 30) puntos += 0.5;
+        // Desempate estable: mismo menú con los mismos datos.
+        puntos -= receta.id / 100000;
+        if (puntos > mejorPuntos) {
+          mejorPuntos = puntos;
+          mejor = receta;
+        }
+      }
+      if (mejor != null) {
+        usadas.add(mejor.id);
+        gruposRecientes.add(mejor.grupo);
+      }
+      huecos.add(HuecoMenu(dia: dia, momento: momento, recetaId: mejor?.id));
+    }
+  }
+  return MenuPropuesto(patron: patron, huecos: huecos);
+}

@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nucleo/nucleo.dart' show Receta, RecetaEncontrada;
 
 import 'hoy/apunte.dart';
+import 'menu/menu_vistas.dart';
 import 'pantallas/ajustes_pantalla.dart';
 import 'pantallas/aprendido_pantalla.dart';
 import 'pantallas/bienvenida_pantalla.dart';
@@ -27,7 +28,7 @@ import 'restos/restos_vistas.dart';
 
 /// Crea el enrutador de la app.
 ///
-/// Las cuatro pestañas (Hoy, Recetario, Cocina y Casa) conservan su propia
+/// Las cuatro pestañas (Ideas de hoy, Recetario, Cocina y Casa) conservan su propia
 /// pila de navegación; despensa, comensales, historial, ajustes, la
 /// bienvenida y las recetas se abren encima.
 ///
@@ -44,7 +45,9 @@ GoRouter crearRutas() => GoRouter(
           routes: [
             GoRoute(
               path: '/hoy',
-              builder: (context, state) => const HoyPantalla(),
+              builder: (context, state) => HoyPantalla(
+                anadirAlAbrir: state.uri.queryParameters['anadir'] == '1',
+              ),
               routes: [
                 GoRoute(
                   path: 'propuestas',
@@ -139,6 +142,7 @@ GoRouter crearRutas() => GoRouter(
         ),
       ],
     ),
+    GoRoute(path: '/menu', builder: (context, state) => const MenuPantalla()),
     GoRoute(
       path: '/historial',
       builder: (context, state) => const HistorialPantalla(),

@@ -38,6 +38,7 @@ export 'src/dominio/guion.dart';
 export 'src/dominio/gusto.dart';
 export 'src/dominio/ingrediente.dart';
 export 'src/dominio/momento.dart';
+export 'src/dominio/patron.dart';
 export 'src/dominio/raciones.dart';
 export 'src/dominio/receta.dart';
 export 'src/dominio/restos.dart';
@@ -51,6 +52,7 @@ export 'src/importacion/lector_schema_org.dart'
 export 'src/importacion/lineas.dart'
     show LineaAnalizada, TipoLinea, empiezaConVerbo, minutosEn, racionesEn;
 export 'src/importacion/sugerencias.dart';
+export 'src/menu/menu.dart';
 export 'src/motor/motor_propuestas.dart';
 export 'src/motor/pesos.dart';
 export 'src/motor/propuesta.dart';

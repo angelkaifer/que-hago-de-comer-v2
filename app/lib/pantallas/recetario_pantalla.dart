@@ -74,8 +74,7 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
       (_cultura == null || r.cultura == _cultura) &&
       (_coste == null || r.coste == _coste) &&
       (!_desayuno || r.aptaDesayuno) &&
-      (normalizar(r.titulo).contains(normalizar(_texto.trim())) ||
-          porIngredientes.contains(r.id));
+      (r.coincideConBusqueda(_texto) || porIngredientes.contains(r.id));
 
   /// Chip con desplegable: muestra el encabezado o, si hay algo elegido,
   /// lo elegido.
@@ -276,15 +275,16 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
             ascendente: _ascendente,
             hoy: hoy,
           );
-          // Al buscar, lo que se llama así va antes que lo que solo lo lleva.
+          // Al buscar, lo que se llama así (título o alias) va antes que
+          // lo que solo lleva el ingrediente.
           final visibles = buscado.isEmpty
               ? filtradas
               : [
                   ...filtradas.where(
-                    (f) => normalizar(f.receta.titulo).contains(buscado),
+                    (f) => f.receta.coincideConBusqueda(_texto),
                   ),
                   ...filtradas.where(
-                    (f) => !normalizar(f.receta.titulo).contains(buscado),
+                    (f) => !f.receta.coincideConBusqueda(_texto),
                   ),
                 ];
           return ListView(

@@ -1,7 +1,7 @@
 {
   "@@locale": "es",
   "appTitulo": "¿Qué hago de comer?",
-  "navHoy": "Hoy",
+  "navHoy": "Ideas de hoy",
   "navRecetario": "Recetario",
   "navComensales": "Comensales",
   "navHistorial": "Historial",
@@ -275,7 +275,7 @@
   "nuevoComensal": "Nuevo comensal",
   "editarComensal": "Editar comensal",
   "activo": "Come en casa habitualmente",
-  "activoDetalle": "Si lo desactivas, deja de salir en Hoy, pero se conserva su historial.",
+  "activoDetalle": "Si lo desactivas, deja de salir en «Ideas de hoy», pero se conserva su historial.",
   "alergias": "Alergias",
   "dietas": "Dietas",
   "estricta": "Estricta",
@@ -315,9 +315,9 @@
   "avisoHoraComida": "Aviso de la comida",
   "avisoHoraCena": "Aviso de la cena",
   "avisoComidaTitulo": "¿Qué hago de comer?",
-  "avisoComidaCuerpo": "Tienes tres ideas para la comida.",
+  "avisoComidaCuerpo": "Hora de pensar la comida. Toca para ver las ideas o añadir un plato.",
   "avisoCenaTitulo": "¿Qué hago de cenar?",
-  "avisoCenaCuerpo": "Tienes tres ideas para la cena.",
+  "avisoCenaCuerpo": "Hora de pensar la cena. Toca para ver las ideas o añadir un plato.",
   "avisosConNombre": "Avisos con nombre",
   "avisosConNombreDetalle": "Recordatorios diarios que eliges tú, como «Merienda 18:00».",
   "avisoConNombreCuerpo": "Es la hora: {nombre}.",
@@ -597,7 +597,7 @@
     }
   },
   "dietaNoCumple": "dieta",
-  "buscarRecetaIngredientes": "Buscar por nombre o ingredientes (calabacín, huevo)",
+  "buscarRecetaIngredientes": "Buscar por nombre, alias o ingredientes (papas, frijoles, huevo)",
   "avisoAlergenos": "Revisa la etiqueta de cada producto: caldos, embutidos, salsas o pan rallado pueden llevar alérgenos que la receta no declara. La app te ayuda a organizarte, pero no sustituye a la etiqueta ni al consejo médico. Ante una reacción grave, llama al 112.",
   "importarNadaTexto": "No encuentro ninguna receta en el texto. Comprueba que tenga ingredientes y pasos de preparación.",
   "ordenarPor": "Ordenar por",
@@ -880,7 +880,7 @@
   },
   "anadirFaltaALista": "Añadir lo que falta a la lista",
   "modoSencillo": "Modo sencillo",
-  "modoSencilloDetalle": "Letra más grande y menos opciones en Hoy.",
+  "modoSencilloDetalle": "Letra más grande y menos opciones en «Ideas de hoy».",
   "invitacionDespensa": "¿Te ayudo con la despensa?",
   "invitacionDespensaDetalle": "Sabré qué tienes en casa, qué falta comprar y cuánto gastáis. Sin contar nada: se aprende al comprar y cocinar.",
   "vamos": "Vamos",
@@ -1619,7 +1619,7 @@
   "tarjetaNiProbarlo": "Ni probarlo: fuera de las ideas",
   "primerasIdeas": "Primeras ideas: recetas de serie muy probadas. Con lo que cocinéis, la app irá aprendiendo los gustos de tu familia.",
   "modulosOpcionales": "Y además, si quieres",
-  "modulosOpcionalesDetalle": "Despensa, restos, gasto y tickets acompañan a «Hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.",
+  "modulosOpcionalesDetalle": "Despensa, restos, gasto y tickets acompañan a «Ideas de hoy», pero no hacen falta. Apagarlos no borra sus datos y la app sigue completa sin ellos.",
   "moduloDespensa": "Despensa y lista de la compra",
   "moduloRestos": "Restos que sobran",
   "moduloGasto": "Gasto de la compra",
@@ -1649,7 +1649,7 @@
   "tiempoSemana": "Entre semana suelo tener",
   "tiempoFinde": "El fin de semana suelo tener",
   "comprasTitulo": "Cómo compras y guardas",
-  "comprasDetalle": "Despensa y restos acompañan a «Hoy», pero no hacen falta: apagarlos no borra sus datos y la app sigue completa sin ellos.",
+  "comprasDetalle": "Despensa y restos acompañan a «Ideas de hoy», pero no hacen falta: apagarlos no borra sus datos y la app sigue completa sin ellos.",
   "presupuestoTitulo": "Presupuesto de la compra",
   "presupuestoSinFijar": "Sin fijar",
   "presupuestoAjustado": "Ajustado",
@@ -1726,7 +1726,7 @@
   "comprasDespensaTitulo": "Despensa y lista de la compra",
   "comprasDespensaDetalle": "La app aprende lo que suele haber en casa sin que escanees nada: marcas una vez lo que siempre hay, apuntas la compra en un gesto (o le haces una foto al ticket) y lo cocinado se descuenta solo. Con eso, las ideas de cada día aprovechan lo que ya tienes —si hay huevos y patatas, la tortilla sube en la lista— y la lista de la compra sale casi sola. Ejemplo: se acaba el arroz, lo marcas y aparece en la lista antes de que te falte cocinando.",
   "comprasRestosTitulo": "Restos que sobran",
-  "comprasRestosDetalle": "Cuando sobra comida, la app lo apunta con su plazo: «En la nevera: lentejas, cómelo hoy». Al día siguiente te lo recuerda en Hoy antes de proponerte cocinar otra cosa, te dice según lo apuntado para quién es apto y lleva la cuenta de lo que ahorras comiéndolo en vez de tirarlo. Ejemplo: sobran dos raciones de pollo al horno el domingo y el lunes cenáis sin cocinar.",
+  "comprasRestosDetalle": "Cuando sobra comida, la app lo apunta con su plazo: «En la nevera: lentejas, cómelo hoy». Al día siguiente te lo recuerda en «Ideas de hoy» antes de proponerte cocinar otra cosa, te dice según lo apuntado para quién es apto y lleva la cuenta de lo que ahorras comiéndolo en vez de tirarlo. Ejemplo: sobran dos raciones de pollo al horno el domingo y el lunes cenáis sin cocinar.",
   "comprasSinActivar": "Puedes dejarlos apagados: la app sigue completa sin ellos y encenderlos luego no borra nada. Son una ayuda, no un requisito.",
   "filtrosDietaNota": "Según los ingredientes apuntados en cada receta. Revisa siempre la etiqueta de cada producto: un ingrediente puede cambiar según la marca.",
   "nosLoComemos": "Nos lo comemos",
@@ -1749,7 +1749,7 @@
     }
   },
   "despensaIdeaTitulo": "¿Y esto para qué sirve? Para las ideas de cada día",
-  "despensaIdeaDetalle": "Con lo que hay en casa, las tres ideas de Hoy se ordenan mejor: suben los platos que puedes hacer sin comprar nada y bajan los que piden ingredientes que no tienes. En el recetario, el filtro «Con lo que hay en casa» enseña solo esos platos, y cada tarjeta dice «Tienes todo» o qué te falta. Ejemplo: si apuntas que hay huevos, patatas y cebolla, la tortilla de patatas te saldrá entre las ideas; si marcas que no tienes huevos, dejará de salir hasta que compres.",
+  "despensaIdeaDetalle": "Con lo que hay en casa, las tres ideas de «Ideas de hoy» se ordenan mejor: suben los platos que puedes hacer sin comprar nada y bajan los que piden ingredientes que no tienes. En el recetario, el filtro «Con lo que hay en casa» enseña solo esos platos, y cada tarjeta dice «Tienes todo» o qué te falta. Ejemplo: si apuntas que hay huevos, patatas y cebolla, la tortilla de patatas te saldrá entre las ideas; si marcas que no tienes huevos, dejará de salir hasta que compres.",
   "verIdeasConLoQueHay": "Ver las ideas de hoy",
   "aceptar": "Aceptar",
   "opinionSinAceptar": "Marca lo que os ha parecido y pulsa Aceptar. Si cierras sin aceptar, no se guarda nada nuevo.",
@@ -1765,5 +1765,69 @@
   "pausarLectura": "Pausar la lectura",
   "seguirLeyendo": "Seguir leyendo",
   "miFotoPasoAyuda": "¿Quieres ver cómo te queda a ti? Pon tu foto de este paso: la próxima vez se enseñará aquí, en vez de la de serie.",
-  "sinFotoPasoAyuda": "Este paso no tiene foto de serie acorde. Si quieres, pon la tuya y la verás aquí la próxima vez."
+  "sinFotoPasoAyuda": "Este paso no tiene foto de serie acorde. Si quieres, pon la tuya y la verás aquí la próxima vez.",
+  "anadirPlato": "Añadir un plato",
+  "anadirPlatoDetalle": "Elige un plato del recetario y apúntalo para ahora, sin pasar por las tres ideas.",
+  "menuTitulo": "Menú de la semana",
+  "menuDetalle": "La app propone el menú con el patrón que elijas. Puedes ir a un día concreto, cambiar un plato o saltarte un día o un plato sin castigo: el resto del menú no se rompe.",
+  "menuPatron": "Patrón del menú",
+  "menuPatronFuente": "Respaldo: {fuente}",
+  "menuSemana": "Semana",
+  "menuMes": "Mes",
+  "menuDia": "Día",
+  "menuProponer": "Proponer menú",
+  "menuRegenerar": "Volver a proponer",
+  "menuSaltarDia": "Saltarme este día",
+  "menuSaltarPlato": "Saltarme este plato",
+  "menuSaltado": "Saltado, sin castigo. El resto del menú sigue igual.",
+  "menuDeshacerSalto": "Ya no me lo salto",
+  "menuSinPlato": "Sin plato que encaje según lo apuntado. Prueba otro patrón o revisa alergias y restricciones.",
+  "menuCambiarPlato": "Cambiar este plato",
+  "menuIrAlDia": "Ir a este día",
+  "menuHoy": "Hoy en el menú",
+  "menuRestriccionesTitulo": "Restricciones, aparte del patrón",
+  "menuRestriccionesDetalle": "«Sin cerdo» y «sin gluten» no son patrones: son restricciones de una persona. Se marcan en su ficha y la app las aplica en los filtros, en las ideas y en el menú, según los ingredientes apuntados en cada receta. Revisa siempre la etiqueta de cada producto.",
+  "menuSeguridad": "Según los ingredientes apuntados en cada receta y las alergias y restricciones de tu familia. Revisa siempre la etiqueta de cada producto: un ingrediente puede cambiar según la marca.",
+  "aparteTitulo": "Y para {nombre}, un plato aparte",
+  "aparteDetalle": "La recomendación de arriba es la común para el resto de la familia. A {nombre} no le encaja según lo apuntado, así que este plato es solo para {nombre}, seguro según los ingredientes apuntados y lo que tienes marcado de {nombre}.",
+  "aparteCocinar": "Cocinar el aparte",
+  "queComisteisTitulo": "Ayer no apuntaste nada. ¿Qué comisteis?",
+  "queComisteisDetalle": "Cuéntalo y la app aprende la rotación sin suponer que seguiste su recomendación. No te pregunta si gustó antes de probarlo: solo qué fue.",
+  "queComisteisReceta": "Una receta de la app",
+  "queComisteisOtra": "Otra cosa",
+  "queComisteisFuera": "Fuera de casa",
+  "queComisteisOtraHint": "Qué fue, en pocas palabras",
+  "queComisteisGuardar": "Apuntarlo",
+  "queComisteisAhoraNo": "Ahora no",
+  "queComisteisGracias": "Apuntado. La rotación lo tendrá en cuenta.",
+  "recordatorioCocinarDetalle": "A la hora de cocinar te avisa y, al tocar el aviso, puedes añadir un plato en ese momento. Solo suena si lo activas aquí y das permiso; ningún aviso más.",
+  "@menuPatronFuente": {
+    "placeholders": {
+      "fuente": {
+        "type": "String"
+      }
+    }
+  },
+  "@aparteTitulo": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "@aparteDetalle": {
+    "placeholders": {
+      "nombre": {
+        "type": "String"
+      }
+    }
+  },
+  "aliasTambien": "También se conoce como: {alias}",
+  "@aliasTambien": {
+    "placeholders": {
+      "alias": {
+        "type": "String"
+      }
+    }
+  }
 }

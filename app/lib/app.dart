@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'ajustes/modo_sencillo.dart';
 import 'ajustes/preferencia_tema.dart';
+import 'ajustes/servicios.dart';
 import 'comun/reloj.dart';
 import 'importar/canal_compartir.dart';
 import 'l10n/app_localizations.dart';
@@ -45,6 +46,11 @@ class _AppState extends ConsumerState<App> {
     final despertares = ref.read(despertaresProvider.notifier);
     _ciclo = AppLifecycleListener(onResume: despertares.despertar);
     _suscripcion = _compartir.textos.listen(_abrirImportar);
+    // Al tocar el aviso de la hora de cocinar: «Ideas de hoy» con la
+    // hoja de añadir un plato abierta, para apuntarlo en ese momento.
+    alTocarAviso = (carga) {
+      if (carga == cargaAnadirPlato) _rutas.go('/hoy?anadir=1');
+    };
     unawaited(
       _compartir.pendiente().then((t) => t == null ? null : _abrirImportar(t)),
     );

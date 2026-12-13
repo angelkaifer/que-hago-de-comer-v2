@@ -9,6 +9,7 @@ import 'package:nucleo/nucleo.dart';
 import '../ajustes/modo_sencillo.dart';
 import '../ajustes/modulos_opcionales.dart';
 import '../ajustes/perfil.dart';
+import '../cocina/apuntar.dart';
 import '../comun/cargando.dart';
 import '../comun/estado_vacio.dart';
 import '../comun/reloj.dart';
@@ -16,14 +17,24 @@ import '../comun/textos_dominio.dart';
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../despensa/invitacion.dart';
+import '../hoy/anadir_plato.dart';
 import '../hoy/peticion.dart';
+import '../hoy/que_comisteis.dart';
 import '../l10n/app_localizations.dart';
+import '../menu/menu_vistas.dart';
 import '../restos/restos_vistas.dart';
 
 /// Pantalla principal: momento, quién come, tiempo y la semana.
 class HoyPantalla extends ConsumerStatefulWidget {
-  /// Crea la pantalla Hoy.
-  const HoyPantalla({super.key});
+  /// Crea la pantalla «Ideas de hoy».
+  ///
+  /// Args:
+  ///   anadirAlAbrir: abrir la hoja de añadir un plato al llegar, como
+  ///     al tocar el aviso de la hora de cocinar.
+  const HoyPantalla({super.key, this.anadirAlAbrir = false});
+
+  /// Abrir «Añadir un plato» al llegar.
+  final bool anadirAlAbrir;
 
   @override
   ConsumerState<HoyPantalla> createState() => _HoyState();
@@ -36,13 +47,32 @@ class _HoyState extends ConsumerState<HoyPantalla> {
     // Primera apertura: sin perfil hecho se abre solo, también con
     // comensales ya creados a mano (se precargan, sin duplicarlos).
     // Saltarlo lo marca hecho y no vuelve a insistir. Se lee del
-    // repositorio para no dejar proveedores cacheados en Hoy.
+    // repositorio para no dejar proveedores cacheados en «Ideas de hoy».
     Future.microtask(() async {
       final hecho = await ref
           .read(repositorioAjustesProvider)
           .leer(clavePerfilHecho);
-      if (hecho != '1' && mounted) unawaited(context.push('/bienvenida'));
+      if (hecho != '1' && mounted) {
+        unawaited(context.push('/bienvenida'));
+      } else if (widget.anadirAlAbrir && mounted) {
+        await _anadirPlato();
+      }
     });
+  }
+
+  /// Añade un plato en este momento: elegir del recetario y apuntarlo.
+  Future<void> _anadirPlato() async {
+    final receta = await elegirPlato(context);
+    if (receta == null || !mounted) return;
+    try {
+      await apuntarHoy(ref, receta.id);
+      if (mounted) unawaited(context.push('/receta/${receta.id}'));
+    } on ErrorDominio catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.mensaje)));
+      }
+    }
   }
 
   @override
@@ -125,6 +155,8 @@ class _HoyState extends ConsumerState<HoyPantalla> {
                 ),
               ] else ...[
                 const TarjetaQueTal(),
+                const TarjetaQueComisteis(),
+                const TarjetaMenuHoy(),
                 if (moduloActivo(ref, ModuloOpcional.restos))
                   const RestosDeHoy(),
                 if (moduloActivo(ref, ModuloOpcional.despensa))
@@ -245,6 +277,40 @@ class _Formulario extends ConsumerWidget {
             padding: const EdgeInsets.only(top: 8),
             child: Text(textos.eligeAlguien, textAlign: TextAlign.center),
           ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () async {
+                  final receta = await elegirPlato(context);
+                  if (receta == null || !context.mounted) return;
+                  try {
+                    await apuntarHoy(ref, receta.id);
+                    if (context.mounted) {
+                      await context.push('/receta/${receta.id}');
+                    }
+                  } on ErrorDominio catch (e) {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(SnackBar(content: Text(e.mensaje)));
+                    }
+                  }
+                },
+                icon: const Icon(Icons.add_circle_outline),
+                label: Text(textos.anadirPlato),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => context.push('/menu'),
+                icon: const Icon(Icons.calendar_month_outlined),
+                label: Text(textos.menuTitulo),
+              ),
+            ),
+          ],
+        ),
         const _Semana(),
         Align(
           alignment: Alignment.centerLeft,
