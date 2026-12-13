@@ -14,6 +14,7 @@ import '../comun/textos_dominio.dart';
 import '../datos/consultas.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
+import '../pantallas/avisos_seccion.dart';
 import '../tema/paleta.dart';
 import 'restos.dart';
 import 'resumen_mes_tarjeta.dart';
@@ -270,67 +271,147 @@ class _PreguntaSobrasState extends ConsumerState<PreguntaSobras> {
 
 /// Restos para hoy, encima de las propuestas: se ofrecen, nunca se dan
 /// por comidos sin que alguien lo diga.
+/// Anotar lo que ha sobrado, cuando sea y sin esperar a ninguna
+/// notificación: se elige el plato de lo comido últimamente o, si no
+/// está, de todo el recetario, y se abre «¿Ha sobrado?».
+///
+/// Args:
+///   context: contexto de la pantalla.
+///   ref: acceso a los proveedores.
+Future<void> abrirAnotarRestos(BuildContext context, WidgetRef ref) async {
+  final recientes = await ref.read(historialProvider(14).future);
+  if (!context.mounted) return;
+  final recetaId = await showModalBottomSheet<int>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => _ElegirPlatoSobras(recientes: recientes),
+  );
+  if (recetaId == null || !context.mounted) return;
+  final receta = await ref.read(recetaProvider(recetaId).future);
+  if (receta == null || !context.mounted) return;
+  await abrirGuardarSobras(context, receta);
+}
+
+/// Elegir de qué plato ha sobrado: primero lo comido últimamente y,
+/// con el buscador, cualquier plato del recetario.
+class _ElegirPlatoSobras extends ConsumerStatefulWidget {
+  const _ElegirPlatoSobras({required this.recientes});
+
+  final List<ComidaConTitulo> recientes;
+
+  @override
+  ConsumerState<_ElegirPlatoSobras> createState() => _ElegirPlatoSobrasEstado();
+}
+
+class _ElegirPlatoSobrasEstado extends ConsumerState<_ElegirPlatoSobras> {
+  String _filtro = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Textos.of(context);
+    final tema = Theme.of(context);
+    final todas = ref.watch(recetasProvider).value ?? const <Receta>[];
+    final filtro = _filtro.trim().toLowerCase();
+    final vistos = <int>{};
+    final recientes = [
+      for (final c in widget.recientes)
+        if (vistos.add(c.comida.recetaId)) c,
+    ];
+    final delRecetario = filtro.isEmpty
+        ? const <Receta>[]
+        : [
+            for (final r in todas)
+              if (r.titulo.toLowerCase().contains(filtro)) r,
+          ];
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            children: [
+              ListTile(
+                title: Text(
+                  textos.deQueSobro,
+                  style: tema.textTheme.titleMedium,
+                ),
+                subtitle: const Text(
+                  'Elige el plato y anota lo que queda en la nevera '
+                  'o en el congelador.',
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                child: TextField(
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.search),
+                    hintText: 'Buscar otro plato del recetario',
+                  ),
+                  onChanged: (v) => setState(() => _filtro = v),
+                ),
+              ),
+              if (filtro.isEmpty && recientes.isEmpty)
+                const ListTile(
+                  title: Text(
+                    'Aún no hay comidas apuntadas: busca el plato '
+                    'en el recetario.',
+                  ),
+                ),
+              if (filtro.isEmpty)
+                for (final (:comida, :titulo) in recientes)
+                  ListTile(
+                    leading: const Icon(Icons.restaurant_outlined),
+                    title: Text(titulo),
+                    subtitle: Text(
+                      comida.momento == Momento.comida
+                          ? textos.momentoComida
+                          : textos.momentoCena,
+                    ),
+                    onTap: () => Navigator.of(context).pop(comida.recetaId),
+                  ),
+              for (final r in delRecetario)
+                ListTile(
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: Text(r.titulo),
+                  onTap: () => Navigator.of(context).pop(r.id),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Restos para hoy, encima de las propuestas: se ofrecen, nunca se dan
+/// por comidos sin que alguien lo diga. El botón de anotar lo que ha
+/// sobrado está siempre, haya o no restos y llegue o no la
+/// notificación del «¿qué tal?».
 class RestosDeHoy extends ConsumerWidget {
   /// Crea la lista.
   const RestosDeHoy({super.key});
 
-  Future<void> _anadir(BuildContext context, WidgetRef ref) async {
-    final comidas = await ref.read(historialProvider(2).future);
-    if (!context.mounted) return;
-    final textos = Textos.of(context);
-    final recetaId = await showModalBottomSheet<int>(
-      context: context,
-      builder: (context) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          children: [
-            ListTile(
-              title: Text(
-                textos.deQueSobro,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-            ),
-            for (final (:comida, :titulo) in comidas)
-              ListTile(
-                leading: const Icon(Icons.restaurant_outlined),
-                title: Text(titulo),
-                subtitle: Text(
-                  comida.momento == Momento.comida
-                      ? textos.momentoComida
-                      : textos.momentoCena,
-                ),
-                onTap: () => Navigator.of(context).pop(comida.recetaId),
-              ),
-          ],
-        ),
-      ),
-    );
-    if (recetaId == null) return;
-    final receta = await ref.read(recetaProvider(recetaId).future);
-    if (receta == null || !context.mounted) return;
-    await abrirGuardarSobras(context, receta);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final restos = ref.watch(restosHoyProvider).value ?? const <Resto>[];
-    final recientes =
-        ref.watch(historialProvider(2)).value ?? const <ComidaConTitulo>[];
-    if (restos.isEmpty && recientes.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final r in restos) _TarjetaResto(resto: r),
-        if (recientes.isNotEmpty)
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: () => _anadir(context, ref),
-              icon: const Icon(Icons.add),
-              label: Text(Textos.of(context).anadirALaNevera),
-            ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: () => abrirAnotarRestos(context, ref),
+            icon: const Icon(Icons.add),
+            label: Text(Textos.of(context).anadirALaNevera),
           ),
+        ),
       ],
     );
   }
@@ -640,7 +721,7 @@ class TarjetaQueTal extends ConsumerWidget {
               alignment: WrapAlignment.end,
               children: [
                 TextButton(
-                  onPressed: control.olvidar,
+                  onPressed: () => control.olvidar(receta.id),
                   child: Text(textos.ahoraNo),
                 ),
                 if (q.previstas == 0)
@@ -671,7 +752,7 @@ class TarjetaQueTal extends ConsumerWidget {
                       ),
                     );
                     if (aceptado != true) return;
-                    await control.olvidar();
+                    await control.olvidar(receta.id);
                     agradecer(mensajero, textos.graciasOpinion);
                   },
                   child: Text(textos.opinar),
@@ -745,11 +826,25 @@ class AvisosPantalla extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
+          // El «¿qué tal?» también vive aquí, no solo en la
+          // notificación ni en Hoy: gustos y restos se pueden
+          // contestar cuando se quiera dentro de su plazo.
+          const AvisoAlimentarModelo(),
+          const TarjetaQueTal(),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: () => abrirAnotarRestos(context, ref),
+              icon: const Icon(Icons.add),
+              label: const Text('Anotar lo que ha sobrado'),
+            ),
+          ),
           const ResumenMesTarjeta(),
           if (vencidos.isEmpty &&
               supuestos.isEmpty &&
               enNevera.isEmpty &&
-              congelados.isEmpty)
+              congelados.isEmpty &&
+              ref.watch(queTalVisibleProvider) == null)
             Padding(
               padding: const EdgeInsets.only(top: 32),
               child: Text(textos.sinAvisos, textAlign: TextAlign.center),

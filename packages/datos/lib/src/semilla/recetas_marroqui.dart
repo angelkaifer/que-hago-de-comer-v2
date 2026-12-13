@@ -80,7 +80,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla y las especias 5 minutos; añade las verduras en trozos grandes.',
-      'Incorpora el tomate y un vaso de agua y guisa tapado 25 minutos a fuego suave.',
+      'Incorpora el tomate y 200 ml de agua y guisa tapado 25 minutos a fuego suave.',
       'Añade los garbanzos y cocina 8 minutos más.',
     ],
     cultura: 'marroqui',
@@ -136,7 +136,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Mezcla cilantro, perejil, ajo, comino, pimentón, limón y aceite para la chermoula y marina el pescado 15 minutos.',
-      'Haz una cama de patata, tomate y pimiento en la cazuela con un poco de agua.',
+      'Haz una cama de patata, tomate y pimiento en la cazuela con medio vaso de agua.',
       'Coloca el pescado encima, tapa y cocina 18 minutos a fuego suave.',
     ],
     cultura: 'marroqui',
@@ -167,7 +167,7 @@ const recetasMarroqui = <SemillaReceta>[
     [
       'Guisa el pollo con la cebolla y las especias 25 minutos en agua abundante.',
       'Añade las verduras en trozos grandes y los garbanzos y cuece 20 minutos más.',
-      'Hidrata el cuscús con caldo caliente, ahueca con tenedor y sirve con el pollo y las verduras encima.',
+      'Hidrata el cuscús con caldo caliente 5 minutos tapado, ahueca con tenedor y sirve con el pollo y las verduras encima.',
     ],
     cultura: 'marroqui',
     coste: 'medio',
@@ -195,7 +195,7 @@ const recetasMarroqui = <SemillaReceta>[
     [
       'Guisa el cordero con una cebolla y las especias 50 minutos a fuego suave.',
       'Carameliza el resto de la cebolla en plumas con las pasas y la canela 20 minutos.',
-      'Hidrata el cuscús con el caldo del guiso y sirve con la carne y la cebolla dulce encima.',
+      'Hidrata el cuscús con el caldo del guiso 5 minutos tapado y sirve con la carne y la cebolla dulce encima.',
     ],
     cultura: 'marroqui',
     coste: 'caro',
@@ -306,7 +306,7 @@ const recetasMarroqui = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Pocha la cebolla 15 minutos, añade el pollo y los huevos batidos y cuaja removiendo; deja enfriar.',
+      'Pocha la cebolla 15 minutos, añade el pollo y los huevos batidos y cuaja removiendo 5 minutos; deja enfriar el relleno 15 minutos.',
       'Forra un molde con hojas filo engrasadas, rellena con el pollo y las almendras con canela y cierra.',
       'Hornea 30 minutos a 190 °C y espolvorea azúcar glas y canela.',
     ],
@@ -412,7 +412,7 @@ const recetasMarroqui = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Asa los pimientos, pélalos y córtalos en tiras.',
+      'Asa los pimientos enteros a 220 °C durante 25 minutos, pélalos y córtalos en tiras.',
       'Sofríe el ajo y el tomate rallado con las especias 12 minutos.',
       'Añade los pimientos y cocina 8 minutos más hasta que la salsa espese.',
     ],
@@ -520,7 +520,7 @@ const recetasMarroqui = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Mezcla la sémola con la mantequilla, el azúcar, la levadura y la sal; añade la leche hasta una masa blanda.',
+      'Mezcla la sémola con la mantequilla, el azúcar, la levadura y la sal; añade la leche hasta una masa blanda y déjala reposar 10 minutos.',
       'Forma discos de 1 cm espolvoreados de sémola.',
       'Cocina en sartén seca 5 minutos por cada lado a fuego medio.',
     ],
@@ -546,7 +546,7 @@ const recetasMarroqui = <SemillaReceta>[
       '1 l de agua',
     ],
     [
-      'Hierve el agua, enjuaga el té con un poco de agua caliente y deséchala.',
+      'Hierve el agua; enjuaga el té con medio vaso de agua caliente y deséchala.',
       'Añade el agua, el azúcar y la menta y hierve 3 minutos.',
       'Sirve desde alto para espumar, en vasos pequeños.',
     ],
@@ -601,7 +601,7 @@ const recetasMarroqui = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Mezcla la carne con el ajo, el limón, las especias, el aceite y un vaso de agua en una cazuela de barro o fuente tapada.',
+      'Mezcla la carne con el ajo, el limón, las especias, el aceite y 200 ml de agua en una cazuela de barro o fuente tapada.',
       'Hornea tapado 2 horas a 160 °C sin abrir, hasta que la carne se deshaga.',
       'Sirve con pan para mojar en la salsa.',
     ],
@@ -628,7 +628,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Marina el pollo 30 minutos con la cebolla, las especias y las hierbas.',
-      'Ensarta en brochetas y asa a la plancha fuerte 5 minutos por cada lado.',
+      'Ensarta el pollo marinado en brochetas y ásalo a la plancha fuerte 5 minutos por cada lado.',
       'Sirve con ensalada y pan si apetece.',
     ],
     cultura: 'marroqui',
@@ -655,7 +655,7 @@ const recetasMarroqui = <SemillaReceta>[
     [
       'Mezcla la carne con la cebolla escurrida, las especias y las hierbas; reposa 15 minutos en frío.',
       'Forma salchichas cortas alrededor de brochetas o albóndigas aplastadas.',
-      'Asa a la plancha fuerte 4 minutos por cada lado.',
+      'Asa la kefta a la plancha fuerte 4 minutos por cada lado.',
     ],
     cultura: 'marroqui',
     coste: 'medio',
@@ -708,7 +708,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Marina los calamares 10 minutos con la chermoula de hierbas, ajo y especias.',
-      'Asa a la plancha muy caliente 2 minutos por cada lado, sin pasarte.',
+      'Asa los calamares a la plancha muy caliente 2 minutos por cada lado, sin pasarte.',
       'Sirve con limón y cilantro fresco.',
     ],
     cultura: 'marroqui',
@@ -734,7 +734,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Cuece las habas con el ajo en agua 30 minutos hasta deshacerse.',
-      'Tritura hasta una crema espesa y ajusta la sal y el comino.',
+      'Tritura las habas con su caldo 2 minutos, hasta una crema espesa, y ajusta la sal y el comino.',
       'Sirve con aceite de oliva y pimentón por encima y pan si apetece.',
     ],
     cultura: 'marroqui',
@@ -791,7 +791,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla, el ajo y las especias 8 minutos.',
-      'Añade el tomate, las lentejas y agua que cubra; cuece 28 minutos a fuego suave.',
+      'Añade el tomate, las lentejas y agua que las cubra dos dedos; cuece 28 minutos a fuego suave.',
       'Termina con cilantro y un chorro de aceite.',
     ],
     cultura: 'marroqui',
@@ -978,7 +978,7 @@ const recetasMarroqui = <SemillaReceta>[
       'Canela',
     ],
     [
-      'Tuesta la harina en sartén seca removiendo hasta dorar y deja enfriar.',
+      'Tuesta la harina en sartén seca 10 minutos a fuego medio, removiendo hasta dorar, y deja enfriar 15 minutos.',
       'Mezcla con la almendra, el sésamo, el azúcar y la canela.',
       'Añade la mantequilla y amasa hasta una pasta que se pueda moldear; sirve en cucharadas o prensado.',
     ],
@@ -1007,7 +1007,7 @@ const recetasMarroqui = <SemillaReceta>[
     [
       'Guisa el pollo con la cebolla y las especias 40 minutos a fuego suave con poca agua.',
       'Añade las aceitunas y cocina 8 minutos más.',
-      'Fríe las patatas en bastones y sírvelas encima del pollo con su salsa.',
+      'Fríe las patatas en bastones 12 minutos en aceite caliente y sírvelas encima del pollo con su salsa.',
     ],
     cultura: 'marroqui',
     coste: 'medio',
@@ -1228,7 +1228,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Amasa la sémola y la harina con levadura, sal y agua templada; leva 40 minutos.',
-      'Sofríe la cebolla, el pimiento y el tomate con las especias y deja enfriar.',
+      'Sofríe la cebolla, el pimiento y el tomate con las especias 8 minutos y deja enfriar el relleno 10 minutos.',
       'Forma discos, rellena, cierra y cocina en sartén 5 minutos por cada lado.',
     ],
     cultura: 'marroqui',
@@ -1308,7 +1308,7 @@ const recetasMarroqui = <SemillaReceta>[
     ],
     [
       'Unta la paletilla con mantequilla, comino y sal y envuélvela en papel de horno y aluminio.',
-      'Asa a 150 °C 2 horas y media hasta que la carne se deshaga.',
+      'Hornea la paletilla envuelta a 150 °C durante 2 horas y media, hasta que la carne se deshaga.',
       'Sirve desmenuzada con comino y pimentón para mojar.',
     ],
     cultura: 'marroqui',

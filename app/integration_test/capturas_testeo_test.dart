@@ -197,6 +197,7 @@ void main() {
       await tocar(tester, find.byTooltip('Salir sin guardar'));
       await capturar(tester, n('03-salir-sin-guardar'));
       await tocar(tester, find.text('Seguir con el perfil'));
+      await tester.enterText(find.byType(TextField).first, 'Carmen');
       // Pasos hasta «Cómo compras y guardas» (7).
       await tocar(tester, find.text('Siguiente'));
       await tocar(tester, find.text('Siguiente'));
@@ -265,8 +266,13 @@ void main() {
       await asentar(tester);
 
       // 22+23. Despensa: idea explicada y «No tengo».
-      await tocar(tester, find.text('Cocina'));
-      await tocar(tester, find.text('Despensa'));
+      await tocar(
+        tester,
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Despensa'),
+        ),
+      );
       await buscar(
         tester,
         find.text('¿Y esto para qué sirve? Para las ideas de cada día'),

@@ -157,6 +157,7 @@ void main() {
       await tocar(tester, find.byTooltip('Salir sin guardar'));
       await capturar(tester, n('03-salir-sin-guardar'));
       await tocar(tester, find.text('Seguir con el perfil'));
+      await tester.enterText(find.byType(TextField).first, 'Carmen');
       await tocar(tester, find.text('Siguiente'));
       await tocar(tester, find.text('Siguiente'));
       await tocar(tester, find.text('Siguiente'));
@@ -219,8 +220,13 @@ void main() {
       await tester.tap(find.byType(BackButton).first);
       await asentar(tester);
 
-      await tocar(tester, find.text('Cocina'));
-      await tocar(tester, find.text('Despensa'));
+      await tocar(
+        tester,
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Despensa'),
+        ),
+      );
       await buscar(
         tester,
         find.text('¿Y esto para qué sirve? Para las ideas de cada día'),
@@ -253,10 +259,13 @@ void main() {
       await capturar(tester, n('18-simulacion-gasto'));
       await tester.tap(find.byType(BackButton).first);
       await asentar(tester);
-
-      await tester.tap(find.byType(BackButton).first);
-      await asentar(tester);
-      await tocar(tester, find.text('Ideas de hoy'));
+      await tocar(
+        tester,
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Ideas de hoy'),
+        ),
+      );
       await tocar(tester, find.byTooltip('Ajustes'));
       await buscar(tester, find.text('Automático'));
       await capturar(tester, n('19-ajustes-tema'));

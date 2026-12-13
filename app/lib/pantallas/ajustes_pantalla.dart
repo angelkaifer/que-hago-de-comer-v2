@@ -13,6 +13,7 @@ import '../ajustes/preferencia_tema.dart';
 import '../ajustes/servicios.dart';
 import '../ajustes/tu_cocina.dart';
 import '../ajustes/variedad.dart';
+import '../cocina/asistente.dart' show horaObjetivoProvider;
 import '../comun/cargando.dart';
 import '../comun/reloj.dart';
 import '../datos/consultas.dart';
@@ -148,18 +149,21 @@ class AjustesPantalla extends ConsumerWidget {
                   contentPadding: EdgeInsets.zero,
                   value: PreferenciaTema.automatico,
                   title: Text(textos.temaAutomatico),
-                  subtitle: Text(textos.temaAutomaticoDetalle),
+                  subtitle: const Text(
+                    'Claro de día y oscuro de 20:00 a 07:00, según la '
+                    'hora de tu móvil',
+                  ),
                 ),
                 RadioListTile(
                   contentPadding: EdgeInsets.zero,
                   value: PreferenciaTema.oscuro,
-                  title: Text(textos.temaOscuro),
+                  title: const Text('Oscuro'),
                   subtitle: Text(textos.temaOscuroDetalle),
                 ),
                 RadioListTile(
                   contentPadding: EdgeInsets.zero,
                   value: PreferenciaTema.claro,
-                  title: Text(textos.temaClaro),
+                  title: const Text('Claro'),
                   subtitle: Text(textos.temaClaroDetalle),
                 ),
               ],
@@ -285,7 +289,7 @@ class _Variedad extends ConsumerWidget {
   }
 }
 
-/// Fuegos y horno de la cocina, para el plan de tiempos.
+/// Fuegos, horno y horas de comida y cena.
 class _TuCocina extends ConsumerWidget {
   const _TuCocina();
 
@@ -293,13 +297,39 @@ class _TuCocina extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textos = Textos.of(context);
     final cocina = ref.watch(cocinaProvider).value ?? const Cocina();
+    final perfil = ref.watch(perfilProvider).value;
     void fijar(Cocina c) =>
         unawaited(ref.read(cocinaProvider.notifier).fijar(c));
+    Widget filaHora(
+      String etiqueta,
+      (int, int) hora,
+      PerfilCocinero Function((int, int)) conHora,
+    ) => ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.schedule_outlined),
+      title: Text(etiqueta),
+      trailing: Text(
+        textoHora(hora),
+        style: Theme.of(context).textTheme.titleMedium,
+      ),
+      onTap: () async {
+        final elegida = await showTimePicker(
+          context: context,
+          initialTime: TimeOfDay(hour: hora.$1, minute: hora.$2),
+        );
+        if (elegida == null) return;
+        await ref
+            .read(perfilProvider.notifier)
+            .guardar(conHora((elegida.hour, elegida.minute)));
+        ref.invalidate(horaObjetivoProvider(Momento.comida));
+        ref.invalidate(horaObjetivoProvider(Momento.cena));
+      },
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TituloBloque(textos.tuCocina),
-        Text(textos.tuCocinaAyuda),
+        const TituloBloque(tituloCocinaHorarios),
+        const Text(ayudaCocinaHorarios),
         const SizedBox(height: 12),
         Text(textos.fuegos, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 6),
@@ -319,6 +349,18 @@ class _TuCocina extends ConsumerWidget {
           value: cocina.horno,
           onChanged: (v) => fijar(Cocina(fuegos: cocina.fuegos, horno: v)),
         ),
+        if (perfil != null) ...[
+          filaHora(
+            'Hora de la comida',
+            perfil.horaComida,
+            (h) => perfil.copiar(horaComida: h),
+          ),
+          filaHora(
+            'Hora de la cena',
+            perfil.horaCena,
+            (h) => perfil.copiar(horaCena: h),
+          ),
+        ],
       ],
     );
   }
@@ -418,7 +460,9 @@ class _TuPerfil extends ConsumerWidget {
                 ? textos.tuPerfilDetalle
                 : '${perfil.nombre} · $trato · '
                       '${textos.tuCocinaDetalle(perfil.fuegos, perfil.horno ? 'si' : 'no')} · '
-                      '${textos.presupuestoTitulo}: $presupuesto',
+                      'Comida a las ${textoHora(perfil.horaComida)} · '
+                      'Cena a las ${textoHora(perfil.horaCena)} · '
+                      '$tituloGastoComida: $presupuesto',
           ),
           onTap: () => context.push('/bienvenida'),
         ),
@@ -427,8 +471,8 @@ class _TuPerfil extends ConsumerWidget {
   }
 }
 
-/// Presupuesto de la compra: no se pregunta en la primera apertura,
-/// vive aquí con Normal por defecto.
+/// Gasto en comida: no se pregunta en la primera apertura, vive aquí
+/// con Normal por defecto y explicado en llano.
 class _Presupuesto extends ConsumerWidget {
   const _Presupuesto();
 
@@ -445,8 +489,15 @@ class _Presupuesto extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TituloBloque(textos.presupuestoTitulo),
-        Text(textos.presupuestoAyuda),
+        const TituloBloque(tituloGastoComida),
+        const Text(explicacionGastoComida),
+        const SizedBox(height: 8),
+        Text(
+          'Ajustado: ideas más baratas. Normal: de todo un poco. '
+          'Holgado: sin mirar tanto el precio de los ingredientes.',
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,

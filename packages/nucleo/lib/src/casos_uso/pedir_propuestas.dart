@@ -8,6 +8,7 @@ import '../dominio/dieta.dart';
 import '../dominio/error_dominio.dart';
 import '../dominio/guion.dart';
 import '../dominio/momento.dart';
+import '../dominio/patron.dart';
 import '../dominio/restos.dart';
 import '../menu/menu.dart';
 import '../motor/motor_propuestas.dart';
@@ -86,6 +87,8 @@ class PedirPropuestas {
     Set<int> yaMostradas = const {},
     NivelCocina? nivelCocinero,
     bool sorprendeme = false,
+    List<DietaPropia> dietasPropias = const [],
+    Map<int, PatronAlimentario> patronesPorComensal = const {},
   }) async {
     exigir(presentes.isNotEmpty, 'Indica quién come.');
     final ahora = reloj.ahora();
@@ -166,20 +169,75 @@ class PedirPropuestas {
               hoy: hoy,
             ),
       nivelCocinero: nivelCocinero,
+      dietasPropias: dietasPropias,
+      dietasExigidas: {
+        for (final c in presentesMotor) ?patronesPorComensal[c.id]?.dieta,
+      },
     );
-    var resultado = proponer(entradaPara(quienes), pesos: pesos);
-    // Común + aparte: si la recomendación del resto de la familia no le
-    // encaja a alguien por su alergia o su restricción estricta, la
-    // común pasa a ser la del resto y a esa persona se le propone un
-    // plato aparte, seguro para ella según lo apuntado. Si lo del
-    // resto también le vale, la común de todos basta y no hay aparte.
-    final aparte = _platoAparte(quienes, entradaPara, hoy);
-    if (aparte != null) {
-      resultado = ResultadoPropuestas(
-        propuestas: aparte.$2,
-        descartes: resultado.descartes,
-        aparte: aparte.$1,
-      );
+    final comunesTodos = proponer(entradaPara(quienes), pesos: pesos);
+    // Común + aparte grande: las ideas principales son las del resto de
+    // la familia. Si ninguna de las tres vale para un comensal por su
+    // alergia o su decisión estricta, ese comensal no se queda mirando:
+    // tiene su apartado «Para [nombre], un plato aparte» con sus tres
+    // opciones. Si un plato vale para dos excluidos, comparten apartado
+    // («Para [A] y [B], un plato aparte»), priorizado sobre dar tres
+    // ideas a cada uno. Y si entre las principales hay una que gusta y
+    // podrían comer todos, va la primera y destacada.
+    bool restringido(Comensal c) =>
+        esCasoEspecial(c, hoy) ||
+        dietasPropias.any((d) => d.comensalId == c.id) ||
+        patronesPorComensal[c.id]?.dieta != null;
+    final restringidos = quienes.where(restringido).toList();
+    final resto = quienes.where((c) => !restringido(c)).toList();
+    var resultado = comunesTodos;
+    if (restringidos.isNotEmpty && resto.isNotEmpty) {
+      final principales = proponer(entradaPara(resto), pesos: pesos);
+      if (principales.propuestas.isNotEmpty) {
+        final excluidos = [
+          for (final c in restringidos)
+            if (!principales.propuestas.any(
+              (p) => esSeguraPara(
+                p.receta,
+                [c],
+                hoy,
+                dietasPropias: dietasPropias,
+                patronesPorComensal: patronesPorComensal,
+              ),
+            ))
+              c,
+        ];
+        final apartes = _apartados(
+          excluidos,
+          entradaPara,
+          principales.propuestas.map((p) => p.receta.id).toSet(),
+        );
+        // Destacada para todos: gusta y la pueden comer todos.
+        Propuesta? destacada;
+        for (final p in principales.propuestas) {
+          final gusta = p.motivos.any((m) => m is LeGusta || m is LeToca);
+          if (gusta &&
+              esSeguraPara(
+                p.receta,
+                quienes,
+                hoy,
+                dietasPropias: dietasPropias,
+                patronesPorComensal: patronesPorComensal,
+              )) {
+            destacada = p;
+            break;
+          }
+        }
+        resultado = ResultadoPropuestas(
+          propuestas: [
+            ?destacada,
+            for (final p in principales.propuestas)
+              if (p != destacada) p,
+          ],
+          descartes: principales.descartes,
+          apartes: apartes,
+          destacadaParaTodosId: destacada?.receta.id,
+        );
+      }
     }
     if (repoSenales != null) {
       await _anotarRonda(
@@ -196,53 +254,72 @@ class PedirPropuestas {
     return resultado;
   }
 
-  /// Común del resto + plato aparte para quien no encaja en ella.
+  /// Apartados de plato aparte para los excluidos de las principales.
+  ///
+  /// Se busca primero el grupo más grande que puede compartir plato
+  /// (priorizar la combinación), y así hasta que nadie queda fuera.
+  /// Cada apartado lleva hasta tres opciones, distintas de las
+  /// principales y, si se puede, de los demás apartados.
+  ///
+  /// Args:
+  ///   excluidos: comensales para quienes ninguna principal vale.
+  ///   entradaPara: entrada del motor para un grupo de comensales.
+  ///   principalesIds: recetas ya enseñadas como principales.
   ///
   /// Returns:
-  ///   El plato aparte y las propuestas comunes del resto, o null si la
-  ///   recomendación común de todos ya encaja a toda la familia.
-  (PlatoAparte, List<Propuesta>)? _platoAparte(
-    List<Comensal> quienes,
+  ///   Los apartados, en orden de grupo mayor a menor.
+  List<PlatoAparte> _apartados(
+    List<Comensal> excluidos,
     EntradaMotor Function(List<Comensal>) entradaPara,
-    Dia hoy,
+    Set<int> principalesIds,
   ) {
-    if (quienes.length < 2) return null;
-    bool restringido(Comensal c) =>
-        c.tieneAlergias ||
-        c.dietas.any(
-          (d) => d.flexibilidad == Flexibilidad.estricta && d.vigenteEn(hoy),
-        );
-    final candidatos = quienes.where(restringido).toList()
-      ..sort(
-        (a, b) => (b.alergenos.length + b.dietas.length).compareTo(
-          a.alergenos.length + a.dietas.length,
-        ),
-      );
-    for (final c in candidatos) {
-      final resto = [
-        for (final otro in quienes)
-          if (otro.id != c.id) otro,
+    final apartes = <PlatoAparte>[];
+    final usadas = {...principalesIds};
+    var restantes = [...excluidos];
+    while (restantes.isNotEmpty) {
+      PlatoAparte? mejor;
+      // Grupo más grande primero: compartir plato manda.
+      for (
+        var tamano = restantes.length;
+        tamano >= 1 && mejor == null;
+        tamano--
+      ) {
+        for (final grupo in _combinaciones(restantes, tamano)) {
+          final opciones =
+              proponer(entradaPara(grupo), pesos: pesos, cuantas: 6).propuestas
+                  .where((p) => !usadas.contains(p.receta.id))
+                  .take(3)
+                  .toList();
+          if (opciones.isEmpty) continue;
+          mejor = PlatoAparte(
+            comensalesIds: [for (final c in grupo) c.id],
+            nombres: [for (final c in grupo) c.nombre],
+            propuestas: opciones,
+          );
+          break;
+        }
+      }
+      if (mejor == null) break;
+      apartes.add(mejor);
+      usadas.addAll(mejor.propuestas.map((p) => p.receta.id));
+      final cubiertos = mejor.comensalesIds.toSet();
+      restantes = [
+        for (final c in restantes)
+          if (!cubiertos.contains(c.id)) c,
       ];
-      final comunResto = proponer(entradaPara(resto), pesos: pesos);
-      if (comunResto.propuestas.isEmpty) continue;
-      // Si todo lo del resto también le vale a esta persona, encaja en
-      // la común y no necesita plato aparte.
-      final noEncaja = comunResto.propuestas.any(
-        (p) => !esSeguraPara(p.receta, [c], hoy),
-      );
-      if (!noEncaja) continue;
-      final solo = proponer(entradaPara([c]), pesos: pesos, cuantas: 3);
-      final comunes = {for (final p in comunResto.propuestas) p.receta.id};
-      final propuesta = solo.propuestas
-          .where((p) => !comunes.contains(p.receta.id))
-          .firstOrNull;
-      if (propuesta == null) continue;
-      return (
-        PlatoAparte(comensalId: c.id, nombre: c.nombre, propuesta: propuesta),
-        comunResto.propuestas,
-      );
     }
-    return null;
+    return apartes;
+  }
+
+  /// Combinaciones de [tamano] comensales, en orden de la lista.
+  static List<List<Comensal>> _combinaciones(List<Comensal> lista, int tamano) {
+    if (tamano == 0) return [[]];
+    if (lista.length < tamano) return [];
+    return [
+      for (var i = 0; i <= lista.length - tamano; i++)
+        for (final resto in _combinaciones(lista.sublist(i + 1), tamano - 1))
+          [lista[i], ...resto],
+    ];
   }
 
   /// Guarda lo enseñado y deja «pasada» a lo que se enseña mucho sin elegir.

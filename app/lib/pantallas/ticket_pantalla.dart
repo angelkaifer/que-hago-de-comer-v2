@@ -21,13 +21,22 @@ class TicketPantalla extends ConsumerStatefulWidget {
   /// Args:
   ///   texto: texto leído del ticket.
   ///   foto: foto del ticket, para comparar al revisar.
-  const TicketPantalla({required this.texto, this.foto, super.key});
+  const TicketPantalla({
+    required this.texto,
+    this.foto,
+    this.alReintentar,
+    super.key,
+  });
 
   /// Texto leído del ticket.
   final String texto;
 
   /// Ruta de la foto del ticket, si la hay.
   final String? foto;
+
+  /// Volver a hacer la foto del ticket, si quien llama sabe hacerlo.
+  /// Sin esto, «Intentarlo de nuevo» vuelve a la despensa.
+  final VoidCallback? alReintentar;
 
   @override
   ConsumerState<TicketPantalla> createState() => _TicketPantallaState();
@@ -42,17 +51,26 @@ class _TicketPantallaState extends ConsumerState<TicketPantalla> {
   final List<LineaTicket> _lineas = [];
   bool _guardando = false;
 
+  bool _fallo = false;
+
   @override
   void initState() {
     super.initState();
-    interpretarTicket(ref, widget.texto).then((ticket) {
-      if (!mounted) return;
-      setState(() {
-        _ticket = ticket;
-        _originales = ticket.lineas;
-        _lineas.addAll(ticket.lineas);
-      });
-    });
+    interpretarTicket(ref, widget.texto).then(
+      (ticket) {
+        if (!mounted) return;
+        setState(() {
+          _ticket = ticket;
+          _originales = ticket.lineas;
+          _lineas.addAll(ticket.lineas);
+        });
+      },
+      // Nunca silencio: si algo falla al interpretar, se dice y se
+      // ofrece intentarlo de nuevo.
+      onError: (Object _) {
+        if (mounted) setState(() => _fallo = true);
+      },
+    );
   }
 
   /// Avisos sobre el ticket: idioma, moneda, total y fecha.
@@ -135,10 +153,16 @@ class _TicketPantallaState extends ConsumerState<TicketPantalla> {
       (DestinoLinea.drogueria, CategoriaGasto.otros): textos.drogueriaNoCuenta,
       (DestinoLinea.ninguno, CategoriaGasto.otros): textos.noEsProducto,
     };
+    // Sin productos reconocidos no es un ticket legible: pantalla de no
+    // reconocido, con recomendación y reintento, nunca una lista vacía
+    // muda ni una vuelta silenciosa a la despensa.
+    if (_fallo || (originales != null && originales.isEmpty)) {
+      return PantallaTicketNoReconocido(alReintentar: widget.alReintentar);
+    }
     return Scaffold(
       appBar: AppBar(title: Text(textos.revisarTicket)),
       body: originales == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const CuerpoLeyendoTicket()
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
               children: [
@@ -343,6 +367,142 @@ class _Aviso extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Pantalla de carga mientras se lee la foto del ticket: círculo girando
+/// y «Leyendo el ticket…», para que nunca parezca que no pasa nada.
+class PantallaLeyendoTicket extends StatelessWidget {
+  /// Crea la pantalla de carga.
+  const PantallaLeyendoTicket({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Textos.of(context);
+    // Sin atrás mientras lee: la quita quien la puso al terminar, y
+    // así nunca se cierra la despensa por error.
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(textos.leerTicket),
+          automaticallyImplyLeading: false,
+        ),
+        body: const CuerpoLeyendoTicket(),
+      ),
+    );
+  }
+}
+
+/// Círculo girando y «Leyendo el ticket…», sin marco de pantalla.
+class CuerpoLeyendoTicket extends StatelessWidget {
+  /// Crea el cuerpo de carga.
+  const CuerpoLeyendoTicket({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Textos.of(context);
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const CircularProgressIndicator(),
+          const SizedBox(height: 20),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              textos.ticketLeyendo,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// «No hemos podido reconocer el ticket»: qué ha pasado, cómo hacer la
+/// foto para que se lea y dos salidas claras, intentarlo de nuevo (a la
+/// cámara) o volver a la despensa.
+class PantallaTicketNoReconocido extends StatelessWidget {
+  /// Crea la pantalla.
+  ///
+  /// Args:
+  ///   alReintentar: vuelve a hacer la foto; si es null, el botón vuelve
+  ///     a la despensa, igual que atrás.
+  const PantallaTicketNoReconocido({this.alReintentar, super.key});
+
+  /// Volver a hacer la foto del ticket.
+  final VoidCallback? alReintentar;
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Textos.of(context);
+    final tema = Theme.of(context);
+    void volver() {
+      if (context.canPop()) {
+        context.pop();
+      } else {
+        context.go('/despensa');
+      }
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(textos.leerTicket),
+        // Atrás lleva a la despensa, de donde se vino.
+        leading: BackButton(onPressed: volver),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Icon(
+              Icons.receipt_long_outlined,
+              size: 56,
+              color: tema.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: 20),
+            Semantics(
+              header: true,
+              child: Text(
+                'No hemos podido reconocer el ticket, '
+                'por favor intente de nuevo',
+                style: tema.textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Para que se lea bien: pon el ticket plano sobre la mesa, '
+              'con buena luz y sin sombras, encuadra el ticket entero '
+              'sin cortar los bordes y acerca el móvil hasta que las '
+              'letras se vean grandes y nítidas antes de hacer la foto.',
+              style: tema.textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            const Spacer(),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+              ),
+              onPressed: alReintentar ?? volver,
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: const Text('Intentarlo de nuevo'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+              ),
+              onPressed: volver,
+              child: const Text('Volver a la despensa'),
+            ),
+          ],
+        ),
       ),
     );
   }

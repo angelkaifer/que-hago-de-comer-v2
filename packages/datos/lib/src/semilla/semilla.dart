@@ -10,7 +10,7 @@ import 'ingredientes.dart';
 import 'recetas.dart';
 
 /// Versión del recetario inicial; súbela al cambiar la semilla.
-const versionSemilla = 8;
+const versionSemilla = 9;
 
 const _claveVersion = 'version_semilla';
 

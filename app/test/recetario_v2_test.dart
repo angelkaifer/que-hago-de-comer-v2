@@ -155,6 +155,7 @@ void main() {
 
     expect(find.text('¿Qué hay siempre en tu cocina?'), findsNothing);
     expect(find.text('Seguro que hay'), findsOneWidget);
+    await buscar(tester, find.text('Lo que siempre hay (2)'));
     expect(find.text('Lo que siempre hay (2)'), findsOneWidget);
 
     // La explicación de la idea alarga la pantalla: se vuelve arriba.

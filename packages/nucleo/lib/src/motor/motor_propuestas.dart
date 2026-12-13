@@ -53,6 +53,8 @@ class EntradaMotor {
     this.conResto = const {},
     this.despensa,
     this.nivelCocinero,
+    this.dietasPropias = const [],
+    this.dietasExigidas = const {},
   });
 
   /// Lo aprendido de la familia.
@@ -66,6 +68,13 @@ class EntradaMotor {
 
   /// Nivel de quien cocina.
   final NivelCocina? nivelCocinero;
+
+  /// Dietas creadas por la familia para comensales concretos.
+  final List<DietaPropia> dietasPropias;
+
+  /// Decisiones exigidas por la dieta (patrón) que sigue algún
+  /// comensal presente, p. ej. vegana si sigue la dieta vegana.
+  final Set<TipoDieta> dietasExigidas;
 
   /// Día de la propuesta.
   final Dia dia;
@@ -260,6 +269,18 @@ Filtro? _primerFiltro(Receta receta, EntradaMotor e, Set<int> comidasHoy) {
     ),
   );
   if (incumpleDieta) return Filtro.dieta;
+  final rompePropia = e.dietasPropias.any(
+    (d) =>
+        presentes.any((c) => c.id == d.comensalId) &&
+        !d.admite(
+          ingredientes: receta.ingredientes.map((i) => i.texto),
+          dietasQueCumple: receta.dietasQueCumple,
+        ),
+  );
+  if (rompePropia) return Filtro.dieta;
+  if (!receta.dietasQueCumple.containsAll(e.dietasExigidas)) {
+    return Filtro.dieta;
+  }
   final rechaza = presentes.any(
     (c) => receta.bases.any(
       (b) => e.gustosIngrediente[(c.id, b)] == GustoIngrediente.noLoCome,

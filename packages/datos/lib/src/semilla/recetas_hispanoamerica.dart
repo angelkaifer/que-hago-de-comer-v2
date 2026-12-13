@@ -20,7 +20,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Mantequilla para la sartén',
     ],
     [
-      'Mezcla la harina, la sal y el agua; amasa 3 minutos y reposa 5.',
+      'Mezcla la harina, la sal y el agua; amasa 3 minutos y deja reposar la masa 5 minutos.',
       'Incorpora el queso y forma discos de 1 cm de grosor.',
       'Cocina en sartén engrasada 6 minutos por cada lado a fuego medio hasta dorar.',
     ],
@@ -108,12 +108,45 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Guisa los frijoles con la cebolla sofrita 15 minutos.',
-      'Fríe la carne picada, los chorizos, los huevos y el plátano en tajadas.',
+      'Fríe la carne picada 6 minutos, los chorizos 5 minutos, los huevos 1 minuto y el plátano en tajadas 3 minutos por cada lado.',
       'Sirve todo en bandeja grande con el arroz y el aguacate en cuartos.',
     ],
     cultura: 'colombia',
     coste: 'medio',
     bloques: ['hispanoamerica', 'celebracion'],
+    estilo: 'casera',
+    tecnica: 'guisado',
+    formato: 'unico',
+  ),
+  SemillaReceta(
+    'Bandeja paisa',
+    'legumbre',
+    75,
+    'c',
+    ['huevo'],
+    'cerdo',
+    [
+      '400 g de frijoles rojos cocidos',
+      '300 g de arroz blanco cocido',
+      '300 g de carne picada de ternera',
+      '200 g de chicharrón de cerdo',
+      '2 chorizos',
+      '2 huevos',
+      '1 plátano macho maduro',
+      '1 aguacate',
+      '1 arepa de maíz',
+      '1 cebolla y 2 tomates para el hogao',
+      'Aceite y sal',
+    ],
+    [
+      'Guisa los frijoles con parte del hogao 15 minutos.',
+      'Fríe el chicharrón 10 minutos, hasta que esté crujiente, y la carne picada con sal 6 minutos.',
+      'Fríe los chorizos 5 minutos, los huevos 1 minuto y el plátano en tajadas 3 minutos por cada lado.',
+      'Sirve todo en bandeja grande con el arroz, la arepa, el aguacate en cuartos y el hogao por encima.',
+    ],
+    cultura: 'colombia',
+    coste: 'medio',
+    bloques: ['hispanoamerica'],
     estilo: 'casera',
     tecnica: 'guisado',
     formato: 'unico',
@@ -134,7 +167,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Comino, aceite y sal',
     ],
     [
-      'Sofríe la cebolla y el tomate, añade la carne y la patata machacada y cocina 10 minutos; deja enfriar.',
+      'Sofríe la cebolla y el tomate 8 minutos, añade la carne y la patata machacada y cocina 10 minutos; deja enfriar el relleno 15 minutos.',
       'Amasa la harina con agua templada y sal; forma discos entre dos plásticos.',
       'Rellena, cierra en media luna y fríe 4 minutos por cada lado hasta dorar.',
     ],
@@ -164,7 +197,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cuece el pollo 20 minutos, desmenúzalo y guarda el caldo.',
-      'Sofríe la cebolla, el pimiento y la zanahoria; añade el arroz y el caldo caliente.',
+      'Sofríe la cebolla, el pimiento y la zanahoria 8 minutos; añade el arroz y el caldo caliente.',
       'Cuece 18 minutos a fuego bajo, incorpora el pollo y los guisantes y reposa 5 minutos.',
     ],
     cultura: 'colombia',
@@ -242,7 +275,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Hierve la leche con el agua, la cebolleta picada y la sal.',
+      'Hierve la leche con el agua, la cebolleta picada y la sal durante 3 minutos a fuego suave.',
       'Casca los huevos en el caldo hirviendo y cuece 3 minutos sin remover.',
       'Sirve con cilantro picado y pan si apetece (sin pan, sin gluten).',
     ],
@@ -271,7 +304,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla y el tomate picados 10 minutos para el guiso.',
-      'Añade el pollo y las patatas en cuartos con un vaso de agua.',
+      'Añade el pollo y las patatas en cuartos con 200 ml de agua.',
       'Tapa y guisa 30 minutos a fuego suave; sirve con cilantro y arroz.',
     ],
     cultura: 'colombia',
@@ -326,7 +359,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     [
       'Mezcla todo hasta una masa suave y forma bolitas del tamaño de una nuez.',
       'Coloca en bandeja con papel de horno, separadas.',
-      'Hornea 20 minutos a 200 °C hasta que se doren y se agrieten.',
+      'Hornea los pandebonos a 200 °C durante 20 minutos, hasta que se doren y se agrieten.',
     ],
     cultura: 'colombia',
     coste: 'barato',
@@ -351,7 +384,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Calienta la leche de coco con el azúcar y la sal hasta hervir.',
-      'Añade el arroz lavado y agua hasta cubrir un dedo por encima.',
+      'Añade el arroz lavado y agua hasta cubrir un dedo por encima del arroz.',
       'Cuece 18 minutos a fuego muy bajo, tapado, y reposa 5 minutos.',
     ],
     cultura: 'colombia',
@@ -405,7 +438,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cocina las arepas en sartén 6 minutos por cada lado.',
-      'Calienta la carne desmechada y los frijoles; fríe el plátano en tajadas.',
+      'Calienta la carne desmechada y los frijoles 5 minutos a fuego suave; fríe el plátano en tajadas 3 minutos por cada lado.',
       'Rellena las arepas con carne, frijoles, plátano y queso.',
     ],
     cultura: 'venezuela',
@@ -433,7 +466,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cuece la carne 45 minutos, desméchala y sofríela con la cebolla y el pimiento 10 minutos.',
-      'Calienta los frijoles guisados y fríe los plátanos en tajadas.',
+      'Calienta los frijoles guisados 5 minutos y fríe los plátanos en tajadas 3 minutos por cada lado.',
       'Sirve carne, frijoles, arroz y plátano en el mismo plato, cada cosa en su sitio.',
     ],
     cultura: 'venezuela',
@@ -511,7 +544,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite, sal y pimienta',
     ],
     [
-      'Dora la carne salpimentada por todos lados; añade el azúcar y carameliza sin quemar.',
+      'Dora la carne salpimentada por todos lados 8 minutos; añade el azúcar y carameliza 2 minutos sin quemar.',
       'Incorpora la cebolla, el pimiento y el ajo con agua que cubra hasta la mitad.',
       'Guisa tapado 75 minutos a fuego suave, volteando; lonchea y sirve con la salsa oscura.',
     ],
@@ -639,7 +672,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Prepara un guiso jugoso de pollo y ternera y déjalo templar.',
+      'Prepara un guiso jugoso de pollo y ternera y déjalo templar 15 minutos antes de montar los paquetes.',
       'Extiende masa fina de maíz sobre la hoja engrasada, pon guiso, aceitunas, pasas y alcaparras y cierra el paquete.',
       'Cuece los paquetes en agua hirviendo 45 minutos.',
     ],
@@ -720,7 +753,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Comino, aceite y sal',
     ],
     [
-      'Dora el pollo salpimentado y sofríe la cebolla, el pimiento y el tomate.',
+      'Dora el pollo salpimentado 8 minutos, sácalo y sofríe la cebolla, el pimiento y el tomate 8 minutos.',
       'Añade la cerveza y el cilantro y guisa tapado 35 minutos a fuego suave.',
       'Sirve con arroz amarillo y aguacate si apetece.',
     ],
@@ -746,7 +779,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece las patatas, machácalas con el queso y la cebolleta sofrita y deja enfriar.',
+      'Cuece las patatas 25 minutos, machácalas con el queso y la cebolleta sofrita y deja enfriar la masa 20 minutos.',
       'Forma tortillas gruesas rellenas de un poco más de queso.',
       'Dora en sartén engrasada 4 minutos por cada lado.',
     ],
@@ -773,7 +806,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla, añade las patatas en dados y agua que cubra; cuece 25 minutos machacando parte.',
+      'Sofríe la cebolla 8 minutos, añade las patatas en dados y agua que las cubra; cuece 25 minutos machacando parte.',
       'Incorpora la leche y el queso en trozos y cocina 5 minutos más.',
       'Sirve con aguacate y cilantro si apetece.',
     ],
@@ -802,7 +835,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Guisa las lentejas con la cebolla y el pimiento sofritos 15 minutos.',
-      'Asa la carne a la plancha al punto que guste.',
+      'Asa la carne a la plancha muy caliente 2 minutos por cada lado, o al punto que guste.',
       'Sirve arroz, menestra de lentejas, carne y plátano frito en el mismo plato.',
     ],
     cultura: 'ecuador',
@@ -967,8 +1000,8 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cuece el pollo 20 minutos y deshiláchalo guardando el caldo.',
-      'Remoja el pan en la leche y tritura con las nueces; sofríe el ají molido y añade la mezcla.',
-      'Incorpora el pollo y caldo hasta una crema espesa; sirve con arroz, patata cocida y huevo si apetece.',
+      'Remoja el pan en la leche 5 minutos y tritura con las nueces; sofríe el ají molido 2 minutos y añade la mezcla.',
+      'Incorpora el pollo y caldo hasta una crema espesa, cocina 5 minutos y sirve con arroz, patata cocida y huevo si apetece.',
     ],
     cultura: 'peru',
     coste: 'medio',
@@ -1021,7 +1054,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece las patatas, machácalas calientes con limón, ají, aceite y sal; deja enfriar.',
+      'Cuece las patatas 25 minutos, machácalas calientes con limón, ají, aceite y sal; deja enfriar 20 minutos.',
       'Mezcla el atún con la mayonesa y la cebolla picada si apetece.',
       'Monta capas de patata, aguacate y atún en un molde y enfría 30 minutos.',
     ],
@@ -1077,9 +1110,9 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece la pasta y reserva un vaso de su agua.',
+      'Cuece la pasta unos 10 minutos en agua con sal y reserva un vaso de su agua.',
       'Saltea la carne a fuego fuerte 3 minutos y las verduras en gajos 4 minutos.',
-      'Mezcla con la pasta, la soja y un poco del agua de cocción.',
+      'Mezcla con la pasta, la soja y medio vaso del agua de cocción.',
     ],
     cultura: 'peru',
     coste: 'medio',
@@ -1106,7 +1139,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cuece las patatas con piel 25 minutos, pélalas y córtalas en rodajas.',
-      'Tritura el queso con la leche, el ají y un chorro de aceite hasta una crema.',
+      'Tritura el queso con la leche, el ají y 2 cucharadas de aceite hasta una crema.',
       'Napa las patatas y decora con huevo cocido y aceitunas.',
     ],
     cultura: 'peru',
@@ -1160,7 +1193,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Marina el pollo 30 minutos con el ají, el vinagre, el ajo y el comino.',
-      'Ensarta en brochetas y asa a la plancha fuerte 5 minutos por cada lado.',
+      'Ensarta el pollo marinado en brochetas y ásalo a la plancha fuerte 5 minutos por cada lado.',
       'Sirve con patata cocida y maíz si apetece.',
     ],
     cultura: 'peru',
@@ -1244,7 +1277,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cuece la carne con laurel 50 minutos y deshébrala guardando el caldo.',
-      'Sofríe la cebolla, los pimientos y el ajo; añade el tomate y el comino.',
+      'Sofríe la cebolla, los pimientos y el ajo 8 minutos; añade el tomate y el comino y cocina 5 minutos.',
       'Guisa la carne en la salsa con un vaso de caldo 20 minutos a fuego suave.',
     ],
     cultura: 'cuba',
@@ -1327,7 +1360,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Fríe la panceta y sofríe la cebolla, el pimiento y el ajo en su grasa.',
+      'Fríe la panceta 5 minutos y sofríe la cebolla, el pimiento y el ajo en su grasa 8 minutos.',
       'Añade el arroz, los frijoles con su caldo y agua hasta cubrir un dedo.',
       'Cuece tapado 18 minutos a fuego muy bajo y reposa 5 minutos.',
     ],
@@ -1354,7 +1387,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cuece la yuca en trozos en agua con sal 20 minutos hasta tierna; retira la fibra central.',
-      'Calienta el aceite y dora el ajo laminado sin quemarlo; añade el limón fuera del fuego.',
+      'Calienta el aceite y dora el ajo laminado 2 minutos sin quemarlo; añade el zumo de limón fuera del fuego.',
       'Vierte el mojo caliente sobre la yuca escurrida.',
     ],
     cultura: 'cuba',
@@ -1433,7 +1466,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Dora el pollo 10 minutos y reserva.',
-      'Sofríe la cebolla y el pimiento, añade el tomate, el vino y el laurel.',
+      'Sofríe la cebolla y el pimiento 8 minutos, añade el tomate, el vino y el laurel y cocina 5 minutos.',
       'Guisa el pollo en la salsa 30 minutos a fuego suave.',
     ],
     cultura: 'cuba',
@@ -1485,7 +1518,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Cuece los plátanos pelados en agua con sal 20 minutos y machácalos con la mantequilla y un poco del agua.',
-      'Sofríe la cebolla en plumas y añade el vinagre 1 minuto.',
+      'Sofríe la cebolla en plumas 8 minutos y añade el vinagre 1 minuto.',
       'Sirve el mangú con la cebolla encurtida por encima y huevo o queso frito si apetece.',
     ],
     cultura: 'republicaDominicana',
@@ -1514,7 +1547,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Guisa el pollo con la cebolla y el pimiento sofritos 30 minutos.',
-      'Calienta las habichuelas guisadas con cilantro.',
+      'Calienta las habichuelas guisadas con cilantro 5 minutos a fuego suave.',
       'Sirve arroz, habichuelas y pollo juntos, como la bandera.',
     ],
     cultura: 'republicaDominicana',
@@ -1598,7 +1631,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora el pollo y sofríe la cebolla, el pimiento y el tomate.',
+      'Dora el pollo 8 minutos, sácalo y sofríe la cebolla, el pimiento y el tomate 8 minutos.',
       'Añade el arroz y agua caliente con el achiote hasta cubrir un dedo.',
       'Cuece tapado 20 minutos a fuego muy bajo y reposa 5 minutos.',
     ],
@@ -1706,7 +1739,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Nuez moscada',
     ],
     [
-      'Hierve la leche con la canela y la sal.',
+      'Hierve la leche con la canela y la sal 2 minutos a fuego suave.',
       'Añade la avena y cuece 6 minutos removiendo a fuego suave.',
       'Endulza, retira la canela y sirve con nuez moscada rallada.',
     ],
@@ -1735,7 +1768,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece o asa el pollo, desmenúzalo y saltéalo con cebolla y tomate 8 minutos.',
+      'Cuece el pollo 20 minutos o ásalo a la plancha 6 minutos por cada lado, desmenúzalo y saltéalo con cebolla y tomate 8 minutos.',
       'Calienta las tortillas en sartén seca 30 segundos por lado y mantenlas tapadas.',
       'Rellena con el pollo, cilantro, cebolla picada y lima.',
     ],
@@ -1790,7 +1823,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Fríe las tiras de tortilla hasta crujir y escúrrelas.',
+      'Fríe las tiras de tortilla 2 minutos en tandas, hasta crujir, y escúrrelas sobre papel.',
       'Sofríe la cebolla, el ajo y el tomate 12 minutos; añade 1 l de caldo o agua y hierve 10 minutos.',
       'Sirve la sopa con las tiras, el aguacate y el queso por encima.',
     ],
@@ -1818,7 +1851,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Fríe los triángulos de tortilla hasta crujir y escúrrelos.',
+      'Fríe los triángulos de tortilla 2 minutos en tandas, hasta crujir, y escúrrelos sobre papel.',
       'Tritura el tomatillo con la cebolla y la guindilla y sofríe la salsa 8 minutos.',
       'Mezcla los totopos en la salsa 2 minutos y sirve con queso y nata.',
     ],
@@ -1927,7 +1960,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Fríe triángulos de tortilla hasta crujir y sala.',
+      'Fríe los triángulos de tortilla 2 minutos en tandas, hasta crujir, escúrrelos y sala.',
       'Machaca el aguacate con la lima y la sal sin hacerlo puré.',
       'Mezcla el tomate, la cebolla y el cilantro picados y sirve con los totopos.',
     ],
@@ -2012,7 +2045,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla y la guindilla, añade el tomate y cuece la salsa 10 minutos.',
-      'Fríe ligeramente las tortillas y los huevos al gusto.',
+      'Fríe ligeramente las tortillas 30 segundos por cada lado y los huevos 2 minutos, al gusto.',
       'Sirve cada huevo sobre una tortilla con salsa caliente y frijoles al lado.',
     ],
     cultura: 'mexico',
@@ -2040,7 +2073,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla, añade la carne y las especias y cocina 10 minutos; enfría y mezcla el huevo y las aceitunas.',
+      'Sofríe la cebolla 8 minutos, añade la carne y las especias y cocina 10 minutos; deja enfriar 15 minutos y mezcla el huevo y las aceitunas.',
       'Rellena las obleas y cierra con repulgue o tenedor.',
       'Hornea 25 minutos a 200 °C hasta dorar.',
     ],
@@ -2097,7 +2130,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Sofríe la panceta, el chorizo y la cebolla 10 minutos.',
-      'Añade el maíz, las alubias y la calabaza en dados con agua que cubra.',
+      'Añade el maíz, las alubias y la calabaza en dados con agua que lo cubra dos dedos.',
       'Guisa 35 minutos a fuego suave machacando parte de la calabaza.',
     ],
     cultura: 'argentina',
@@ -2148,7 +2181,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite, sal y nuez moscada',
     ],
     [
-      'Saltea las espinacas hasta que pierdan el agua y mézclalas con la ricotta y el queso.',
+      'Saltea las espinacas 5 minutos, hasta que pierdan el agua, escúrrelas y mézclalas con la ricotta y el queso.',
       'Forra un molde con una lámina, rellena y haz huecos para los huevos enteros.',
       'Cubre con la otra lámina, pinta con huevo y hornea 40 minutos a 190 °C.',
     ],
@@ -2178,7 +2211,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Pica el perejil y el ajo y mezcla con el orégano, la guindilla, el aceite, el vinagre y la sal.',
-      'Asa el pollo a la plancha 6 minutos por cada lado.',
+      'Asa el pollo a la plancha caliente 6 minutos por cada lado.',
       'Reposa 5 minutos y sirve con el chimichurri por encima.',
     ],
     cultura: 'argentina',
@@ -2262,7 +2295,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla 8 minutos y añade la calabaza en dados con agua; cuece 15 minutos machacando parte.',
-      'Incorpora las alubias y el maíz.',
+      'Incorpora las alubias cocidas y el maíz a la calabaza.',
       'Guisa 12 minutos más y termina con albahaca picada.',
     ],
     cultura: 'chile',
@@ -2290,7 +2323,7 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla hasta dulce, añade la carne y las especias y cocina 12 minutos; enfría.',
+      'Sofríe la cebolla 10 minutos hasta que esté dulce, añade la carne y las especias y cocina 12 minutos; deja enfriar el pino 30 minutos.',
       'Rellena las obleas con pino, un cuarto de huevo, aceituna y pasas.',
       'Cierra, pinta con huevo y hornea 25 minutos a 200 °C.',
     ],
@@ -2403,7 +2436,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     ],
     [
       'Aplana los filetes, salpimienta y fríelos 2 minutos por cada lado.',
-      'Fríe las rodajas de patata y los huevos.',
+      'Fríe las rodajas de patata cocida 3 minutos por cada lado y los huevos 1 minuto.',
       'Sirve arroz, patata, carne y huevo con ensalada de tomate y cebolla encima.',
     ],
     cultura: 'bolivia',
@@ -2431,8 +2464,8 @@ const recetasHispanoamerica = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece el pollo, desmenúzalo y guarda el caldo.',
-      'Sofríe la cebolla, el pimiento y el tomate; añade el arroz y el caldo caliente con el achiote.',
+      'Cuece el pollo 20 minutos, desmenúzalo y guarda el caldo caliente.',
+      'Sofríe la cebolla, el pimiento y el tomate 8 minutos; añade el arroz y el caldo caliente con el achiote.',
       'Cuece tapado 18 minutos, mezcla el pollo y sirve con plátano frito y huevo si apetece.',
     ],
     cultura: 'bolivia',
@@ -2460,7 +2493,7 @@ const recetasHispanoamerica = <SemillaReceta>[
     [
       'Mezcla todo hasta una masa suave y forma bolitas.',
       'Coloca en bandeja con papel de horno separadas.',
-      'Hornea 20 minutos a 200 °C hasta dorar ligeramente.',
+      'Hornea los cuñapés a 200 °C durante 20 minutos, hasta dorar ligeramente.',
     ],
     cultura: 'bolivia',
     coste: 'barato',

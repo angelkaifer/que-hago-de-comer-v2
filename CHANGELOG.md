@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (segundo testeo con la app en la mano)
+
+- Nombre obligatorio en el perfil: «Siguiente» se puede pulsar, pero sin nombre salta «Nombre es un campo obligatorio» remarcando el cuadro y no avanza.
+- «Tu cocina y tus horarios»: fuegos, horno, tiempos y hora de comida y cena en el mismo paso; la lista de la compra se explica con su tarjeta propia. En el paso de alérgenos se marca sin cerdo, vegetariano o vegano por persona sin ir a comensales.
+- Común + aparte en grande: apartado «Para [nombre], un plato aparte» con sus 3 opciones con fotos, agrupando a quien puede compartir; idea que gusta y pueden comer todos destacada con borde dorado y «⭐ ¡Les gusta y podrían comerlo todos!»; el aparte se añade a la elección como segundo o tercer plato.
+- Dietas por comensal en pestaña propia «Dietas»: decisiones alimenticias (vegetariana, vegana, sin cerdo), dieta que sigue cada persona y dieta propia creada por el usuario. El menú de día/semana/mes se fija y a la hora de cocinar la app enseña ese plato. «Otra cosa» ofrece crear la receta o tomarlo como comimos fuera. Recién creado el perfil no se pregunta qué cenó ayer; aviso permanente para alimentar el modelo.
+- Fotos de pasos auditadas una a una: foto acorde al paso concreto o sin foto (297 de 1.850 pasos con foto verificada). Dos platos a la vez con banda de turno. Al terminar de cocinar: cantidad, dificultad y qué cambiar, sin preguntar si gustó.
+- «¿Qué tal?» llega como notificación y vive también en Avisos; restos anotables sin notificación. «Lo que siempre hay» deslizando derecha sí, izquierda no. Ticket: pantalla «Leyendo el ticket…» y, si no se reconoce, pantalla con recomendación y reintento.
+- Pestaña «Despensa» en vez de Cocina. Tema «Claro»/«Oscuro» sin florituras. «Gasto en comida» explicado en llano; el gasto es el control de la familia y apoya la despensa.
+- Bandeja paisa normal además de la adaptada: 403 recetas, semilla 9. Revisión completa de los 1.850 pasos de las 403 recetas: 660 pasos reexpresados con acción, tiempo, temperatura y continuidad.
+
 ### Añadido (modelo de uso completo)
 
 - La pestaña «Hoy» pasa a llamarse «Ideas de hoy» en la barra, los títulos y los textos que la nombran; las rutas no cambian.

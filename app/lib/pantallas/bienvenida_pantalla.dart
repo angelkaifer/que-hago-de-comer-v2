@@ -6,8 +6,13 @@ import 'package:nucleo/nucleo.dart';
 import '../ajustes/bienvenida.dart';
 import '../ajustes/modulos_opcionales.dart';
 import '../ajustes/perfil.dart';
+import '../ajustes/tu_cocina.dart'
+    show ayudaCocinaHorarios, tituloCocinaHorarios;
+import '../cocina/asistente.dart' show horaObjetivoProvider;
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
+import '../despensa/textos_compras.dart'
+    show explicacionListaCompra, tituloListaCompra;
 import '../l10n/app_localizations.dart';
 
 /// Perfil de quien cocina, en pasos sencillos al abrir por primera vez
@@ -18,9 +23,11 @@ import '../l10n/app_localizations.dart';
 ///
 /// 1. Quién cocina: su nombre y cómo quiere que le hable el asistente.
 /// 2. Quién más come en casa: la familia entera, incluido él.
-/// 3. Alergias: esto es seguridad, con confirmación por persona.
+/// 3. Alergias: esto es seguridad, con confirmación por persona. Ahí
+///    mismo se marca sin cerdo, vegetariano o vegano por persona.
 /// 4. Gustos: doce tarjetas rápidas, en pantalla propia.
-/// 5. Tu cocina: fuegos, horno y tiempo habitual.
+/// 5. Tu cocina y tus horarios: fuegos, horno, tiempo habitual y hora
+///    de comida y de cena.
 /// 6. Cómo compras y guardas: despensa y restos opcionales. El
 ///    presupuesto no se pregunta aquí: vive en Ajustes.
 /// 7. Resumen editable: «así te conoce la app», con acceso a cada paso.
@@ -43,6 +50,14 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   final List<String> _nombres = [];
   final Map<String, Set<Alergeno>> _alergias = {};
 
+  /// Sin cerdo, vegetariano o vegano por persona, marcados en el paso
+  /// de alergias y guardados como dietas del comensal.
+  final Map<String, Map<TipoDieta, Dieta>> _dietas = {};
+
+  /// El aviso de nombre obligatorio ya ha salido: el cuadro se remarca.
+  bool _errorNombre = false;
+  final _focoNombre = FocusNode();
+
   /// Personas confirmadas sin ninguna alergia en este paso.
   final Set<String> _sinAlergiaConfirmado = {};
 
@@ -64,6 +79,8 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   bool _horno = true;
   int _tiempoSemana = 40;
   int _tiempoFinde = 60;
+  (int, int) _horaComida = (14, 0);
+  (int, int) _horaCena = (21, 0);
   Presupuesto _presupuesto = Presupuesto.normal;
   bool _despensa = true;
   bool _restos = true;
@@ -88,6 +105,10 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
       _nombres.addAll(comensales.map((c) => c.nombre));
       for (final c in comensales) {
         _alergias[c.nombre] = {...c.alergenos};
+        _dietas[c.nombre] = {
+          for (final d in c.dietas)
+            if (_dietasDelPaso.contains(d.tipo)) d.tipo: d,
+        };
       }
       _cocinero.text = perfil.nombre;
       _trato = perfil.trato;
@@ -95,6 +116,8 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
       _horno = perfil.horno;
       _tiempoSemana = perfil.tiempoSemana;
       _tiempoFinde = perfil.tiempoFinde;
+      _horaComida = perfil.horaComida;
+      _horaCena = perfil.horaCena;
       _presupuesto = perfil.presupuesto;
       _despensa = modulos[ModuloOpcional.despensa] ?? true;
       _restos = modulos[ModuloOpcional.restos] ?? true;
@@ -108,6 +131,7 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   @override
   void dispose() {
     _scroll.dispose();
+    _focoNombre.dispose();
     _cocinero.dispose();
     _nombre.dispose();
     super.dispose();
@@ -135,8 +159,20 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  // El nombre es opcional: sin nombre se avanza igual y el saludo va
-  // sin nombre hasta que se ponga en Ajustes.
+  /// Dietas que se marcan en el paso de alergias, sin tener que ir
+  /// después a Comensales.
+  static const _dietasDelPaso = [
+    TipoDieta.sinCerdo,
+    TipoDieta.vegetariana,
+    TipoDieta.vegana,
+  ];
+
+  /// Nombre visible de cada dieta del paso, como la diría la persona.
+  static const _etiquetaDieta = {
+    TipoDieta.sinCerdo: 'Sin cerdo',
+    TipoDieta.vegetariana: 'Vegetariano',
+    TipoDieta.vegana: 'Vegano',
+  };
 
   /// Ingredientes de las tarjetas rápidas, por su nombre de catálogo.
   static const _ingredientesTarjeta = [
@@ -165,10 +201,18 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
           .where((c) => c.nombre == nombre)
           .firstOrNull;
       if (existente != null) {
-        // Solo cambian sus alergias; dietas, activo y gustos se quedan.
+        // Cambian sus alergias y las dietas de este paso; el resto de
+        // dietas, activo y gustos se quedan como estaban.
         guardados.add(
           await guardar(
-            existente.copiar(alergenos: _alergias[nombre] ?? const {}),
+            existente.copiar(
+              alergenos: _alergias[nombre] ?? const {},
+              dietas: [
+                for (final d in existente.dietas)
+                  if (!_dietasDelPaso.contains(d.tipo)) d,
+                ...?_dietas[nombre]?.values,
+              ],
+            ),
           ),
         );
       } else {
@@ -178,6 +222,7 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
               id: 0,
               nombre: nombre,
               alergenos: _alergias[nombre] ?? const {},
+              dietas: [...?_dietas[nombre]?.values],
             ),
           ),
         );
@@ -210,10 +255,14 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
             horno: _horno,
             tiempoSemana: _tiempoSemana,
             tiempoFinde: _tiempoFinde,
+            horaComida: _horaComida,
+            horaCena: _horaCena,
             presupuesto: _presupuesto,
           ),
         );
     ref.invalidate(comensalesProvider);
+    ref.invalidate(horaObjetivoProvider(Momento.comida));
+    ref.invalidate(horaObjetivoProvider(Momento.cena));
     await ref.read(bienvenidaHechaProvider.notifier).marcarHecha();
     _saliendo = true;
     if (mounted) context.pop();
@@ -255,7 +304,17 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   /// Avanza un paso; en alergias, confirma persona a persona a quien no
   /// tenga ninguna marcada antes de seguir. Sin confirmación no avanza.
   Future<void> _siguiente(Textos textos) async {
-    if (_paso == 1) _incluirCocinero();
+    if (_paso == 1) {
+      // El nombre es obligatorio: Siguiente se puede pulsar siempre,
+      // pero sin nombre salta el aviso, se remarca el cuadro y no se
+      // avanza.
+      if (_cocinero.text.trim().isEmpty) {
+        setState(() => _errorNombre = true);
+        _focoNombre.requestFocus();
+        return;
+      }
+      _incluirCocinero();
+    }
     if (_paso == 3) {
       for (final nombre in _nombres) {
         if ((_alergias[nombre] ?? const {}).isNotEmpty ||
@@ -446,14 +505,20 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
       const SizedBox(height: 16),
       TextField(
         controller: _cocinero,
+        focusNode: _focoNombre,
         textCapitalization: TextCapitalization.words,
-        decoration: InputDecoration(labelText: textos.tuNombre),
-        onChanged: (_) => setState(() {}),
+        decoration: InputDecoration(
+          labelText: textos.tuNombre,
+          errorText: _errorNombre ? 'Nombre es un campo obligatorio' : null,
+        ),
+        onChanged: (_) => setState(() {
+          if (_cocinero.text.trim().isNotEmpty) _errorNombre = false;
+        }),
       ),
-      if (_cocinero.text.trim().isEmpty) ...[
+      if (_cocinero.text.trim().isEmpty && !_errorNombre) ...[
         const SizedBox(height: 8),
         Text(
-          textos.nombreAyuda,
+          'Escribe tu nombre para poder seguir: la app te hablará a ti.',
           style: tema.textTheme.bodyMedium?.copyWith(
             color: tema.colorScheme.onSurfaceVariant,
           ),
@@ -548,6 +613,32 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
               ),
           ],
         ),
+        const SizedBox(height: 12),
+        Text(
+          'Y si $n no come cerdo, es vegetariano o es vegano, márcalo '
+          'aquí mismo:',
+          style: tema.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final tipo in _dietasDelPaso)
+              FilterChip(
+                label: Text(_etiquetaDieta[tipo]!),
+                selected: _dietas[n]?.containsKey(tipo) ?? false,
+                onSelected: (marcado) => setState(() {
+                  final actuales = _dietas.putIfAbsent(n, () => {});
+                  if (marcado) {
+                    actuales[tipo] = Dieta(tipo: tipo);
+                  } else {
+                    actuales.remove(tipo);
+                  }
+                }),
+              ),
+          ],
+        ),
       ],
     ];
   }
@@ -622,9 +713,9 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   List<Widget> _pasoCocina(Textos textos) {
     final tema = Theme.of(context);
     return [
-      Text(textos.tuCocina, style: tema.textTheme.headlineSmall),
+      Text(tituloCocinaHorarios, style: tema.textTheme.headlineSmall),
       const SizedBox(height: 8),
-      Text(textos.tuCocinaAyuda),
+      const Text(ayudaCocinaHorarios),
       const SizedBox(height: 20),
       Text(textos.fuegos, style: tema.textTheme.titleMedium),
       const SizedBox(height: 8),
@@ -655,8 +746,55 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
         _tiempoFinde,
         (m) => _tiempoFinde = m,
       ),
+      const SizedBox(height: 20),
+      Text(
+        '¿A qué hora soléis comer y cenar?',
+        style: tema.textTheme.titleMedium,
+      ),
+      const SizedBox(height: 4),
+      Text(
+        'Toca una hora para cambiarla. Si no la cambias, se queda la '
+        'habitual: comida a las 14:00 y cena a las 21:00.',
+        style: tema.textTheme.bodyMedium?.copyWith(
+          color: tema.colorScheme.onSurfaceVariant,
+        ),
+      ),
+      _filaHora(
+        etiqueta: 'Hora de la comida',
+        hora: _horaComida,
+        cambiar: (h) => _horaComida = h,
+      ),
+      _filaHora(
+        etiqueta: 'Hora de la cena',
+        hora: _horaCena,
+        cambiar: (h) => _horaCena = h,
+      ),
     ];
   }
+
+  /// Una hora de comida o cena, tocable para cambiarla con el reloj.
+  Widget _filaHora({
+    required String etiqueta,
+    required (int, int) hora,
+    required ValueChanged<(int, int)> cambiar,
+  }) => ListTile(
+    contentPadding: EdgeInsets.zero,
+    leading: const Icon(Icons.schedule_outlined),
+    title: Text(etiqueta),
+    trailing: Text(
+      textoHora(hora),
+      style: Theme.of(context).textTheme.titleMedium,
+    ),
+    onTap: () async {
+      final elegida = await showTimePicker(
+        context: context,
+        initialTime: TimeOfDay(hour: hora.$1, minute: hora.$2),
+      );
+      if (elegida != null) {
+        setState(() => cambiar((elegida.hour, elegida.minute)));
+      }
+    },
+  );
 
   List<Widget> _pasoCompras(Textos textos) {
     final tema = Theme.of(context);
@@ -704,6 +842,34 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
         valor: _despensa,
         cambiar: (v) => setState(() => _despensa = v),
       ),
+      Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.shopping_cart_outlined,
+                    color: tema.colorScheme.primary,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      tituloListaCompra,
+                      style: tema.textTheme.titleMedium,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(explicacionListaCompra, style: tema.textTheme.bodyMedium),
+            ],
+          ),
+        ),
+      ),
       modulo(
         icono: Icons.soup_kitchen_outlined,
         titulo: textos.comprasRestosTitulo,
@@ -744,23 +910,25 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
       fila(textos.quienMasCome, _nombres.join(', '), 2),
       fila(textos.gustosTitulo, textos.tarjetasMarcadas(_tarjetas.length), 4),
       fila(
-        textos.tuCocina,
-        textos.tuCocinaDetalle(_fuegos, _horno ? 'si' : 'no'),
+        tituloCocinaHorarios,
+        '${textos.tuCocinaDetalle(_fuegos, _horno ? 'si' : 'no')} · '
+        'Comida a las ${textoHora(_horaComida)} · '
+        'Cena a las ${textoHora(_horaCena)}',
         5,
       ),
       fila(
         textos.tiempoSemana,
         '${_etiquetaTiempo(textos, _tiempoSemana)} · '
         '${textos.tiempoFinde}: ${_etiquetaTiempo(textos, _tiempoFinde)}',
-        3,
+        5,
       ),
       fila(
         textos.comprasTitulo,
         '${textos.moduloDespensa}: ${_despensa ? textos.si : textos.no} · '
         '${textos.moduloRestos}: ${_restos ? textos.si : textos.no} · '
-        '${textos.presupuestoTitulo}: '
+        '$tituloGastoComida: '
         '${_etiquetaPresupuesto(textos, _presupuesto)}',
-        4,
+        6,
       ),
     ];
   }

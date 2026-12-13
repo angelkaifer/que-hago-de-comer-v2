@@ -99,8 +99,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla, el pimiento, la zanahoria y el apio picados.',
-      'Añade el pimentón, las lentejas, las patatas en trozos y agua que cubra.',
+      'Sofríe la cebolla, el pimiento, la zanahoria y el apio picados 8 minutos a fuego medio.',
+      'Añade el pimentón fuera del fuego, las lentejas, las patatas en trozos y agua que lo cubra dos dedos.',
       'Cuece a fuego medio unos 40 minutos y rectifica de sal.',
     ],
   ),
@@ -121,7 +121,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla y la zanahoria picadas.',
+      'Sofríe la cebolla y la zanahoria picadas 10 minutos a fuego medio.',
       'Añade las lentejas, el chorizo en rodajas, las patatas, el laurel y agua.',
       'Cuece 45 minutos a fuego suave.',
     ],
@@ -143,8 +143,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Fríe el pan y los ajos y májalos con el comino y el pimentón.',
-      'Rehoga las espinacas, añade los garbanzos y el majado con un poco de agua.',
+      'Fríe el pan y los ajos 3 minutos y májalos con el comino y el pimentón.',
+      'Rehoga las espinacas 4 minutos, añade los garbanzos y el majado con medio vaso de agua.',
       'Cuece 10 minutos para que espese.',
     ],
   ),
@@ -167,7 +167,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Pon los garbanzos en remojo la noche anterior.',
+      'Pon los garbanzos en remojo en agua abundante con sal durante 12 horas, desde la noche anterior.',
       'Cuece las carnes con los garbanzos, la zanahoria y el apio unas 2 horas y media.',
       'Añade las patatas los últimos 30 minutos y sirve el caldo aparte.',
     ],
@@ -188,9 +188,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla, el pimiento y el calabacín en dados.',
+      'Sofríe la cebolla y el pimiento en dados 10 minutos; añade el calabacín y rehoga 4 minutos más.',
       'Añade el tomate rallado y deja que se haga 10 minutos.',
-      'Incorpora las alubias con un poco de agua y cuece 15 minutos.',
+      'Incorpora las alubias con medio vaso de agua y cuece 10 minutos a fuego suave.',
     ],
   ),
   SemillaReceta(
@@ -209,7 +209,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Deja las fabes en remojo la noche anterior.',
+      'Deja las fabes en remojo en agua fría abundante durante 12 horas, desde la noche anterior.',
       'Cuécelas con el chorizo, la morcilla y la panceta, cortando el hervor con agua fría.',
       'Añade el azafrán y cuece a fuego muy suave unas 2 horas.',
     ],
@@ -274,7 +274,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite, azúcar y sal',
     ],
     [
-      'Cuece la pasta en agua con sal.',
+      'Cuece la pasta en agua con sal unos 10 minutos.',
       'Sofríe la cebolla, añade el tomate y una pizca de azúcar y deja 15 minutos.',
       'Mezcla con la pasta y sirve con queso.',
     ],
@@ -296,9 +296,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla, la zanahoria y el apio picados.',
+      'Sofríe la cebolla, la zanahoria y el apio picados 10 minutos a fuego medio.',
       'Añade la carne, dórala y agrega el tomate; cuece 25 minutos.',
-      'Sirve sobre la pasta cocida.',
+      'Cuece la pasta unos 10 minutos en agua con sal, escúrrela y sírvela con la salsa por encima.',
     ],
   ),
   SemillaReceta(
@@ -316,7 +316,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Pimienta y sal',
     ],
     [
-      'Cuece la pasta y dora la panceta en tiras.',
+      'Cuece la pasta unos 10 minutos en agua con sal y dora la panceta en tiras.',
       'Bate los huevos con el queso y pimienta.',
       'Fuera del fuego, mezcla la pasta con la panceta y el huevo hasta que quede cremosa.',
     ],
@@ -338,7 +338,7 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Corta las verduras en dados y saltéalas a fuego vivo.',
-      'Cuece la pasta en agua con sal.',
+      'Cuece la pasta en agua con sal unos 10 minutos.',
       'Mezcla, añade orégano y un chorro de aceite.',
     ],
   ),
@@ -359,9 +359,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora los fideos en aceite y resérvalos.',
-      'Sofríe el ajo, el calamar y el tomate; añade los fideos y el caldo caliente.',
-      'Cuece 10 minutos, coloca las gambas y deja reposar 5.',
+      'Tuesta los fideos en aceite 3 minutos, removiendo, y resérvalos.',
+      'Sofríe el ajo, el calamar y el tomate 5 minutos; añade los fideos y el caldo caliente.',
+      'Cuece 10 minutos a fuego fuerte, baja el fuego 5 minutos con las gambas encima y deja reposar 5 minutos.',
     ],
   ),
   SemillaReceta(
@@ -379,9 +379,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Cuece la pasta y escúrrela.',
+      'Cuece la pasta unos 10 minutos en agua con sal y escúrrela.',
       'Mézclala con el tomate y el atún en una fuente.',
-      'Cubre con queso y gratina 10 minutos.',
+      'Cubre con queso y gratina con el grill a 220 °C durante 8 minutos.',
     ],
   ),
   SemillaReceta(
@@ -424,9 +424,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe las verduras en la paellera y añade el tomate rallado.',
+      'Sofríe las verduras en la paellera 8 minutos y añade el tomate rallado y el pimentón 4 minutos más.',
       'Incorpora el arroz, el azafrán y el caldo caliente.',
-      'Cuece 18 minutos sin remover y deja reposar 5.',
+      'Cuece 10 minutos a fuego fuerte y 8 a fuego bajo sin remover; deja reposar 5 minutos tapada con un paño.',
     ],
   ),
   SemillaReceta(
@@ -446,7 +446,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora el pollo troceado con sal.',
+      'Dora el pollo troceado con sal 8 minutos a fuego medio-alto y sácalo.',
       'Añade el pimiento, el tomate y el pimentón.',
       'Incorpora el arroz y el caldo y cuece 18 minutos.',
     ],
@@ -466,8 +466,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece el arroz con el ajo y sal.',
-      'Calienta el tomate frito.',
+      'Cuece el arroz con el ajo y sal 15 minutos a fuego bajo, tapado, y reposa 5 minutos.',
+      'Calienta el tomate frito 5 minutos a fuego suave.',
       'Sirve el arroz con tomate y un huevo frito.',
     ],
   ),
@@ -488,9 +488,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe la cebolla y el calamar troceado.',
+      'Sofríe el calamar, la cebolla picada y el tomate rallado 12 minutos en total.',
       'Añade el arroz, la tinta y el caldo caliente.',
-      'Cuece 18 minutos, coloca las gambas al final y deja reposar.',
+      'Cuece 10 minutos a fuego fuerte y 8 a fuego bajo con las gambas encima; reposa 5 minutos tapado con un paño.',
     ],
   ),
   SemillaReceta(
@@ -510,8 +510,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       '30 g de mantequilla',
     ],
     [
-      'Sofríe la cebolla y los champiñones.',
-      'Nacara el arroz, moja con el vino y ve añadiendo caldo caliente sin dejar de remover.',
+      'Sofríe la cebolla y los champiñones 8 minutos a fuego medio.',
+      'Nacara el arroz 2 minutos, moja con el vino y ve añadiendo caldo caliente poco a poco durante 17 minutos, removiendo a menudo.',
       'A los 18 minutos, apaga y mezcla con la mantequilla y el queso.',
     ],
   ),
@@ -533,8 +533,8 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Haz una tortilla fina con los huevos y córtala en tiras.',
-      'Saltea la zanahoria, los guisantes y el jamón en dados.',
-      'Añade el arroz y la soja y saltea a fuego vivo.',
+      'Saltea la zanahoria, los guisantes y el jamón en dados 5 minutos a fuego vivo.',
+      'Añade el arroz cocido y la soja y saltea 3 minutos a fuego vivo.',
     ],
   ),
   // Carne
@@ -577,9 +577,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Harina, aceite y sal',
     ],
     [
-      'Mezcla la carne con el huevo, el pan mojado en leche y sal; forma bolas y enharínalas.',
-      'Fríelas y resérvalas.',
-      'Sofríe la cebolla y la zanahoria, añade el vino y agua, tritura y cuece las albóndigas 15 minutos.',
+      'Mezcla la carne con el huevo, el pan mojado en leche y sal; tapa el bol y déjalo 15 minutos en la nevera, forma bolas y enharínalas.',
+      'Fríe las albóndigas 4 minutos en tandas, dándoles la vuelta, y resérvalas.',
+      'Sofríe la cebolla y la zanahoria 8 minutos, añade el vino y el caldo, tritura y cuece las albóndigas en la salsa 18 minutos a fuego suave.',
     ],
   ),
   SemillaReceta(
@@ -597,8 +597,8 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Sala los filetes.',
-      'Pásalos por huevo batido y pan rallado.',
-      'Fríelos en aceite caliente hasta que se doren.',
+      'Pásalos por harina, huevo batido y pan rallado y déjalos 10 minutos en la nevera.',
+      'Fríelos en aceite caliente 5 minutos, dándoles la vuelta una vez, hasta que se doren.',
     ],
   ),
   SemillaReceta(
@@ -610,8 +610,8 @@ const recetasSemillaV1 = <SemillaReceta>[
     'cerdo',
     ['600 g de lomo de cerdo', '2 pimientos verdes', 'Aceite y sal'],
     [
-      'Fríe los pimientos a fuego suave.',
-      'Haz el lomo a la plancha con sal.',
+      'Fríe los pimientos enteros 8 minutos a fuego medio, dándoles vueltas.',
+      'Haz el lomo a la plancha 2 minutos por cada lado y sala al servir.',
       'Sirve juntos.',
     ],
   ),
@@ -632,8 +632,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora la carne en trozos y resérvala.',
-      'Sofríe la cebolla y la zanahoria, añade el vino y la carne y cubre de agua.',
+      'Dora la carne en trozos 8 minutos a fuego fuerte, en tandas, y resérvala.',
+      'Sofríe la cebolla y la zanahoria 8 minutos, añade el vino 3 minutos y vuelve la carne con agua que la cubra.',
       'Cuece 1 hora y añade las patatas los últimos 20 minutos.',
     ],
   ),
@@ -652,8 +652,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora el pollo con sal en aceite.',
-      'Añade los ajos enteros y el laurel.',
+      'Dora el pollo con sal en aceite 12 minutos a fuego medio-alto, en tandas, y sácalo.',
+      'Dora los ajos enteros con el laurel 3 minutos a fuego medio.',
       'Riega con el vino y cuece tapado 25 minutos.',
     ],
   ),
@@ -674,7 +674,7 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Mezcla la carne con el huevo, el pan rallado y sal y forma las hamburguesas.',
-      'Hazlas a la plancha.',
+      'Haz las hamburguesas a la plancha con 1 cucharada de aceite 4 minutos por cada lado.',
       'Sírvelas con la lechuga y el tomate aliñados.',
     ],
   ),
@@ -695,8 +695,8 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Corta el pavo y las verduras en tiras.',
-      'Saltea el pavo a fuego vivo y resérvalo.',
-      'Saltea las verduras, junta todo y añade la soja.',
+      'Saltea el pavo 5 minutos a fuego vivo y resérvalo.',
+      'Saltea las verduras 6 minutos, junta el pavo reservado y añade la soja.',
     ],
   ),
   SemillaReceta(
@@ -736,8 +736,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora el ajo picado, añade la harina y el vino.',
-      'Agrega un vaso de agua y el perejil y cuece 2 minutos.',
+      'Dora el ajo picado 2 minutos a fuego suave, añade la harina y el vino y deja evaporar 2 minutos.',
+      'Agrega 200 ml de agua y el perejil y cuece la salsa 2 minutos.',
       'Pon la merluza y cuece 6 minutos moviendo la cazuela.',
     ],
   ),
@@ -759,7 +759,7 @@ const recetasSemillaV1 = <SemillaReceta>[
     [
       'Hornea las verduras en tiras 15 minutos a 200 °C.',
       'Pon encima el salmón con sal y limón.',
-      'Hornea 12 minutos más.',
+      'Hornea el salmón sobre las verduras a 200 °C durante 11 minutos más.',
     ],
   ),
   SemillaReceta(
@@ -777,8 +777,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite',
     ],
     [
-      'Hidrata los pimientos y saca la carne.',
-      'Pocha la cebolla, añade el tomate y los pimientos y tritura.',
+      'Hidrata los pimientos choriceros en agua caliente 20 minutos y raspa su carne con una cucharilla.',
+      'Pocha la cebolla en juliana 20 minutos a fuego bajo, añade el tomate y la carne de choricero, cuece 8 minutos y tritura.',
       'Cuece el bacalao en la salsa 10 minutos.',
     ],
   ),
@@ -797,8 +797,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Hornea las doradas con sal a 200 °C unos 15 minutos.',
-      'Dora el ajo laminado y retira del fuego con el vinagre.',
+      'Hornea las doradas abiertas, con sal y un hilo de aceite, a 220 °C durante 13 minutos.',
+      'Dora el ajo laminado 2 minutos, retira del fuego y añade el vinagre.',
       'Riega el pescado con el refrito y perejil.',
     ],
   ),
@@ -818,7 +818,7 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Limpia las sardinas y sálalas con sal gorda.',
-      'Hazlas a la plancha muy caliente.',
+      'Haz las sardinas a la plancha muy caliente 3 minutos sin moverlas y dales la vuelta 1 minuto más.',
       'Sírvelas con la ensalada aliñada.',
     ],
   ),
@@ -838,7 +838,7 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Pocha la cebolla en juliana con el laurel 20 minutos.',
-      'Añade el vino y deja evaporar.',
+      'Añade el vino y deja que se evapore 2 minutos.',
       'Incorpora el atún en tacos y cocina 5 minutos.',
     ],
   ),
@@ -858,8 +858,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Pocha la cebolla, añade el tomate y el pan frito y tritura con la tinta.',
-      'Rehoga los calamares troceados.',
+      'Pocha la cebolla 15 minutos con el tomate rallado y tritura con el pan frito y la tinta.',
+      'Rehoga los calamares troceados 5 minutos a fuego fuerte.',
       'Cuécelos en la salsa 30 minutos.',
     ],
   ),
@@ -873,7 +873,7 @@ const recetasSemillaV1 = <SemillaReceta>[
     ['1,5 kg de mejillones', '1 limón', '1 hoja de laurel'],
     [
       'Limpia los mejillones.',
-      'Ponlos en una olla tapada con el laurel y un chorro de limón.',
+      'Ponlos en una olla tapada con el laurel y el zumo de medio limón y cuécelos al vapor 4 minutos, hasta que se abran.',
       'Retíralos en cuanto se abran.',
     ],
   ),
@@ -887,9 +887,9 @@ const recetasSemillaV1 = <SemillaReceta>[
     '',
     ['6 huevos', '700 g de patatas', '1 cebolla', 'Aceite y sal'],
     [
-      'Confita las patatas y la cebolla en aceite a fuego medio.',
-      'Escúrrelas y mézclalas con los huevos batidos y sal.',
-      'Cuaja la tortilla por ambos lados.',
+      'Confita las patatas y la cebolla en aceite a fuego medio durante 22 minutos, sin que se doren.',
+      'Escurre la patata, mézclala con los huevos batidos y sal y deja reposar 5 minutos.',
+      'Cuaja la tortilla 2 minutos por un lado y 1 minuto por el otro.',
     ],
   ),
   SemillaReceta(
@@ -901,8 +901,8 @@ const recetasSemillaV1 = <SemillaReceta>[
     'cerdo',
     ['4 patatas', '4 huevos', '100 g de jamón serrano', 'Aceite y sal'],
     [
-      'Fríe las patatas cortadas finas.',
-      'Fríe los huevos.',
+      'Fríe las patatas cortadas finas 10 minutos a fuego medio y 3 minutos a fuego fuerte.',
+      'Fríe los huevos 1 minuto en 2 cucharadas de ese aceite caliente.',
       'Sirve los huevos sobre las patatas con el jamón y rómpelos.',
     ],
   ),
@@ -921,9 +921,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Saltea el ajo y las setas.',
+      'Saltea el ajo y las setas 5 minutos a fuego vivo.',
       'Añade las gambas un minuto.',
-      'Incorpora los huevos batidos y cuaja sin dejar de remover.',
+      'Incorpora los huevos batidos y cuaja 2 minutos a fuego bajo, sin dejar de remover.',
     ],
   ),
   SemillaReceta(
@@ -942,9 +942,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Reparte el tomate, los guisantes y el chorizo en cazuelitas.',
+      'Sofríe el chorizo y el jamón 3 minutos, añade el tomate y los guisantes, calienta 8 minutos y reparte en cazuelitas.',
       'Casca dos huevos en cada una.',
-      'Hornea a 200 °C hasta que cuaje la clara.',
+      'Hornea las cazuelitas a 200 °C durante 9 minutos, hasta que cuaje la clara.',
     ],
   ),
   SemillaReceta(
@@ -956,9 +956,9 @@ const recetasSemillaV1 = <SemillaReceta>[
     '',
     ['6 huevos', '2 calabacines', '1 cebolla', 'Aceite y sal'],
     [
-      'Pocha la cebolla y el calabacín en dados.',
+      'Pocha la cebolla y el calabacín en dados con sal 12 minutos a fuego medio.',
       'Mézclalos con los huevos batidos.',
-      'Cuaja la tortilla por ambos lados.',
+      'Cuaja la tortilla 2 minutos por un lado y 1 minuto por el otro.',
     ],
   ),
   SemillaReceta(
@@ -999,9 +999,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece las verduras por separado.',
-      'Sofríe la cebolla y el jamón.',
-      'Saltea las verduras con el sofrito.',
+      'Cuece las alcachofas 12 minutos y la zanahoria, las judías y los guisantes 8 minutos, por separado.',
+      'Sofríe la cebolla picada con el jamón 6 minutos.',
+      'Saltea las verduras escurridas con el sofrito 3 minutos.',
     ],
   ),
   SemillaReceta(
@@ -1022,7 +1022,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Pocha la cebolla y los pimientos.',
+      'Pocha la cebolla y los pimientos en dados 10 minutos a fuego medio.',
       'Añade la berenjena y el calabacín y luego el tomate; cuece 20 minutos.',
       'Sírvelo con un huevo frito.',
     ],
@@ -1042,9 +1042,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece las judías y las patatas en agua con sal.',
+      'Cuece las judías y las patatas cascadas en agua con sal 18 minutos.',
       'Escúrrelas.',
-      'Rehógalas con un refrito de ajo y pimentón.',
+      'Rehógalas 3 minutos con un refrito de ajo dorado y pimentón fuera del fuego.',
     ],
   ),
   SemillaReceta(
@@ -1086,9 +1086,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Sal y nuez moscada',
     ],
     [
-      'Cuece la coliflor en ramilletes.',
-      'Haz una bechamel con la mantequilla, la harina y la leche.',
-      'Cubre la coliflor con la bechamel y el queso y gratina.',
+      'Cuece la coliflor en ramilletes en agua con sal 9 minutos y escúrrela muy bien.',
+      'Haz una bechamel con la mantequilla, la harina y la leche, unos 8 minutos en total.',
+      'Cubre la coliflor con la bechamel y el queso y gratina con el grill a 220 °C durante 10 minutos.',
     ],
   ),
   SemillaReceta(
@@ -1107,9 +1107,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Asa las berenjenas partidas 25 minutos y vacíalas.',
-      'Sofríe la cebolla, la carne, la pulpa y el tomate.',
-      'Rellena, cubre con queso y gratina.',
+      'Asa las berenjenas partidas a 200 °C durante 25 minutos y vacía la pulpa.',
+      'Sofríe la cebolla 6 minutos, añade la carne, la pulpa picada y el tomate y rehoga 8 minutos más.',
+      'Rellena las berenjenas, cubre con queso y gratina a 200 °C durante 10 minutos.',
     ],
   ),
   SemillaReceta(
@@ -1127,9 +1127,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora el ajo y los piñones.',
+      'Dora el ajo laminado y los piñones 2 minutos a fuego medio.',
       'Añade las pasas y las espinacas.',
-      'Saltea hasta que se ablanden.',
+      'Saltea las espinacas con las pasas escurridas 4 minutos, hasta que se ablanden.',
     ],
   ),
   SemillaReceta(
@@ -1148,8 +1148,8 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite',
     ],
     [
-      'Dora el tofu en dados.',
-      'Saltea el brócoli y la zanahoria.',
+      'Dora el tofu en dados 5 minutos a fuego medio-alto.',
+      'Saltea el brócoli y la zanahoria 5 minutos a fuego vivo.',
       'Junta todo con la soja y el sésamo.',
     ],
   ),
@@ -1169,7 +1169,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Rehoga el puerro.',
+      'Rehoga el puerro en rodajas 6 minutos a fuego medio.',
       'Añade la calabaza, la patata y el caldo y cuece 25 minutos.',
       'Tritura y rectifica de sal.',
     ],
@@ -1183,8 +1183,8 @@ const recetasSemillaV1 = <SemillaReceta>[
     '',
     ['3 calabacines', '1 cebolla', '1 patata', '1 quesito', 'Aceite y sal'],
     [
-      'Rehoga la cebolla y el calabacín.',
-      'Añade la patata y agua que cubra y cuece 20 minutos.',
+      'Rehoga la cebolla picada 6 minutos y el calabacín en trozos 3 minutos más.',
+      'Añade la patata y el agua justa para cubrir y cuece 15 minutos.',
       'Tritura con el quesito.',
     ],
   ),
@@ -1204,9 +1204,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite, vinagre y sal',
     ],
     [
-      'Trocea las verduras y remoja el pan.',
+      'Trocea las verduras y remoja el pan 5 minutos en un vaso de agua.',
       'Tritura todo con el aceite, el vinagre y la sal.',
-      'Cuela y enfría en la nevera.',
+      'Cuela el gazpacho y enfríalo tapado en la nevera durante 2 horas.',
     ],
   ),
   SemillaReceta(
@@ -1226,7 +1226,7 @@ const recetasSemillaV1 = <SemillaReceta>[
     ],
     [
       'Tritura el tomate con el pan, el ajo, sal y aceite hasta que espese.',
-      'Enfría.',
+      'Enfría el salmorejo tapado en la nevera durante 1 hora.',
       'Sirve con huevo picado y jamón.',
     ],
   ),
@@ -1247,9 +1247,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite',
     ],
     [
-      'Dora el ajo y el jamón, añade el pan y el pimentón.',
+      'Dora el ajo y el jamón 3 minutos, añade el pan 2 minutos y el pimentón fuera del fuego.',
       'Moja con el caldo y cuece 15 minutos.',
-      'Escalfa los huevos en la sopa.',
+      'Escalfa los huevos en la sopa 4 minutos, sin remover.',
     ],
   ),
   SemillaReceta(
@@ -1268,7 +1268,7 @@ const recetasSemillaV1 = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Rehoga las verduras troceadas.',
+      'Rehoga las verduras troceadas 8 minutos a fuego medio.',
       'Cubre de agua y cuece 25 minutos.',
       'Tritura y rectifica de sal.',
     ],
@@ -1311,9 +1311,9 @@ const recetasSemillaV1 = <SemillaReceta>[
       '1 huevo',
     ],
     [
-      'Pocha la cebolla y el pimiento y mezcla con el tomate y el atún.',
+      'Pocha la cebolla y el pimiento en juliana 18 minutos, mezcla con el tomate y el atún y deja enfriar el relleno 15 minutos en un colador.',
       'Rellena la masa, cierra y pinta con huevo.',
-      'Hornea a 180 °C unos 35 minutos.',
+      'Hornea la empanada a 190 °C durante 30 minutos y déjala templar 10 minutos antes de cortarla.',
     ],
   ),
 ];

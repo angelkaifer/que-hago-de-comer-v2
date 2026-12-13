@@ -170,18 +170,30 @@ class _RecuerdaGuardarEstado extends ConsumerState<RecuerdaGuardar> {
   }
 }
 
-/// Preguntas de un toque al terminar, todas opcionales: cuánto se hizo
-/// (para ajustar raciones) y qué tal de dificultad. Cada respuesta se
-/// agradece en el momento.
+/// Preguntas de un toque al terminar, todas opcionales: cuánta comida
+/// se ha hecho (para ajustar raciones) y qué tal de dificultad. Cada
+/// respuesta se agradece en el momento.
+///
+/// No se pregunta si ha gustado: se acaba de cocinar y aún no han
+/// comido. Eso lo pregunta el «¿qué tal?» una hora después.
 class CuestionarioFinal extends ConsumerStatefulWidget {
   /// Crea el cuestionario.
   ///
   /// Args:
   ///   receta: receta cocinada.
-  const CuestionarioFinal({required this.receta, super.key});
+  ///   conTitulo: enseña el nombre del plato encima, para cuando se han
+  ///     cocinado dos a la vez y hay un cuestionario por plato.
+  const CuestionarioFinal({
+    required this.receta,
+    this.conTitulo = false,
+    super.key,
+  });
 
   /// Receta cocinada.
   final Receta receta;
+
+  /// Enseña el nombre del plato encima de las preguntas.
+  final bool conTitulo;
 
   @override
   ConsumerState<CuestionarioFinal> createState() => _CuestionarioFinalState();
@@ -292,6 +304,17 @@ class _CuestionarioFinalState extends ConsumerState<CuestionarioFinal> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (widget.conTitulo)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Semantics(
+              header: true,
+              child: Text(
+                widget.receta.titulo,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+          ),
         _pregunta(textos.cuantaComida, [
           for (final (c, t) in [
             (CantidadHecha.justa, textos.cantidadJusta),

@@ -3,6 +3,7 @@ import 'package:meta/meta.dart';
 import '../dominio/comensal.dart';
 import '../dominio/dia.dart';
 import '../dominio/dieta.dart';
+import '../dominio/gusto.dart';
 import '../dominio/momento.dart';
 import '../dominio/patron.dart';
 import '../dominio/receta.dart';
@@ -200,34 +201,116 @@ class MenuPropuesto {
   }
 }
 
-/// Indica si un plato es seguro para quienes comen, según lo apuntado.
+/// Por qué un comensal no puede comer un plato, en llano, o null si
+/// sí puede según lo apuntado.
 ///
-/// Seguridad condicionada: se mira lo que la receta declara en sus
-/// ingredientes apuntados. Un alérgeno de un comensal descarta el plato
-/// siempre; una restricción estricta vigente (sin cerdo, sin gluten…)
-/// también. Las flexibles no descartan en el menú: ordenan, no prohíben.
+/// Args:
+///   receta: plato candidato.
+///   comensal: quién comería.
+///   dia: día del hueco, para la vigencia de las decisiones.
+///   dietasPropias: dietas creadas por la familia para ese comensal.
+///
+/// Returns:
+///   El motivo («tiene alergia a gluten»…) o null si puede comerlo.
+String? motivoNoPuedeComer(
+  Receta receta,
+  Comensal comensal,
+  Dia dia, {
+  List<DietaPropia> dietasPropias = const [],
+  Map<int, PatronAlimentario> patronesPorComensal = const {},
+}) {
+  final comunes = comensal.alergenos.intersection(receta.alergenos);
+  if (comunes.isNotEmpty) {
+    return 'tiene alergia a '
+        '${comunes.map((a) => a.etiqueta.toLowerCase()).join(', ')}';
+  }
+  if (comensal.tieneAlergias && !receta.alergenosRevisados) {
+    return 'los alérgenos de la receta están sin revisar';
+  }
+  for (final d in comensal.dietas) {
+    if (d.flexibilidad == Flexibilidad.estricta &&
+        d.vigenteEn(dia) &&
+        !receta.dietasQueCumple.contains(d.tipo)) {
+      return 'sigue la decisión ${d.tipo.etiqueta.toLowerCase()}';
+    }
+  }
+  final patron = patronesPorComensal[comensal.id];
+  if (patron?.dieta case final exigida?
+      when !receta.dietasQueCumple.contains(exigida)) {
+    return 'sigue la dieta ${patron!.nombre.toLowerCase()}';
+  }
+  for (final propia in dietasPropias.where(
+    (d) => d.comensalId == comensal.id,
+  )) {
+    if (!propia.admite(
+      ingredientes: receta.ingredientes.map((i) => i.texto),
+      dietasQueCumple: receta.dietasQueCumple,
+    )) {
+      return 'sigue su dieta «${propia.nombre}»';
+    }
+  }
+  return null;
+}
+
+/// Quiénes no podrían comer un plato y por qué, para avisar por nombre
+/// antes de apuntarlo y recordar añadir su plato aparte.
 ///
 /// Args:
 ///   receta: plato candidato.
 ///   comensales: quienes comen.
-///   dia: día del hueco, para la vigencia de las restricciones.
+///   dia: día de la comida.
+///   dietasPropias: dietas creadas por la familia.
+///
+/// Returns:
+///   Pares (comensal, motivo) de quienes quedan fuera.
+List<(Comensal, String)> quienesNoPuedenComer(
+  Receta receta,
+  List<Comensal> comensales,
+  Dia dia, {
+  List<DietaPropia> dietasPropias = const [],
+  Map<int, PatronAlimentario> patronesPorComensal = const {},
+}) => [
+  for (final c in comensales)
+    if (motivoNoPuedeComer(
+          receta,
+          c,
+          dia,
+          dietasPropias: dietasPropias,
+          patronesPorComensal: patronesPorComensal,
+        )
+        case final motivo?)
+      (c, motivo),
+];
+
+/// Indica si un plato es seguro para quienes comen, según lo apuntado.
+///
+/// Seguridad condicionada: se mira lo que la receta declara en sus
+/// ingredientes apuntados. Un alérgeno de un comensal descarta el plato
+/// siempre; una decisión estricta vigente (sin cerdo, vegetariana…)
+/// también, y una dieta propia de un comensal también. Las flexibles
+/// no descartan en el menú: ordenan, no prohíben.
+///
+/// Args:
+///   receta: plato candidato.
+///   comensales: quienes comen.
+///   dia: día del hueco, para la vigencia de las decisiones.
+///   dietasPropias: dietas creadas por la familia.
 ///
 /// Returns:
 ///   true si ningún comensal queda expuesto según lo apuntado.
-bool esSeguraPara(Receta receta, List<Comensal> comensales, Dia dia) {
-  for (final c in comensales) {
-    if (c.alergenos.intersection(receta.alergenos).isNotEmpty) return false;
-    if (c.tieneAlergias && !receta.alergenosRevisados) return false;
-    for (final d in c.dietas) {
-      if (d.flexibilidad == Flexibilidad.estricta &&
-          d.vigenteEn(dia) &&
-          !receta.dietasQueCumple.contains(d.tipo)) {
-        return false;
-      }
-    }
-  }
-  return true;
-}
+bool esSeguraPara(
+  Receta receta,
+  List<Comensal> comensales,
+  Dia dia, {
+  List<DietaPropia> dietasPropias = const [],
+  Map<int, PatronAlimentario> patronesPorComensal = const {},
+}) => quienesNoPuedenComer(
+  receta,
+  comensales,
+  dia,
+  dietasPropias: dietasPropias,
+  patronesPorComensal: patronesPorComensal,
+).isEmpty;
 
 /// Propone un menú de [dias] días desde [desde] con un patrón.
 ///
@@ -248,6 +331,12 @@ bool esSeguraPara(Receta receta, List<Comensal> comensales, Dia dia) {
 ///   ultimaVez: última fecha en que se comió cada receta.
 ///   conservar: menú anterior del que se respetan saltados y cambios
 ///     de los huecos que caigan en el tramo, si es del mismo patrón.
+///   dietasPropias: dietas creadas por la familia por comensal; un plato
+///     que las rompe no entra.
+///   patronesPorComensal: dieta (patrón) que sigue cada comensal; el
+///     plato debe admitirla y ordena a su favor.
+///   gustos: lo aprendido de la familia, gusto por (comensal, receta);
+///     lo que gusta sube y lo que no gusta baja.
 ///
 /// Returns:
 ///   El menú propuesto, con hueco sin plato donde nada encaje.
@@ -259,6 +348,9 @@ MenuPropuesto generarMenu({
   required int dias,
   Map<int, Dia> ultimaVez = const {},
   MenuPropuesto? conservar,
+  List<DietaPropia> dietasPropias = const [],
+  Map<int, PatronAlimentario> patronesPorComensal = const {},
+  Map<(int, int), GustoReceta> gustos = const {},
 }) {
   final conservados = <(Dia, Momento), HuecoMenu>{
     if (conservar != null && conservar.patron == patron)
@@ -282,10 +374,27 @@ MenuPropuesto generarMenu({
             !receta.sirvePara(momento) ||
             usadas.contains(receta.id) ||
             !patron.admite(receta) ||
-            !esSeguraPara(receta, comensales, dia)) {
+            patronesPorComensal.values.any((p) => !p.admite(receta)) ||
+            !esSeguraPara(
+              receta,
+              comensales,
+              dia,
+              dietasPropias: dietasPropias,
+            )) {
           continue;
         }
         var puntos = patron.ajuste(receta) * 3;
+        // La dieta de cada comensal también ordena, y lo aprendido de
+        // los gustos de la familia manda sobre el patrón.
+        for (final p in patronesPorComensal.values) {
+          puntos += p.ajuste(receta);
+        }
+        for (final c in comensales) {
+          final gusto = gustos[(c.id, receta.id)];
+          if (gusto == GustoReceta.leEncanta) puntos += 3;
+          if (gusto == GustoReceta.leGusta) puntos += 1.5;
+          if (gusto == GustoReceta.noLeGusta) puntos -= 3;
+        }
         // Variedad: el grupo de ayer y anteayer baja.
         final recientes = gruposRecientes.reversed.take(4).toList();
         if (recientes.isNotEmpty && recientes.first == receta.grupo) {

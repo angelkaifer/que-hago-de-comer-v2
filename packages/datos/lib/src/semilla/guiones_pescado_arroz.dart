@@ -40,7 +40,7 @@ const guionesPescadoArroz = <G>[
             t: 'juliana',
           ),
           P(
-            'Hornea la verdura sola.',
+            'Hornea la verdura sola a 200 °C durante 15 minutos.',
             m: 15,
             c: 'empieza a dorarse por los bordes.',
             t: 'asar',
@@ -54,7 +54,7 @@ const guionesPescadoArroz = <G>[
           hc: _manosPescado,
         ),
         P(
-          'Hornea.',
+          'Hornea el salmón sobre la verdura a 200 °C durante 11 minutos.',
           m: 11,
           c: 'se separa en lascas y el centro está rosado claro, no translúcido.',
           e: 'Un par de minutos de más y queda seco.',
@@ -83,12 +83,12 @@ const guionesPescadoArroz = <G>[
         'Hidratar choriceros en agua caliente y raspar la carne.',
         [
           P(
-            'Quita las semillas a los choriceros y ponlos en agua caliente.',
+            'Quita las semillas a los choriceros y ponlos en remojo en agua caliente durante 20 minutos.',
             i: ['4 pimientos choriceros'],
             m: 20,
           ),
           P(
-            'Raspa la carne con una cucharilla.',
+            'Saca los choriceros del agua y raspa su carne con una cucharilla.',
             w: 'La piel amarga; solo se usa la carne.',
           ),
         ],
@@ -99,7 +99,7 @@ const guionesPescadoArroz = <G>[
         'Cebolla muy pochada; tomate; choricero; triturar.',
         [
           P(
-            'Pocha la cebolla en juliana muy despacio.',
+            'Pocha la cebolla en juliana muy despacio durante 20 minutos.',
             i: ['2 cebollas', '4 cdas. de aceite'],
             f: 'Bajo',
             m: 20,
@@ -107,7 +107,7 @@ const guionesPescadoArroz = <G>[
             c: 'está dorada clara y muy blanda.',
           ),
           P(
-            'Añade el tomate en trozos, la carne de choricero y el agua. Cuece y tritura.',
+            'Añade el tomate en trozos, la carne de choricero y el agua, cuece durante 8 minutos y tritura la salsa.',
             i: ['1 tomate', '200 ml de agua'],
             m: 8,
             t: 'triturar',
@@ -122,7 +122,7 @@ const guionesPescadoArroz = <G>[
           t: 'desalar',
         ),
         P(
-          'Cuece tapado a fuego suave.',
+          'Cuece el bacalao en la salsa, tapado y a fuego suave, durante 8 minutos.',
           f: 'Bajo',
           m: 8,
           c: 'las lascas se separan al tocarlas.',
@@ -154,7 +154,7 @@ const guionesPescadoArroz = <G>[
           hc: _manosPescado,
         ),
         P(
-          'Hornea.',
+          'Hornea las doradas a 220 °C durante 13 minutos.',
           m: 13,
           c: 'la carne junto a la espina está blanca y se separa.',
           t: 'asar',
@@ -166,7 +166,7 @@ const guionesPescadoArroz = <G>[
         'Ajo laminado dorado claro; fuera del fuego, vinagre y perejil.',
         [
           P(
-            'Dora el ajo laminado en el aceite.',
+            'Dora el ajo laminado en el aceite durante 2 minutos.',
             i: ['4 ajos', '6 cdas. de aceite'],
             f: 'Medio',
             m: 2,
@@ -206,7 +206,7 @@ const guionesPescadoArroz = <G>[
           h: 'Lava la verdura cruda bajo el grifo.',
         ),
         P(
-          'Aliña justo antes de servir.',
+          'Aliña la ensalada justo antes de servir.',
           i: ['3 cdas. de aceite', '1 cda. de vinagre'],
           t: 'emulsionar',
         ),
@@ -219,7 +219,7 @@ const guionesPescadoArroz = <G>[
           hc: _manosPescado,
         ),
         P(
-          'Hazlas sin moverlas y dales la vuelta cuando se despeguen.',
+          'Haz las sardinas sin moverlas durante 3 minutos y dales la vuelta cuando se despeguen de la plancha.',
           m: 3,
           c: 'la piel está tostada y se despegan solas.',
           t: 'a la plancha',
@@ -248,7 +248,7 @@ const guionesPescadoArroz = <G>[
         'Cebolla en juliana con laurel, fuego suave 20 min; vino.',
         [
           P(
-            'Pocha la cebolla en juliana con el laurel.',
+            'Pocha la cebolla en juliana con el laurel durante 20 minutos.',
             i: ['3 cebollas', '5 cdas. de aceite', '1 laurel'],
             f: 'Bajo',
             m: 20,
@@ -256,7 +256,7 @@ const guionesPescadoArroz = <G>[
             c: 'está dorada y muy blanda.',
           ),
           P(
-            'Añade el vino y deja que se evapore.',
+            'Añade el vino y deja que se evapore durante 2 minutos.',
             i: ['100 ml de vino'],
             m: 2,
             t: 'reducir',
@@ -265,7 +265,7 @@ const guionesPescadoArroz = <G>[
       ),
       F('Atún', '6 min', 'Atún salpimentado; 4-5 min tapado.', [
         P(
-          'Añade el atún salpimentado y tapa.',
+          'Añade el atún salpimentado, tapa y cocina durante 5 minutos.',
           i: ['600 g de atún'],
           f: 'Medio-bajo',
           m: 5,
@@ -299,13 +299,13 @@ const guionesPescadoArroz = <G>[
         'Freír pan; pochar cebolla; tomate; triturar con la tinta.',
         [
           P(
-            'Fríe el pan en el aceite y resérvalo.',
+            'Fríe el pan en el aceite durante 2 minutos y resérvalo.',
             i: ['1 rebanada de pan', '5 cdas. de aceite'],
             m: 2,
             c: 'dorado.',
           ),
           P(
-            'Pocha la cebolla picada y añade el tomate rallado.',
+            'Pocha la cebolla picada y añade el tomate rallado; sofríe todo junto durante 15 minutos.',
             i: ['2 cebollas', '1 tomate'],
             f: 'Medio',
             m: 15,
@@ -325,7 +325,7 @@ const guionesPescadoArroz = <G>[
           hc: 'Marisco crudo: en la nevera hasta usarlo y lávate las manos después.',
         ),
         P(
-          'Cuece tapado a fuego suave.',
+          'Cuece los calamares en su salsa, tapados y a fuego suave, durante 28 minutos.',
           f: 'Bajo',
           m: 28,
           t: 'cocer a fuego suave',
@@ -366,14 +366,14 @@ const guionesPescadoArroz = <G>[
             w: 'Así los tentáculos se rizan y la piel no se rompe.',
           ),
           P(
-            'Déjalo dentro y cuece.',
+            'Déjalo dentro del agua y cuece el pulpo durante 38 minutos.',
             f: 'Medio',
             m: 38,
             c: 'un pincho entra en lo más grueso sin resistencia.',
             t: 'cocer a fuego suave',
           ),
           P(
-            'Sácalo y cuece en esa agua las patatas peladas en rodajas gruesas.',
+            'Sácalo y cuece en esa agua las patatas peladas en rodajas gruesas durante 18 minutos.',
             i: ['3 patatas'],
             m: 18,
             p: 'Mientras, corta el pulpo con tijeras en rodajas.',
@@ -421,7 +421,7 @@ const guionesPescadoArroz = <G>[
         'Lomos cubiertos de vinagre, agua y sal, 4 h en la nevera.',
         [
           P(
-            'Lava los lomos en agua fría y colócalos en la fuente. Cubre con el vinagre, el agua y la sal.',
+            'Lava los lomos en agua fría y colócalos en la fuente. Cubre con el vinagre, el agua y la sal, tapa y déjalos en la nevera unas 4 horas.',
             i: ['500 g de boquerones', '250 ml de vinagre', '100 ml de agua'],
             t: 'marinar',
             c: 'la carne está blanca de lado a lado (unas 4 horas).',
@@ -458,7 +458,7 @@ const guionesPescadoArroz = <G>[
     [
       F('Purgar', '30 min', 'Almejas en agua con sal en la nevera.', [
         P(
-          'Pon las almejas en agua fría con sal en la nevera.',
+          'Pon las almejas en agua fría con sal en la nevera durante 30 minutos.',
           i: ['300 g de almejas'],
           m: 30,
           hc: 'Tira las almejas rotas o abiertas que no se cierran al golpearlas.',
@@ -470,7 +470,7 @@ const guionesPescadoArroz = <G>[
         'Pochar cebolla y ajo; harina 1 min; vino y caldo.',
         [
           P(
-            'Pocha la cebolla y el ajo picados.',
+            'Pocha la cebolla y el ajo picados durante 8 minutos.',
             i: ['1 cebolla', '2 ajos', '5 cdas. de aceite'],
             f: 'Medio',
             m: 8,
@@ -491,14 +491,14 @@ const guionesPescadoArroz = <G>[
         'Rape 5 min; gambas y almejas tapado hasta que abran.',
         [
           P(
-            'Añade el rape salado y cuece moviendo la cazuela.',
+            'Añade el rape salado y cuece moviendo la cazuela durante 5 minutos.',
             i: ['800 g de rape'],
             f: 'Medio-bajo',
             m: 5,
             hc: _manosPescado,
           ),
           P(
-            'Añade las gambas y las almejas y tapa.',
+            'Añade las gambas y las almejas, tapa y cuece durante 3 minutos.',
             i: ['200 g de gambas'],
             m: 3,
             c: 'las almejas se han abierto; tira las que sigan cerradas.',
@@ -532,7 +532,12 @@ const guionesPescadoArroz = <G>[
             i: ['3 patatas', '1 cebolla', '4 cdas. de aceite'],
             f: 'Horno 200 °C',
           ),
-          P('Hornea.', m: 25, c: 'la patata se pincha fácil.', t: 'asar'),
+          P(
+            'Hornea las patatas con la cebolla a 200 °C durante 25 minutos.',
+            m: 25,
+            c: 'la patata se pincha fácil.',
+            t: 'asar',
+          ),
         ],
       ),
       F('Caballa', '12 min', 'Caballas encima con limón; 12 min.', [
@@ -542,7 +547,7 @@ const guionesPescadoArroz = <G>[
           hc: _manosPescado,
         ),
         P(
-          'Hornea.',
+          'Hornea la caballa sobre las patatas a 200 °C durante 12 minutos.',
           m: 12,
           c: 'la carne junto a la espina se separa y está opaca.',
           h: _pescadoAlDia,
@@ -578,14 +583,14 @@ const guionesPescadoArroz = <G>[
       ]),
       F('Freír', '12 min', 'Sartén media-alta; 5-6 min por lado.', [
         P(
-          'Dora las truchas en el aceite.',
+          'Dora las truchas en el aceite durante 5 minutos.',
           i: ['6 cdas. de aceite'],
           f: 'Medio-alto',
           m: 5,
           c: 'la piel está dorada y crujiente.',
         ),
         P(
-          'Dales la vuelta con cuidado y termina el otro lado.',
+          'Dales la vuelta con cuidado y termina el otro lado durante 5 minutos.',
           m: 5,
           t: 'dar la vuelta',
           c: 'la carne junto a la espina se separa.',
@@ -611,7 +616,7 @@ const guionesPescadoArroz = <G>[
     [
       F('Patatas', '20 min', 'Patata en rodajas y cebolla cocidas 15 min.', [
         P(
-          'Cuece las patatas en rodajas gruesas con la cebolla en cuartos en agua con sal.',
+          'Cuece las patatas en rodajas gruesas con la cebolla en cuartos en agua con sal durante 15 minutos.',
           i: ['4 patatas', '1 cebolla'],
           f: 'Medio',
           m: 15,
@@ -620,7 +625,7 @@ const guionesPescadoArroz = <G>[
       ]),
       F('Merluza', '6 min', 'Merluza sobre la patata 5-6 min; escurrir.', [
         P(
-          'Añade la merluza salada al agua y cuece suave.',
+          'Añade la merluza salada al agua y cuece suave durante 5 minutos.',
           i: ['4 lomos de merluza'],
           f: 'Bajo',
           m: 5,
@@ -631,7 +636,7 @@ const guionesPescadoArroz = <G>[
       ]),
       F('Ajada', '3 min', 'Ajo dorado; fuera del fuego, pimentón; regar.', [
         P(
-          'Dora el ajo laminado en el aceite, aparta del fuego, añade el pimentón y riega.',
+          'Dora el ajo laminado en el aceite durante 2 minutos, aparta del fuego, añade el pimentón y riega la merluza.',
           i: ['3 ajos', '6 cdas. de aceite', '1 cdta. de pimentón'],
           m: 2,
           e: 'El pimentón en el fuego se quema.',
@@ -664,7 +669,7 @@ const guionesPescadoArroz = <G>[
       ]),
       F('Salmón', '8 min', 'Piel abajo 4-5 min; vuelta 2 min.', [
         P(
-          'Sala el salmón y ponlo con la piel abajo en la sartén caliente con un poco de aceite.',
+          'Sala el salmón y ponlo con la piel abajo en la sartén caliente con 1 cucharada de aceite durante 5 minutos.',
           i: ['4 lomos de salmón', '1 cda. de aceite'],
           f: 'Medio-alto',
           m: 5,
@@ -673,7 +678,7 @@ const guionesPescadoArroz = <G>[
           hc: _manosPescado,
         ),
         P(
-          'Dale la vuelta y termina.',
+          'Dale la vuelta al salmón y termina de hacerlo durante 2 minutos.',
           m: 2,
           t: 'dar la vuelta',
           h: _pescadoAlDia,
@@ -704,7 +709,7 @@ const guionesPescadoArroz = <G>[
     [
       F('Sepia', '6 min', 'Trocear y saltear a fuego fuerte; sacar.', [
         P(
-          'Corta la sepia en dados y saltéala con un poco de aceite.',
+          'Corta la sepia en dados y saltéala con 2 cucharadas de aceite durante 4 minutos.',
           i: ['800 g de sepia'],
           f: 'Fuerte',
           m: 4,
@@ -718,21 +723,21 @@ const guionesPescadoArroz = <G>[
         'Pochar cebolla y ajo; vino; sepia y agua 20 min; guisantes 10 min.',
         [
           P(
-            'Pocha la cebolla y el ajo picados en el resto del aceite.',
+            'Pocha la cebolla y el ajo picados en el resto del aceite durante 8 minutos.',
             i: ['1 cebolla', '2 ajos'],
             f: 'Medio',
             m: 8,
             t: 'pochar',
           ),
           P(
-            'Añade el vino y redúcelo; vuelve la sepia con el agua y sal.',
+            'Añade el vino y redúcelo; vuelve la sepia con el agua y sal y cuece durante 20 minutos.',
             i: ['100 ml de vino', '200 ml de agua'],
             m: 20,
             t: 'cocer a fuego suave',
             c: 'la sepia está tierna.',
           ),
           P(
-            'Añade los guisantes y cuece.',
+            'Añade los guisantes y cuece todo junto durante 10 minutos.',
             i: ['300 g de guisantes'],
             m: 10,
             h: _mariscoAlDia,
@@ -764,21 +769,21 @@ const guionesPescadoArroz = <G>[
         'Cebolla en mantequilla; bacalao desmigado; harina; leche hasta que se despegue.',
         [
           P(
-            'Pocha la cebolla muy picada en la mantequilla.',
+            'Pocha la cebolla muy picada en la mantequilla durante 6 minutos.',
             i: ['1/2 cebolla', '60 g de mantequilla'],
             f: 'Medio-bajo',
             m: 6,
             t: 'pochar',
           ),
           P(
-            'Añade el bacalao desmigado sin piel ni espinas y rehoga.',
+            'Añade el bacalao desmigado sin piel ni espinas y rehoga durante 2 minutos.',
             i: ['250 g de bacalao'],
             m: 2,
             t: 'rehogar',
             hc: 'El bacalao se desala siempre en la nevera.',
           ),
           P(
-            'Añade la harina y remueve 2 minutos; incorpora la leche poco a poco.',
+            'Añade la harina y remueve 2 minutos; incorpora la leche poco a poco, unos 15 minutos en total, hasta que la masa se despegue.',
             i: ['80 g de harina', '600 ml de leche'],
             m: 15,
             t: 'bechamel',
@@ -848,14 +853,14 @@ const guionesPescadoArroz = <G>[
             w: 'Se oxidan y ennegrecen en minutos.',
           ),
           P(
-            'Rehoga el pimiento en tiras, las judías troceadas y las alcachofas.',
+            'Rehoga el pimiento en tiras, las judías troceadas y las alcachofas durante 8 minutos.',
             i: ['1 pimiento', '200 g de judías', '5 cdas. de aceite'],
             f: 'Medio',
             m: 8,
             t: 'sofreír',
           ),
           P(
-            'Añade el tomate rallado y el pimentón y sofríe.',
+            'Añade el tomate rallado y el pimentón y sofríe durante 4 minutos.',
             i: ['1 tomate', '1 cdta. de pimentón'],
             m: 4,
             t: 'sofreír',
@@ -874,19 +879,19 @@ const guionesPescadoArroz = <G>[
             t: 'nacarar',
           ),
           P(
-            'Vierte el caldo caliente con el azafrán, sala y reparte el arroz. No vuelvas a remover.',
+            'Vierte el caldo caliente con el azafrán, sala y reparte el arroz. Cuece a fuego fuerte durante 10 minutos sin remover.',
             i: ['1 l de caldo', 'azafrán'],
             f: 'Fuerte',
             m: 10,
           ),
           P(
-            'Baja el fuego.',
+            'Baja el fuego y deja que el arroz se seque durante 8 minutos.',
             f: 'Bajo',
             m: 8,
             c: 'no queda caldo y se oye crepitar el fondo.',
           ),
           P(
-            'Apaga, tapa con un paño y deja reposar.',
+            'Apaga, tapa con un paño y deja reposar durante 5 minutos.',
             m: 5,
             t: 'reposar',
             h: _arrozFrio,
@@ -922,18 +927,23 @@ const guionesPescadoArroz = <G>[
             t: 'nacarar',
           ),
           P(
-            'Añade el agua y sal; cuando hierva, tapa y baja el fuego.',
+            'Añade el agua y sal; cuando hierva, tapa, baja el fuego y cuece durante 15 minutos.',
             i: ['600 ml de agua'],
             f: 'Bajo',
             m: 15,
             c: 'no queda agua y el arroz está tierno.',
           ),
-          P('Reposa tapado.', m: 5, t: 'reposar', p: 'Calienta el tomate.'),
+          P(
+            'Reposa tapado durante 5 minutos.',
+            m: 5,
+            t: 'reposar',
+            p: 'Calienta el tomate.',
+          ),
         ],
       ),
       F('Huevos', '5 min', 'Freír los huevos con puntilla, de uno en uno.', [
         P(
-          'Fríe los huevos en el resto del aceite muy caliente, echándoles aceite por encima con la espumadera.',
+          'Fríe los huevos en el resto del aceite muy caliente, echándoles aceite por encima con la espumadera durante 1 minuto.',
           i: ['4 huevos'],
           f: 'Fuerte',
           m: 1,
@@ -980,7 +990,7 @@ const guionesPescadoArroz = <G>[
             hc: 'Marisco crudo: en la nevera hasta usarlo y lávate las manos después.',
           ),
           P(
-            'Sofríe el calamar; añade la cebolla picada y pocha; luego el tomate rallado.',
+            'Sofríe el calamar; añade la cebolla picada y pocha; luego el tomate rallado, 12 minutos en total.',
             i: ['400 g de calamar', '1 cebolla', '1 tomate'],
             f: 'Medio',
             m: 12,
@@ -994,24 +1004,29 @@ const guionesPescadoArroz = <G>[
         'Nacarar; caldo con tinta; 10 min fuerte + 8 suave; gambas; reposo.',
         [
           P(
-            'Añade el arroz y remueve.',
+            'Añade el arroz y remueve durante 1 minuto.',
             i: ['400 g de arroz'],
             m: 1,
             t: 'nacarar',
           ),
           P(
-            'Disuelve la tinta en el caldo caliente y viértelo. Sala y no remuevas más.',
+            'Disuelve la tinta en el caldo caliente y viértelo. Sala y cuece a fuego fuerte durante 10 minutos sin remover.',
             i: ['2 sobres de tinta', '1 l de caldo'],
             f: 'Fuerte',
             m: 10,
           ),
           P(
-            'Baja el fuego y coloca las gambas encima.',
+            'Baja el fuego, coloca las gambas encima y deja que el arroz se seque durante 8 minutos.',
             f: 'Bajo',
             m: 8,
             c: 'no queda caldo.',
           ),
-          P('Reposa tapado con un paño.', m: 5, t: 'reposar', h: _mariscoAlDia),
+          P(
+            'Reposa tapado con un paño durante 5 minutos.',
+            m: 5,
+            t: 'reposar',
+            h: _mariscoAlDia,
+          ),
         ],
       ),
     ],
@@ -1039,14 +1054,14 @@ const guionesPescadoArroz = <G>[
         'Champiñones salteados; cebolla pochada; nacarar arroz; vino.',
         [
           P(
-            'Saltea los champiñones laminados y sácalos.',
+            'Saltea los champiñones laminados durante 4 minutos y sácalos.',
             i: ['300 g de champiñones', '1 cda. de aceite'],
             f: 'Fuerte',
             m: 4,
             t: 'saltear',
           ),
           P(
-            'Pocha la cebolla muy picada en el resto del aceite.',
+            'Pocha la cebolla muy picada en el resto del aceite durante 5 minutos.',
             i: ['1 cebolla'],
             f: 'Medio',
             m: 5,
@@ -1066,14 +1081,14 @@ const guionesPescadoArroz = <G>[
         'Caldo cazo a cazo removiendo 16-18 min; champiñones.',
         [
           P(
-            'Añade el caldo de cazo en cazo, sin que se seque, removiendo a menudo.',
+            'Añade el caldo de cazo en cazo, sin que se seque, removiendo a menudo durante 17 minutos.',
             i: ['1 l de caldo'],
             f: 'Medio',
             m: 17,
             c: 'el grano está tierno con un punto firme en el centro y el conjunto es cremoso.',
             w: 'Al remover el arroz suelta almidón y se vuelve cremoso.',
           ),
-          P('Vuelve los champiñones y sala.'),
+          P('Vuelve los champiñones reservados a la cazuela y sala.'),
         ],
       ),
       F(
@@ -1086,7 +1101,12 @@ const guionesPescadoArroz = <G>[
             i: ['30 g de mantequilla', '50 g de parmesano'],
             t: 'emulsionar',
           ),
-          P('Reposa tapado y sirve.', m: 2, t: 'reposar', h: _arrozFrio),
+          P(
+            'Reposa tapado y sirve durante 2 minutos.',
+            m: 2,
+            t: 'reposar',
+            h: _arrozFrio,
+          ),
         ],
       ),
     ],
@@ -1112,7 +1132,7 @@ const guionesPescadoArroz = <G>[
         'Tortilla fina en tiras; zanahoria en dados; jamón en dados.',
         [
           P(
-            'Bate los huevos y cuaja una tortilla fina; córtala en tiras.',
+            'Bate los huevos, cuaja una tortilla fina durante 2 minutos y córtala en tiras.',
             i: ['2 huevos'],
             m: 2,
             t: 'cuajar',
@@ -1131,21 +1151,21 @@ const guionesPescadoArroz = <G>[
         'Zanahoria y guisantes; arroz frío; jamón, huevo y soja.',
         [
           P(
-            'Saltea la zanahoria y los guisantes en el aceite.',
+            'Saltea la zanahoria y los guisantes en el aceite durante 3 minutos.',
             i: ['100 g de guisantes', '3 cdas. de aceite'],
             f: 'Fuerte',
             m: 3,
             t: 'saltear',
           ),
           P(
-            'Añade el arroz y saltea separándolo.',
+            'Añade el arroz y saltea separándolo durante 3 minutos.',
             i: ['300 g de arroz cocido'],
             m: 3,
             c: 'está caliente por todas partes y suelto.',
             hc: 'El arroz cocido debe venir de la nevera (como mucho de ayer), nunca de la encimera.',
           ),
           P(
-            'Añade el jamón, el huevo y la soja; mezcla y sirve.',
+            'Añade el jamón, el huevo y la soja, mezcla durante 1 minuto y sirve.',
             i: ['2 cdas. de salsa de soja'],
             m: 1,
             h: 'Se come al momento: lleva huevo y no se guarda.',
@@ -1187,7 +1207,7 @@ const guionesPescadoArroz = <G>[
             h: 'Lávate las manos tras tocar la carne cruda.',
           ),
           P(
-            'Dora la patata en rodajas, el tomate en rodajas y la cabeza de ajos entera.',
+            'Dora la patata en rodajas, el tomate en rodajas y la cabeza de ajos entera durante 6 minutos.',
             i: ['1 patata', '1 tomate', '1 cabeza de ajos'],
             m: 6,
           ),
@@ -1200,7 +1220,7 @@ const guionesPescadoArroz = <G>[
         'Arroz y garbanzos en el aceite; montar; caldo; 220 °C 20-25 min.',
         [
           P(
-            'Rehoga el arroz en el mismo aceite y repártelo en la cazuela con los garbanzos.',
+            'Rehoga el arroz en el mismo aceite durante 1 minuto y repártelo en la cazuela con los garbanzos.',
             i: ['400 g de arroz', '200 g de garbanzos'],
             m: 1,
             t: 'nacarar',
@@ -1210,14 +1230,19 @@ const guionesPescadoArroz = <G>[
             i: ['800 ml de caldo', 'azafrán'],
           ),
           P(
-            'Hornea.',
+            'Hornea la cazuela a 220 °C durante 22 minutos.',
             f: 'Horno 220 °C',
             m: 22,
             c: 'el caldo se ha absorbido y la superficie está dorada.',
             t: 'asar',
             hc: 'Saca la cazuela con guantes: el barro guarda mucho calor.',
           ),
-          P('Reposa antes de servir.', m: 5, t: 'reposar', h: _arrozFrio),
+          P(
+            'Reposa antes de servir durante 5 minutos.',
+            m: 5,
+            t: 'reposar',
+            h: _arrozFrio,
+          ),
         ],
       ),
     ],
@@ -1242,7 +1267,7 @@ const guionesPescadoArroz = <G>[
     [
       F('Mejillones', '8 min', 'Limpiar y abrir al vapor; guardar el agua.', [
         P(
-          'Limpia los mejillones y ábrelos tapados en un cazo con un dedo de agua. Guarda el agua colada.',
+          'Limpia los mejillones y ábrelos tapados en un cazo con un dedo de agua durante 4 minutos. Guarda el agua colada.',
           i: ['300 g de mejillones'],
           m: 4,
           t: 'vapor',
@@ -1251,14 +1276,14 @@ const guionesPescadoArroz = <G>[
       ]),
       F('Sofrito', '12 min', 'Marcar gambas; calamar y pimiento; tomate.', [
         P(
-          'Marca las gambas y sácalas.',
+          'Marca las gambas durante 1 minuto y sácalas.',
           i: ['300 g de gambas', '5 cdas. de aceite'],
           f: 'Fuerte',
           m: 1,
           hc: 'Marisco crudo: en la nevera hasta usarlo y lávate las manos después.',
         ),
         P(
-          'Sofríe el calamar y el pimiento picado; añade el tomate rallado.',
+          'Sofríe el calamar y el pimiento picado; añade el tomate rallado y sofríe todo junto durante 10 minutos.',
           i: ['200 g de calamar', '1 pimiento', '1 tomate'],
           f: 'Medio',
           m: 10,
@@ -1271,13 +1296,13 @@ const guionesPescadoArroz = <G>[
         'Nacarar; caldo y agua de mejillones; 16 min; marisco al final.',
         [
           P(
-            'Añade el arroz y remueve.',
+            'Añade el arroz y remueve durante 1 minuto.',
             i: ['300 g de arroz'],
             m: 1,
             t: 'nacarar',
           ),
           P(
-            'Añade el caldo caliente, el agua de los mejillones y el azafrán. Sala.',
+            'Añade el caldo caliente, el agua de los mejillones y el azafrán, sala y cuece durante 16 minutos.',
             i: ['1,5 l de caldo', 'azafrán'],
             f: 'Medio',
             m: 16,
@@ -1313,7 +1338,7 @@ const guionesPescadoArroz = <G>[
           t: 'picar en dados',
         ),
         P(
-          'Saltea la verdura y los guisantes.',
+          'Saltea la verdura y los guisantes durante 5 minutos.',
           i: ['100 g de guisantes', '3 cdas. de aceite'],
           f: 'Fuerte',
           m: 5,
@@ -1322,14 +1347,14 @@ const guionesPescadoArroz = <G>[
       ]),
       F('Arroz', '8 min', 'Huevo revuelto a un lado; arroz; soja.', [
         P(
-          'Aparta la verdura a un lado, echa los huevos batidos y revuelve hasta cuajar.',
+          'Aparta la verdura a un lado, echa los huevos batidos y revuelve durante 1 minuto, hasta que cuajen.',
           i: ['2 huevos'],
           m: 1,
           t: 'cuajar',
           h: 'Lávate las manos después de cascar los huevos.',
         ),
         P(
-          'Añade el arroz y la soja y saltea.',
+          'Añade el arroz y la soja y saltea durante 3 minutos.',
           i: ['300 g de arroz cocido', '2 cdas. de salsa de soja'],
           m: 3,
           c: 'el arroz está caliente y suelto.',
@@ -1357,7 +1382,7 @@ const guionesPescadoArroz = <G>[
     [
       F('Setas', '8 min', 'Limpiar con un paño; saltear fuerte; sacar.', [
         P(
-          'Limpia las setas con un paño húmedo, trocéalas y saltéalas con la mitad del aceite.',
+          'Limpia las setas con un paño húmedo, trocéalas y saltéalas con la mitad del aceite durante 5 minutos.',
           i: ['400 g de setas'],
           f: 'Fuerte',
           m: 5,
@@ -1371,20 +1396,20 @@ const guionesPescadoArroz = <G>[
         'Pochar cebolla y ajo; nacarar; vino; caldo en dos veces 18 min.',
         [
           P(
-            'Pocha la cebolla y el ajo picados en el resto del aceite.',
+            'Pocha la cebolla y el ajo picados en el resto del aceite durante 6 minutos.',
             i: ['1 cebolla', '2 ajos'],
             f: 'Medio',
             m: 6,
             t: 'pochar',
           ),
           P(
-            'Añade el arroz, remueve y moja con el vino.',
+            'Añade el arroz, remueve y moja con el vino durante 2 minutos.',
             i: ['300 g de arroz', '100 ml de vino'],
             m: 2,
             t: 'nacarar',
           ),
           P(
-            'Añade dos tercios del caldo y sal; a los 10 minutos, el resto y las setas.',
+            'Añade dos tercios del caldo y sal; a los 10 minutos, el resto y las setas, y sigue cociendo 8 minutos más.',
             i: ['1,2 l de caldo'],
             f: 'Medio',
             m: 18,
@@ -1418,7 +1443,7 @@ const guionesPescadoArroz = <G>[
         'Arroz 12 min en agua con sal; huevos 10 min; enfriar.',
         [
           P(
-            'Cuece el arroz en agua abundante con sal.',
+            'Cuece el arroz en agua abundante con sal durante 12 minutos.',
             i: ['250 g de arroz'],
             f: 'Medio',
             m: 12,

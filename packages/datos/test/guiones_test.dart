@@ -40,6 +40,36 @@ void main() {
     }
   });
 
+  test(
+    'cada paso con temporizador dice su tiempo y el horno su temperatura',
+    () {
+      // El paso se lee también suelto (lista plana y voz): la acción lleva
+      // el tiempo del temporizador y, si es de horno, la temperatura.
+      final tiempo = RegExp(r'\d|minuto|hora|noche anterior|día anterior');
+      final horno = RegExp(r'\b(hornea\w*|gratina\w*|asa|asar)\b');
+      for (final g in guionesSemilla.values) {
+        for (final fase in g.fases) {
+          for (final p in fase.p) {
+            if (p.m != null) {
+              expect(
+                tiempo.hasMatch(p.a),
+                isTrue,
+                reason: '${g.titulo}: ${p.a}',
+              );
+            }
+            if (horno.hasMatch(p.a) && !p.a.contains('plancha')) {
+              expect(
+                p.a.contains('°C') || p.a.contains('grill'),
+                isTrue,
+                reason: '${g.titulo}: ${p.a}',
+              );
+            }
+          }
+        }
+      }
+    },
+  );
+
   test('cada técnica de los pasos está en el glosario', () {
     for (final g in guionesSemilla.values) {
       for (final t in g.aGuion().tecnicas) {

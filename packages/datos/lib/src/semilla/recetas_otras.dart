@@ -190,7 +190,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Asa el boniato en dados y los garbanzos con pimentón 25 minutos a 200 °C.',
-      'Cuece la quinoa 15 minutos y déjala reposar tapada.',
+      'Cuece la quinoa 15 minutos y déjala reposar tapada 5 minutos.',
       'Monta el bol con espinacas, aguacate y salsa de tahini con limón.',
     ],
     cultura: 'internacional',
@@ -217,7 +217,7 @@ const recetasOtras = <SemillaReceta>[
       'Limón, aceite y sal',
     ],
     [
-      'Cuece la quinoa 15 minutos, escúrrela y déjala templar.',
+      'Cuece la quinoa 15 minutos, escúrrela y déjala templar 10 minutos.',
       'Mezcla con las verduras picadas y las hierbas.',
       'Aliña con limón y aceite y desmenuza el feta por encima.',
     ],
@@ -248,7 +248,7 @@ const recetasOtras = <SemillaReceta>[
     [
       'Sofríe la cebolla, la zanahoria y el apio picados 10 minutos.',
       'Añade el tomate y las lentejas y guisa la boloñesa 20 minutos a fuego suave.',
-      'Cuece la pasta y mézclala con la salsa.',
+      'Cuece la pasta unos 10 minutos en agua con sal, escúrrela y mézclala con la salsa.',
     ],
     cultura: 'italia',
     coste: 'barato',
@@ -360,7 +360,7 @@ const recetasOtras = <SemillaReceta>[
       'Limón y sal',
     ],
     [
-      'Calienta los falafel y las tortillas.',
+      'Calienta los falafel 5 minutos en una sartén y las tortillas 30 segundos por cada lado.',
       'Mezcla el yogur con tahini, limón y sal para la salsa.',
       'Rellena cada tortilla con lechuga, tomate, cebolla, falafel y salsa y enrolla.',
     ],
@@ -473,7 +473,7 @@ const recetasOtras = <SemillaReceta>[
     [
       'Asa las berenjenas en rodajas 20 minutos a 200 °C.',
       'Guisa las lentejas con la cebolla, el tomate y la canela 15 minutos.',
-      'Monta capas, cubre con bechamel y queso y hornea 25 minutos.',
+      'Monta capas de berenjena y lentejas, cubre con bechamel y queso y hornea a 200 °C durante 25 minutos.',
     ],
     cultura: 'mediterranea',
     coste: 'medio',
@@ -779,7 +779,7 @@ const recetasOtras = <SemillaReceta>[
     [
       'Tritura la coliflor, cuécela al microondas 8 minutos y escúrrela muy bien en un paño.',
       'Mezcla con el huevo, el queso y la sal; forma la base y hornea 20 minutos a 200 °C.',
-      'Cubre con tomate y mozzarella y hornea 10 minutos más.',
+      'Cubre la base con tomate y mozzarella y hornea a 200 °C durante 10 minutos más.',
     ],
     cultura: 'internacional',
     coste: 'medio',
@@ -804,9 +804,9 @@ const recetasOtras = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece las patatas con piel, pélalas y machácalas calientes; mezcla con la harina de arroz, el huevo y la sal.',
+      'Cuece las patatas con piel 25 minutos, pélalas y machácalas calientes; mezcla con la harina de arroz, el huevo y la sal.',
       'Forma rollitos, corta los ñoquis y márcalos con un tenedor.',
-      'Cuece en agua hirviendo hasta que floten y sirve con la salsa de tomate y albahaca.',
+      'Cuece los ñoquis en agua hirviendo con sal 2 minutos, hasta que floten, escúrrelos y sírvelos con la salsa de tomate y albahaca.',
     ],
     cultura: 'italia',
     coste: 'barato',
@@ -832,7 +832,7 @@ const recetasOtras = <SemillaReceta>[
     [
       'Bate la harina con el agua y la sal y reposa 15 minutos.',
       'Haz crepes finos en sartén engrasada 2 minutos por cada lado.',
-      'Rellena con champiñones salteados y espinacas y dobla.',
+      'Saltea los champiñones 5 minutos con las espinacas, rellena los crepes y dóblalos.',
     ],
     cultura: 'internacional',
     coste: 'barato',
@@ -884,9 +884,9 @@ const recetasOtras = <SemillaReceta>[
       'Azúcar glas',
     ],
     [
-      'Bate los huevos con el azúcar hasta espumar; añade la almendra, la ralladura y el zumo de naranja y la levadura.',
-      'Vierte en molde engrasado.',
-      'Hornea 40 minutos a 175 °C y espolvorea azúcar glas al enfriar.',
+      'Bate los huevos con el azúcar 3 minutos, hasta espumar; añade la almendra, la ralladura y el zumo de naranja y la levadura.',
+      'Vierte la masa en un molde engrasado.',
+      'Hornea 40 minutos a 175 °C, deja enfriar 20 minutos y espolvorea azúcar glas.',
     ],
     cultura: 'internacional',
     coste: 'medio',
@@ -912,8 +912,8 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Bate el queso con el azúcar, añade los huevos uno a uno, la nata, la maicena y la vainilla.',
-      'Vierte en molde forrado.',
-      'Hornea 45 minutos a 180 °C con el centro tembloroso y enfría en nevera.',
+      'Vierte la mezcla en un molde forrado con papel.',
+      'Hornea 45 minutos a 180 °C con el centro tembloroso, deja templar 30 minutos y enfría en la nevera al menos 4 horas.',
     ],
     cultura: 'internacional',
     coste: 'medio',
@@ -964,9 +964,9 @@ const recetasOtras = <SemillaReceta>[
       'Vainilla',
     ],
     [
-      'Haz el caramelo con el azúcar y un poco de agua y cubre el molde.',
+      'Haz el caramelo con el azúcar y 3 cucharadas de agua y cubre el molde.',
       'Bate los huevos con la leche, el azúcar y la vainilla sin espumar y cuela en el molde.',
-      'Hornea al baño maría 45 minutos a 170 °C y enfría antes de desmoldar.',
+      'Hornea al baño maría 45 minutos a 170 °C y enfría en la nevera al menos 4 horas antes de desmoldar.',
     ],
     cultura: 'internacional',
     coste: 'barato',
@@ -1070,9 +1070,9 @@ const recetasOtras = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece la pasta y reserva un vaso de su agua.',
-      'Dora el ajo laminado y la guindilla en aceite sin quemarlos.',
-      'Mezcla la pasta en la sartén con un poco de su agua y el perejil.',
+      'Cuece la pasta unos 10 minutos en agua con sal y reserva un vaso de su agua.',
+      'Dora el ajo laminado y la guindilla en aceite 2 minutos a fuego medio, sin quemarlos.',
+      'Mezcla la pasta en la sartén con medio vaso de su agua y el perejil.',
     ],
     cultura: 'italia',
     coste: 'barato',
@@ -1151,7 +1151,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Hidrata las algas 5 minutos en agua y escúrrelas.',
-      'Calienta el caldo sin hervir, disuelve el miso y añade el tofu y las algas.',
+      'Calienta el caldo 3 minutos sin que hierva, disuelve el miso y añade el tofu y las algas.',
       'Sirve con la cebolleta picada, sin que hierva.',
     ],
     cultura: 'internacional',
@@ -1287,7 +1287,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Cuece las verduras en tiras 6 minutos y saltéalas con aceite y sal.',
-      'Asa el salmón 4 minutos por el lado de la piel y 2 por el otro.',
+      'Asa el salmón a la plancha caliente 4 minutos por el lado de la piel y 2 minutos por el otro.',
       'Sirve con las verduras y limón.',
     ],
     cultura: 'internacional',
@@ -1552,7 +1552,7 @@ const recetasOtras = <SemillaReceta>[
     [
       'Cuece los huevos 7 minutos y enfríalos para que la yema quede cremosa.',
       'Hierve el caldo con jengibre, ajo y soja; cuece el pollo 15 minutos y lonchéalo.',
-      'Cuece los noodles, monta los boles con caldo, pollo, huevo partido y cebolleta.',
+      'Cuece los noodles 3 minutos en agua hirviendo, escúrrelos y monta los boles con caldo, pollo, huevo partido y cebolleta.',
     ],
     cultura: 'internacional',
     coste: 'medio',
@@ -1633,7 +1633,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Mezcla la soja, la miel, el vinagre y el jengibre y marina el salmón 10 minutos.',
-      'Asa a la plancha 4 minutos por el lado de la piel y 2 por el otro.',
+      'Asa el salmón a la plancha caliente 4 minutos por el lado de la piel y 2 minutos por el otro.',
       'Reduce la marinada 2 minutos y napa el salmón con sésamo y cebolleta.',
     ],
     cultura: 'internacional',
@@ -1689,9 +1689,9 @@ const recetasOtras = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe el ajo, la guindilla y las anchoas hasta que se deshagan.',
+      'Sofríe el ajo, la guindilla y las anchoas 3 minutos a fuego medio, hasta que se deshagan.',
       'Añade el tomate, las aceitunas y las alcaparras y cuece 12 minutos.',
-      'Mezcla con la pasta cocida y un poco de su agua.',
+      'Cuece la pasta unos 10 minutos en agua con sal, escúrrela guardando medio vaso de su agua y mézclala con la salsa.',
     ],
     cultura: 'italia',
     coste: 'barato',
@@ -1716,9 +1716,9 @@ const recetasOtras = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Sofríe el ajo y la guindilla en aceite sin quemarlos.',
+      'Sofríe el ajo y la guindilla en aceite 2 minutos a fuego medio, sin quemarlos.',
       'Añade el tomate y cuece la salsa 15 minutos a fuego suave.',
-      'Mezcla con la pasta cocida y la albahaca.',
+      'Cuece la pasta unos 10 minutos en agua con sal, escúrrela y mézclala con la salsa y la albahaca.',
     ],
     cultura: 'italia',
     coste: 'barato',
@@ -1743,8 +1743,8 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Extiende la masa sobre papel de horno y cúbrela con el tomate salado.',
-      'Reparte la mozzarella escurrida en trozos.',
-      'Hornea 12 minutos a 240 °C y termina con albahaca y aceite.',
+      'Reparte la mozzarella escurrida en trozos sobre el tomate.',
+      'Hornea la pizza a 240 °C durante 12 minutos y termina con albahaca y aceite.',
     ],
     cultura: 'italia',
     coste: 'barato',
@@ -1879,7 +1879,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Asa las berenjenas enteras 35 minutos a 200 °C hasta que se hundan.',
-      'Mezcla la pulpa escurrida con el tahini, el limón, el ajo y la sal, sin triturar del todo.',
+      'Saca la pulpa, déjala escurrir 10 minutos y mézclala con el tahini, el limón, el ajo y la sal, sin triturar del todo.',
       'Sirve con aceite, comino y pan de pita si apetece.',
     ],
     cultura: 'mediterranea',
@@ -1906,7 +1906,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Tritura los pimientos escurridos con las nueces, el pan rallado y las especias hasta una pasta gruesa.',
-      'Ajusta de sal y acidez.',
+      'Ajusta de sal y de acidez con limón o melaza, probando.',
       'Sirve con aceite por encima y pan para mojar.',
     ],
     cultura: 'mediterranea',
@@ -1934,7 +1934,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Marina el pollo 20 minutos con yogur, especias y ajo y ásalo a la plancha 6 minutos por lado; córtalo en tiras.',
-      'Mezcla yogur con pepino rallado escurrido y ajo para el tzatziki.',
+      'Ralla el pepino, déjalo escurrir 10 minutos con sal y mézclalo con yogur y ajo para el tzatziki.',
       'Rellena las pitas calientes con pollo, tomate y tzatziki.',
     ],
     cultura: 'mediterranea',
@@ -2044,7 +2044,7 @@ const recetasOtras = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Saltea la cebolla y las espinacas hasta perder el agua; mezcla con el feta, los huevos y las hierbas.',
+      'Saltea la cebolla y las espinacas 6 minutos, hasta perder el agua; escúrrelas y mezcla con el feta, los huevos y las hierbas.',
       'Forra un molde con hojas filo engrasadas, rellena y cierra con más filo.',
       'Hornea 35 minutos a 190 °C hasta dorar y crujir.',
     ],
@@ -2072,7 +2072,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Funde la mantequilla y bate las yemas al baño maría añadiéndola en hilo hasta ligar la holandesa con limón y sal.',
-      'Escalfa los huevos 3 minutos en agua con un chorro de vinagre.',
+      'Escalfa los huevos 3 minutos en agua con 1 cucharada de vinagre.',
       'Monta sobre el pan tostado con jamón y napa con la holandesa.',
     ],
     cultura: 'internacional',

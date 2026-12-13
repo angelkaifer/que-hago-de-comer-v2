@@ -139,10 +139,10 @@ Future<void> tocar(WidgetTester tester, Finder objetivo) async {
   await asentar(tester);
 }
 
-/// Va a una sección que vive dentro de Cocina o Casa (Despensa,
+/// Va a una sección que vive dentro de Despensa o Casa (Despensa,
 /// Comensales, Historial), volviendo atrás si hace falta.
 Future<void> irA(WidgetTester tester, String seccion) async {
-  final pestana = seccion == 'Despensa' ? 'Cocina' : 'Casa';
+  final pestana = seccion == 'Despensa' ? 'Despensa' : 'Casa';
   Finder enBarra() => find.descendant(
     of: find.byType(NavigationBar),
     matching: find.text(pestana),
@@ -151,7 +151,16 @@ Future<void> irA(WidgetTester tester, String seccion) async {
     await tocar(tester, find.byType(BackButton));
   }
   await tocar(tester, enBarra());
-  await tocar(tester, find.text(seccion));
+  // La pestaña Despensa ya es la despensa: si se ven sus botones, ya
+  // estamos. Si la pestaña aún enseña otra pantalla con la entrada
+  // «Despensa», se toca la entrada (la primera: la barra va después).
+  if (seccion == 'Despensa' &&
+      (find.text('Apuntar compra').evaluate().isNotEmpty ||
+          find.text('Leer ticket').evaluate().isNotEmpty)) {
+    return;
+  }
+  await buscar(tester, find.text(seccion));
+  await tocar(tester, find.text(seccion).first);
 }
 
 /// Dos comensales; Lucía es alérgica al gluten.

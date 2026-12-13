@@ -49,14 +49,14 @@ const guionesCarneHuevo = <G>[
       ),
       F('Asar', '55 min', '200 °C 50 min regando a mitad; grill 5 min.', [
         P(
-          'Asa el pollo y riégalo con su jugo a mitad de tiempo.',
+          'Asa el pollo sobre las patatas a 200 °C durante 50 minutos, regándolo con su jugo a mitad de tiempo.',
           m: 50,
           t: 'asar',
           c: 'la piel está dorada y las patatas tiernas.',
           hc: _pollo,
         ),
         P(
-          'Gratina para que la piel quede crujiente.',
+          'Gratina el pollo con el grill durante 5 minutos para que la piel quede crujiente.',
           m: 5,
           t: 'gratinar',
           h: _sobraCarne,
@@ -82,7 +82,7 @@ const guionesCarneHuevo = <G>[
         'Pimientos enteros a fuego medio hasta arrugarse; sal gorda.',
         [
           P(
-            'Fríe los pimientos enteros con la mitad del aceite, dándoles vueltas.',
+            'Fríe los pimientos enteros con la mitad del aceite, dándoles vueltas durante 8 minutos.',
             i: ['4 pimientos', '2 cdas. de aceite'],
             f: 'Medio',
             m: 8,
@@ -93,7 +93,7 @@ const guionesCarneHuevo = <G>[
       ),
       F('Lomo', '6 min', 'Plancha fuerte; 2 min por lado; sal al final.', [
         P(
-          'Pon los filetes en la plancha muy caliente con un poco de aceite.',
+          'Pon los filetes en la plancha muy caliente con 1 cucharada de aceite durante 2 minutos.',
           i: ['600 g de lomo'],
           f: 'Fuerte',
           m: 2,
@@ -101,7 +101,7 @@ const guionesCarneHuevo = <G>[
           hc: _manosCarne,
         ),
         P(
-          'Dales la vuelta y sala al servir.',
+          'Dales la vuelta a los filetes, hazlos durante 2 minutos más y sala al servir.',
           m: 2,
           t: 'dar la vuelta',
           c: 'el centro está blanco con un punto jugoso.',
@@ -134,7 +134,7 @@ const guionesCarneHuevo = <G>[
         'Carne salpimentada en tandas a fuego fuerte; sacar.',
         [
           P(
-            'Salpimenta la carne y dórala en tandas con el aceite.',
+            'Salpimenta la carne y dórala en tandas con el aceite durante 8 minutos.',
             i: ['700 g de ternera', '4 cdas. de aceite'],
             f: 'Fuerte',
             m: 8,
@@ -151,14 +151,14 @@ const guionesCarneHuevo = <G>[
         'Cebolla y zanahoria pochadas; vino y raspar el fondo.',
         [
           P(
-            'Pocha la cebolla y la zanahoria picadas en la misma olla.',
+            'Pocha la cebolla y la zanahoria picadas en la misma olla durante 8 minutos.',
             i: ['1 cebolla', '2 zanahorias'],
             f: 'Medio',
             m: 8,
             t: 'pochar',
           ),
           P(
-            'Añade el vino, raspa el fondo y deja reducir.',
+            'Añade el vino, raspa el fondo y deja reducir durante 3 minutos.',
             i: ['150 ml de vino'],
             m: 3,
             t: 'desglasar',
@@ -172,7 +172,7 @@ const guionesCarneHuevo = <G>[
         'Carne, agua y laurel 60 min suave; patatas 15-20 min.',
         [
           P(
-            'Vuelve la carne con el agua y el laurel; tapa.',
+            'Vuelve la carne a la olla con el agua y el laurel, tapa y guisa durante 1 hora.',
             i: ['700 ml de agua', '1 laurel'],
             f: 'Bajo',
             m: 60,
@@ -180,7 +180,7 @@ const guionesCarneHuevo = <G>[
             c: 'la carne se parte con la cuchara.',
           ),
           P(
-            'Añade las patatas cascadas y sal; cuece sin tapar.',
+            'Añade las patatas cascadas y sal; cuece sin tapar durante 18 minutos.',
             i: ['4 patatas'],
             m: 18,
             t: 'cascar',
@@ -224,13 +224,13 @@ const guionesCarneHuevo = <G>[
       ),
       F('Cocinar', '10 min', 'Plancha media-alta 4 min por lado.', [
         P(
-          'Hazlas en la plancha con un poco de aceite.',
+          'Haz las hamburguesas en la plancha con 1 cucharada de aceite durante 4 minutos.',
           f: 'Medio-alto',
           m: 4,
           t: 'a la plancha',
         ),
         P(
-          'Dales la vuelta una sola vez y termina.',
+          'Dales la vuelta una sola vez y termina durante 4 minutos.',
           m: 4,
           t: 'dar la vuelta',
           hc: 'La carne picada se hace hasta el centro: sin nada rosado dentro.',
@@ -262,7 +262,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Pavo', '6 min', 'Saltear el pavo fuerte y sacar.', [
         P(
-          'Saltea el pavo con la mitad del aceite y sácalo.',
+          'Saltea el pavo con la mitad del aceite durante 5 minutos y sácalo.',
           i: ['500 g de pavo'],
           f: 'Fuerte',
           m: 5,
@@ -277,7 +277,7 @@ const guionesCarneHuevo = <G>[
         'Verdura en juliana salteada; volver el pavo con la soja.',
         [
           P(
-            'Saltea la cebolla, el pimiento y el calabacín en juliana con el resto del aceite.',
+            'Saltea la cebolla, el pimiento y el calabacín en juliana con el resto del aceite durante 6 minutos.',
             i: ['1 cebolla', '1 pimiento', '1 calabacín'],
             f: 'Fuerte',
             m: 6,
@@ -336,15 +336,23 @@ const guionesCarneHuevo = <G>[
         '115 min',
         '60 min; dar la vuelta y regar; 50 min; subir a 220 °C 5 min.',
         [
-          P('Asa la primera parte.', m: 60, t: 'asar'),
           P(
-            'Dale la vuelta, riega con el jugo y sigue.',
+            'Asa la paletilla con las patatas a 180 °C durante 1 hora, con la piel hacia abajo.',
+            m: 60,
+            t: 'asar',
+          ),
+          P(
+            'Dale la vuelta a la paletilla, riégala con el jugo y sigue asando durante 50 minutos.',
             m: 50,
             t: 'dar la vuelta',
             c: 'la carne se separa del hueso.',
             e: 'Si se seca el fondo, añade un poco de agua caliente.',
           ),
-          P('Sube a 220 °C para dorar la piel.', m: 5, h: _sobraCarne),
+          P(
+            'Sube el horno a 220 °C y asa durante 5 minutos más para dorar la piel.',
+            m: 5,
+            h: _sobraCarne,
+          ),
         ],
       ),
     ],
@@ -380,7 +388,7 @@ const guionesCarneHuevo = <G>[
             h: _huevoCrudo,
           ),
           P(
-            'Sala y enharina el pollo y dóralo en el aceite; sácalo.',
+            'Sala y enharina el pollo y dóralo en el aceite durante 8 minutos; sácalo y resérvalo.',
             i: ['1 pollo', '1 cda. de harina'],
             f: 'Medio-alto',
             m: 8,
@@ -388,7 +396,7 @@ const guionesCarneHuevo = <G>[
             hc: _manosCarne,
           ),
           P(
-            'Fríe las almendras y los ajos y sácalos.',
+            'Fríe las almendras y los ajos durante 2 minutos y sácalos.',
             i: ['50 g de almendras', '2 ajos'],
             m: 2,
             c: 'doradas claras.',
@@ -397,14 +405,14 @@ const guionesCarneHuevo = <G>[
       ),
       F('Guisar', '40 min', 'Cebolla pochada; vino; pollo y caldo 35 min.', [
         P(
-          'Pocha la cebolla picada en el mismo aceite.',
+          'Pocha la cebolla picada en el mismo aceite durante 8 minutos.',
           i: ['1 cebolla'],
           f: 'Medio',
           m: 8,
           t: 'pochar',
         ),
         P(
-          'Añade el vino y raspa el fondo; vuelve el pollo y el caldo.',
+          'Añade el vino y raspa el fondo; vuelve el pollo con el caldo y guisa durante 32 minutos.',
           i: ['150 ml de vino', '400 ml de caldo'],
           m: 32,
           t: 'cocer a fuego suave',
@@ -422,7 +430,7 @@ const guionesCarneHuevo = <G>[
             t: 'majar',
           ),
           P(
-            'Añádelo a la cazuela y cuece moviéndola.',
+            'Añádelo a la cazuela y cuece moviéndola durante 5 minutos.',
             m: 5,
             t: 'ligar',
             c: 'la salsa está espesa y dorada.',
@@ -453,7 +461,7 @@ const guionesCarneHuevo = <G>[
         'Pollo con ralladura, ajo, tomillo y sal 10 min.',
         [
           P(
-            'Mezcla el pollo con la ralladura de un limón, el ajo picado, el tomillo, sal y pimienta. Déjalo en la nevera.',
+            'Mezcla el pollo con la ralladura de un limón, el ajo picado, el tomillo, sal y pimienta. Déjalo en la nevera durante 10 minutos.',
             i: ['4 pechugas', '2 ajos', 'tomillo'],
             m: 10,
             t: 'marinar',
@@ -463,20 +471,20 @@ const guionesCarneHuevo = <G>[
       ),
       F('Cocinar', '12 min', 'Dorar 3-4 min por lado; zumo y agua 2 min.', [
         P(
-          'Dora los filetes en el aceite.',
+          'Dora los filetes en el aceite durante 4 minutos.',
           i: ['4 cdas. de aceite'],
           f: 'Medio-alto',
           m: 4,
           t: 'a la plancha',
         ),
         P(
-          'Dales la vuelta y dora el otro lado.',
+          'Dales la vuelta y dora el otro lado durante 4 minutos.',
           m: 4,
           t: 'dar la vuelta',
           hc: _pollo,
         ),
         P(
-          'Añade el zumo de los limones y el agua; deja que espese.',
+          'Añade el zumo de los limones y el agua; deja que espese durante 2 minutos.',
           i: ['2 limones', '100 ml de agua'],
           m: 2,
           t: 'reducir',
@@ -501,7 +509,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Dorar', '15 min', 'Conejo salado dorado en tandas con los ajos.', [
         P(
-          'Sala el conejo y dóralo en el aceite con los ajos enteros sin pelar, algo aplastados.',
+          'Sala el conejo y dóralo en el aceite con los ajos enteros sin pelar, algo aplastados durante 12 minutos.',
           i: ['1 conejo', '1 cabeza de ajos', '6 cdas. de aceite'],
           f: 'Medio-alto',
           m: 12,
@@ -512,7 +520,7 @@ const guionesCarneHuevo = <G>[
       ]),
       F('Guisar', '30 min', 'Vino y romero; tapado 25 min a fuego suave.', [
         P(
-          'Añade el vino y el romero, raspa el fondo y tapa.',
+          'Añade el vino y el romero, raspa el fondo, tapa y guisa durante 25 minutos.',
           i: ['150 ml de vino', 'romero'],
           f: 'Bajo',
           m: 25,
@@ -542,7 +550,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Sellar', '12 min', 'Carrilleras enharinadas y doradas; sacar.', [
         P(
-          'Limpia la grasa exterior, salpimenta, enharina y dora las carrilleras.',
+          'Limpia la grasa exterior, salpimenta, enharina y dora las carrilleras durante 8 minutos.',
           i: ['1 kg de carrilleras', '1 cda. de harina', '4 cdas. de aceite'],
           f: 'Fuerte',
           m: 8,
@@ -556,20 +564,20 @@ const guionesCarneHuevo = <G>[
         'Verdura pochada; vino; carne y agua 2 h 15 min suave.',
         [
           P(
-            'Pocha la cebolla, la zanahoria y el puerro picados.',
+            'Pocha la cebolla, la zanahoria y el puerro picados durante 10 minutos.',
             i: ['1 cebolla', '2 zanahorias', '1 puerro'],
             f: 'Medio',
             m: 10,
             t: 'pochar',
           ),
           P(
-            'Añade el vino, raspa el fondo y reduce.',
+            'Añade el vino, raspa el fondo y reduce durante 3 minutos.',
             i: ['200 ml de vino'],
             m: 3,
             t: 'desglasar',
           ),
           P(
-            'Vuelve las carrilleras con el agua y tapa.',
+            'Vuelve las carrilleras a la olla con el agua, tapa y guisa a fuego suave durante 2 horas y 15 minutos.',
             i: ['500 ml de agua'],
             f: 'Bajo',
             m: 135,
@@ -603,7 +611,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Sellar', '8 min', 'Solomillos enteros dorados por todos lados.', [
         P(
-          'Salpimenta los solomillos y dóralos enteros.',
+          'Salpimenta los solomillos y dóralos enteros durante 6 minutos.',
           i: ['2 solomillos', '2 cdas. de aceite'],
           f: 'Fuerte',
           m: 6,
@@ -617,14 +625,14 @@ const guionesCarneHuevo = <G>[
         'Bajar fuego; mostaza y nata; 10 min tapado; reposar y cortar.',
         [
           P(
-            'Baja el fuego, añade la mostaza y la nata y tapa.',
+            'Baja el fuego, añade la mostaza y la nata, tapa y cocina durante 10 minutos.',
             i: ['2 cdas. de mostaza', '200 ml de nata'],
             f: 'Bajo',
             m: 10,
             c: 'el centro está rosado pálido y jugoso.',
           ),
           P(
-            'Saca la carne y déjala reposar antes de cortarla en medallones.',
+            'Saca la carne y déjala reposar 4 minutos antes de cortarla en medallones.',
             m: 4,
             t: 'reposar',
             w: 'Así no pierde el jugo al cortarla.',
@@ -653,7 +661,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Saltear', '12 min', 'Pollo con especias salteado; verdura en tiras.', [
         P(
-          'Mezcla el pollo con el comino, el pimentón y la sal, y saltéalo.',
+          'Mezcla el pollo con el comino, el pimentón y la sal, y saltéalo durante 5 minutos.',
           i: ['2 pechugas', '1 cdta. de comino', '1 cdta. de pimentón'],
           f: 'Fuerte',
           m: 5,
@@ -661,20 +669,23 @@ const guionesCarneHuevo = <G>[
           hc: _pollo,
         ),
         P(
-          'Saca el pollo y saltea la verdura en tiras.',
+          'Saca el pollo y saltea la verdura en tiras durante 5 minutos.',
           i: ['1 pimiento rojo', '1 pimiento verde', '1 cebolla'],
           m: 5,
           t: 'juliana',
         ),
-        P('Vuelve el pollo y mezcla.', m: 1),
+        P('Vuelve el pollo y mezcla durante 1 minuto.', m: 1),
       ]),
       F('Servir', '5 min', 'Calentar tortillas y rellenar.', [
         P(
-          'Calienta las tortillas en una sartén seca y tápalas con un paño.',
+          'Calienta las tortillas en una sartén seca durante 1 minuto y tápalas con un paño para que no se enfríen.',
           i: ['8 tortillas'],
           m: 1,
         ),
-        P('Rellena y enrolla.', h: _sobraCarne),
+        P(
+          'Rellena las tortillas calientes con el pollo y la verdura, enróllalas y sirve.',
+          h: _sobraCarne,
+        ),
       ]),
     ],
   ),
@@ -693,7 +704,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Dorar', '8 min', 'Pinchar y dorar las salchichas.', [
         P(
-          'Pincha las salchichas y dóralas.',
+          'Pincha las salchichas y dóralas durante 6 minutos.',
           i: ['12 salchichas', '2 cdas. de aceite'],
           f: 'Medio',
           m: 6,
@@ -703,13 +714,13 @@ const guionesCarneHuevo = <G>[
       ]),
       F('Vino', '15 min', 'Cebolla en juliana; vino; tapado 10 min.', [
         P(
-          'Añade la cebolla en juliana y pocha.',
+          'Añade la cebolla en juliana y pocha durante 5 minutos.',
           i: ['1 cebolla'],
           m: 5,
           t: 'pochar',
         ),
         P(
-          'Añade el vino y tapa.',
+          'Añade el vino, tapa y cocina durante 10 minutos.',
           i: ['150 ml de vino'],
           f: 'Bajo',
           m: 10,
@@ -743,7 +754,9 @@ const guionesCarneHuevo = <G>[
             i: ['4 pechugas', '4 lonchas de jamón', '4 lonchas de queso'],
             hc: _manosCarne,
           ),
-          P('Ciérralas con palillos.'),
+          P(
+            'Cierra las pechugas rellenas con palillos para que no se salga el relleno.',
+          ),
         ],
       ),
       F('Cocinar', '22 min', 'Dorar en sartén; horno 180 °C 15 min.', [
@@ -755,7 +768,7 @@ const guionesCarneHuevo = <G>[
           t: 'sellar',
         ),
         P(
-          'Pásalas a la fuente y hornea.',
+          'Pasa las pechugas a la fuente y hornéalas a 180 °C durante 15 minutos.',
           f: 'Horno 180 °C',
           m: 15,
           hc: _pollo,
@@ -783,7 +796,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Sellar', '10 min', 'Carne en tandas a fuego fuerte.', [
         P(
-          'Salpimenta y dora la carne en tandas.',
+          'Salpimenta y dora la carne en tandas durante 8 minutos.',
           i: ['800 g de ternera', '4 cdas. de aceite'],
           f: 'Fuerte',
           m: 8,
@@ -797,27 +810,27 @@ const guionesCarneHuevo = <G>[
         'Sofrito; vino; agua 75 min; patatas 15 min; guisantes 8 min.',
         [
           P(
-            'Pocha la cebolla y la zanahoria picadas.',
+            'Pocha la cebolla y la zanahoria picadas durante 8 minutos.',
             i: ['1 cebolla', '2 zanahorias'],
             f: 'Medio',
             m: 8,
             t: 'pochar',
           ),
           P(
-            'Añade el vino y raspa el fondo; vuelve la carne con el agua.',
+            'Añade el vino y raspa el fondo; vuelve la carne con el agua y guisa durante 1 hora y 15 minutos.',
             i: ['150 ml de vino', '700 ml de agua'],
             f: 'Bajo',
             m: 75,
             t: 'cocer a fuego suave',
           ),
           P(
-            'Añade las patatas cascadas y sal.',
+            'Añade las patatas cascadas y sal, y cuece durante 15 minutos.',
             i: ['2 patatas'],
             m: 15,
             t: 'cascar',
           ),
           P(
-            'Añade los guisantes.',
+            'Añade los guisantes y cuece durante 8 minutos más.',
             i: ['200 g de guisantes'],
             m: 8,
             c: 'la carne está tierna y los guisantes verdes.',
@@ -844,7 +857,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Arroz', '15 min', 'Arroz lavado; agua; 12 min tapado; reposo.', [
         P(
-          'Lava el arroz y cuécelo con el doble de agua y sal, tapado a fuego bajo.',
+          'Lava el arroz y cuécelo con el doble de agua y sal, tapado a fuego bajo durante 12 minutos.',
           i: ['200 g de arroz'],
           f: 'Bajo',
           m: 12,
@@ -853,7 +866,7 @@ const guionesCarneHuevo = <G>[
       ]),
       F('Curry', '20 min', 'Pavo dorado; cebolla; curry 30 s; coco 10 min.', [
         P(
-          'Dora el pavo con sal y sácalo.',
+          'Dora el pavo con sal durante 4 minutos y sácalo.',
           i: ['600 g de pavo', '3 cdas. de aceite'],
           f: 'Fuerte',
           m: 4,
@@ -868,7 +881,7 @@ const guionesCarneHuevo = <G>[
           e: 'El curry quemado amarga.',
         ),
         P(
-          'Añade la leche de coco y el pavo, y cuece suave.',
+          'Añade la leche de coco y el pavo, y cuece suave durante 10 minutos.',
           i: ['400 ml de leche de coco'],
           f: 'Bajo',
           m: 10,
@@ -902,7 +915,7 @@ const guionesCarneHuevo = <G>[
             i: ['4 patatas'],
           ),
           P(
-            'Fríelas a fuego medio.',
+            'Fríe las patatas a fuego medio durante 10 minutos.',
             i: ['500 ml de aceite'],
             f: 'Medio',
             m: 10,
@@ -910,7 +923,7 @@ const guionesCarneHuevo = <G>[
             t: 'confitar',
           ),
           P(
-            'Sube el fuego y termina.',
+            'Sube el fuego y termina de freír las patatas durante 3 minutos.',
             f: 'Fuerte',
             m: 3,
             c: 'doradas y crujientes.',
@@ -925,7 +938,7 @@ const guionesCarneHuevo = <G>[
         'Freír huevos; romper sobre la patata con el jamón.',
         [
           P(
-            'Fríe los huevos en un poco de ese aceite.',
+            'Fríe los huevos en 2 cucharadas de ese aceite durante 1 minuto.',
             i: ['4 huevos'],
             f: 'Fuerte',
             m: 1,
@@ -958,14 +971,14 @@ const guionesCarneHuevo = <G>[
     [
       F('Saltear', '8 min', 'Champiñones con ajo; gambas 1 min.', [
         P(
-          'Saltea los champiñones laminados con el ajo picado.',
+          'Saltea los champiñones laminados con el ajo picado durante 5 minutos.',
           i: ['250 g de champiñones', '1 ajo', '3 cdas. de aceite'],
           f: 'Fuerte',
           m: 5,
           t: 'saltear',
         ),
         P(
-          'Añade las gambas y sal.',
+          'Añade las gambas con sal y saltéalas durante 1 minuto.',
           i: ['200 g de gambas'],
           m: 1,
           c: 'están rosadas.',
@@ -978,7 +991,7 @@ const guionesCarneHuevo = <G>[
         'Huevos batidos a fuego bajo removiendo; sacar jugoso.',
         [
           P(
-            'Baja el fuego, añade los huevos batidos con sal y remueve despacio.',
+            'Baja el fuego, añade los huevos batidos con sal y remueve despacio durante 2 minutos.',
             i: ['6 huevos'],
             f: 'Bajo',
             m: 2,
@@ -1015,7 +1028,7 @@ const guionesCarneHuevo = <G>[
           t: 'sofreír',
         ),
         P(
-          'Añade el tomate y los guisantes y calienta.',
+          'Añade el tomate y los guisantes y calienta durante 8 minutos.',
           i: ['400 g de tomate', '100 g de guisantes'],
           m: 8,
         ),
@@ -1031,7 +1044,7 @@ const guionesCarneHuevo = <G>[
             h: _huevoCrudo,
           ),
           P(
-            'Hornea.',
+            'Hornea las cazuelitas a 200 °C durante 9 minutos, hasta que cuaje la clara.',
             m: 9,
             c: 'la clara está blanca y cuajada y la yema tiembla.',
             hc: 'Saca las cazuelas con guantes de horno.',
@@ -1060,14 +1073,14 @@ const guionesCarneHuevo = <G>[
         'Cebolla y calabacín en dados pochados; escurrir.',
         [
           P(
-            'Pocha la cebolla y el calabacín en dados con sal.',
+            'Pocha la cebolla y el calabacín en dados con sal durante 12 minutos.',
             i: ['2 calabacines', '1 cebolla', '3 cdas. de aceite'],
             f: 'Medio',
             m: 12,
             t: 'pochar',
             c: 'el calabacín está blando y ha perdido el agua.',
           ),
-          P('Escurre el aceite sobrante.'),
+          P('Escurre el aceite sobrante de la verdura pochada.'),
         ],
       ),
       F('Cuajar', '6 min', 'Mezclar con huevo; cuajar 2 min; vuelta; 1 min.', [
@@ -1077,13 +1090,13 @@ const guionesCarneHuevo = <G>[
           h: _huevoCrudo,
         ),
         P(
-          'Cuaja en la sartén caliente con el resto del aceite.',
+          'Cuaja la tortilla en la sartén caliente con el resto del aceite durante 2 minutos.',
           f: 'Medio-alto',
           m: 2,
           t: 'cuajar',
         ),
         P(
-          'Dale la vuelta con el plato y termina.',
+          'Dale la vuelta con el plato y termina durante 1 minuto.',
           m: 1,
           t: 'dar la vuelta',
           hc: 'Hazlo sobre el fregadero y con manga larga.',
@@ -1111,13 +1124,13 @@ const guionesCarneHuevo = <G>[
         'Huevos 10 min desde que hierve; agua fría; pelar.',
         [
           P(
-            'Pon los huevos en agua hirviendo con sal.',
+            'Pon los huevos en agua hirviendo con sal durante 10 minutos.',
             i: ['8 huevos'],
             f: 'Medio',
             m: 10,
             w: 'Más tiempo y la yema se pone verdosa.',
           ),
-          P('Pásalos a agua fría y pélalos.', h: _huevoCrudo),
+          P('Pasa los huevos cocidos a agua fría y pélalos.', h: _huevoCrudo),
         ],
       ),
       F(
@@ -1154,7 +1167,7 @@ const guionesCarneHuevo = <G>[
     [
       F('Espinacas', '6 min', 'Rehogar con ajo hasta que bajen; escurrir.', [
         P(
-          'Rehoga el ajo picado y las espinacas a puñados.',
+          'Rehoga el ajo picado y las espinacas a puñados durante 4 minutos.',
           i: ['300 g de espinacas', '1 ajo', '2 cdas. de aceite'],
           f: 'Medio',
           m: 4,
@@ -1171,9 +1184,14 @@ const guionesCarneHuevo = <G>[
           i: ['6 huevos'],
           h: _huevoCrudo,
         ),
-        P('Cuaja en la sartén caliente.', f: 'Medio-alto', m: 2, t: 'cuajar'),
         P(
-          'Dale la vuelta con el plato y termina.',
+          'Cuaja la tortilla en la sartén caliente durante 2 minutos.',
+          f: 'Medio-alto',
+          m: 2,
+          t: 'cuajar',
+        ),
+        P(
+          'Dale la vuelta con el plato y termina durante 1 minuto.',
           m: 1,
           t: 'dar la vuelta',
           h: _huevoAlDia,
@@ -1203,20 +1221,20 @@ const guionesCarneHuevo = <G>[
         'Verdura en dados pochada por orden; tomate reducido.',
         [
           P(
-            'Pocha la cebolla y el pimiento en dados.',
+            'Pocha la cebolla y el pimiento en dados durante 8 minutos.',
             i: ['1 cebolla', '1 pimiento', '4 cdas. de aceite'],
             f: 'Medio',
             m: 8,
             t: 'pochar',
           ),
           P(
-            'Añade berenjena y calabacín en dados.',
+            'Añade la berenjena y el calabacín en dados y rehógalos durante 8 minutos.',
             i: ['1 berenjena', '1 calabacín'],
             m: 8,
             t: 'picar en dados',
           ),
           P(
-            'Añade el tomate y sal y reduce.',
+            'Añade el tomate y sal y reduce durante 12 minutos.',
             i: ['400 g de tomate'],
             f: 'Bajo',
             m: 12,
@@ -1237,7 +1255,7 @@ const guionesCarneHuevo = <G>[
             h: _huevoCrudo,
           ),
           P(
-            'Hornea.',
+            'Hornea la fuente a 200 °C durante 9 minutos, hasta que cuaje la clara.',
             m: 9,
             c: 'la clara cuajada y la yema brillante.',
             h: _huevoAlDia,
@@ -1268,7 +1286,7 @@ const guionesCarneHuevo = <G>[
             i: ['1 manojo de espárragos'],
           ),
           P(
-            'Saltéalos con sal.',
+            'Saltea los espárragos con sal durante 5 minutos.',
             i: ['3 cdas. de aceite'],
             f: 'Medio-alto',
             m: 5,
@@ -1279,7 +1297,7 @@ const guionesCarneHuevo = <G>[
       ),
       F('Cuajar', '3 min', 'Huevo batido a fuego bajo removiendo.', [
         P(
-          'Baja el fuego, añade los huevos batidos y remueve despacio.',
+          'Baja el fuego, añade los huevos batidos y remueve despacio durante 2 minutos.',
           i: ['6 huevos'],
           f: 'Bajo',
           m: 2,
@@ -1310,14 +1328,14 @@ const guionesCarneHuevo = <G>[
         [
           P('Bate los huevos con sal.', i: ['6 huevos'], h: _huevoCrudo),
           P(
-            'Cuaja la base en la sartén caliente con el aceite.',
+            'Cuaja la base en la sartén caliente con el aceite durante 2 minutos.',
             i: ['2 cdas. de aceite'],
             f: 'Medio',
             m: 2,
             t: 'cuajar',
           ),
           P(
-            'Reparte el atún escurrido y el tomate en una mitad y dobla la tortilla.',
+            'Reparte el atún escurrido y el tomate en una mitad, dobla la tortilla y cuájala durante 1 minuto más.',
             i: ['2 latas de atún', '3 cdas. de tomate frito'],
             m: 1,
             h: _huevoAlDia,
@@ -1347,14 +1365,14 @@ const guionesCarneHuevo = <G>[
         'Cebolla pochada; calabacín y champiñón salteados.',
         [
           P(
-            'Pocha la cebolla en juliana.',
+            'Pocha la cebolla en juliana durante 5 minutos.',
             i: ['1 cebolla', '3 cdas. de aceite'],
             f: 'Medio',
             m: 5,
             t: 'pochar',
           ),
           P(
-            'Añade el calabacín y los champiñones laminados y saltea con sal.',
+            'Añade el calabacín y los champiñones laminados y saltea con sal durante 6 minutos.',
             i: ['1 calabacín', '200 g de champiñones'],
             f: 'Fuerte',
             m: 6,
@@ -1373,7 +1391,7 @@ const guionesCarneHuevo = <G>[
             f: 'Medio-bajo',
           ),
           P(
-            'Casca cada huevo en una taza y deslízalo en el agua.',
+            'Casca cada huevo en una taza, deslízalo en el agua y escalfa durante 3 minutos.',
             i: ['4 huevos'],
             m: 3,
             t: 'escalfar',

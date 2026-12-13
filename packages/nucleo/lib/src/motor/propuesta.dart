@@ -1,5 +1,8 @@
 import 'package:meta/meta.dart';
 
+import '../dominio/comensal.dart';
+import '../dominio/dia.dart';
+import '../dominio/dieta.dart';
 import '../dominio/receta.dart';
 
 /// Razón que explica una propuesta (R5).
@@ -140,29 +143,47 @@ enum Filtro {
   conResto,
 }
 
-/// Plato aparte para el comensal que no encaja en la recomendación común.
+/// Apartado «un plato aparte» para quien no encaja en las ideas
+/// principales: una persona o varias que comparten plato aparte.
 ///
-/// La recomendación común es para toda la familia; si a alguien no le
-/// encaja (por su alergia, su restricción o su dieta), se le propone un
-/// plato propio, seguro para esa persona según lo apuntado, sin obligar
-/// al resto a comer lo mismo ni a esa persona a quedarse sin plato.
+/// Si ninguna de las tres ideas principales vale para un comensal por
+/// su alergia o su decisión estricta, se le dan sus tres opciones con
+/// la misma presentación que las principales. Si un mismo plato vale
+/// para dos comensales excluidos, comparten apartado: no se hacen
+/// platos distintos pudiendo compartir.
 @immutable
 class PlatoAparte {
-  /// Crea el plato aparte.
-  const PlatoAparte({
-    required this.comensalId,
-    required this.nombre,
-    required this.propuesta,
-  });
+  /// Crea el apartado.
+  ///
+  /// Args:
+  ///   comensalesIds: para quiénes es el plato aparte.
+  ///   nombres: sus nombres, en el mismo orden.
+  ///   propuestas: sus opciones (hasta tres), con foto como las demás.
+  PlatoAparte({
+    required List<int> comensalesIds,
+    required List<String> nombres,
+    required List<Propuesta> propuestas,
+  }) : comensalesIds = List.unmodifiable(comensalesIds),
+       nombres = List.unmodifiable(nombres),
+       propuestas = List.unmodifiable(propuestas);
 
-  /// Comensal para quien es el plato aparte.
-  final int comensalId;
+  /// Para quiénes es el plato aparte.
+  final List<int> comensalesIds;
 
-  /// Su nombre, para decirlo en llano.
-  final String nombre;
+  /// Sus nombres.
+  final List<String> nombres;
 
-  /// Plato propuesto solo para esa persona.
-  final Propuesta propuesta;
+  /// Sus opciones, hasta tres.
+  final List<Propuesta> propuestas;
+
+  /// Primer comensal del apartado.
+  int get comensalId => comensalesIds.first;
+
+  /// Nombre del primer comensal.
+  String get nombre => nombres.first;
+
+  /// Primera opción del apartado.
+  Propuesta get propuesta => propuestas.first;
 }
 
 /// Resultado del motor: propuestas y por qué se descartó el resto.
@@ -172,17 +193,25 @@ class ResultadoPropuestas {
   const ResultadoPropuestas({
     required this.propuestas,
     required this.descartes,
-    this.aparte,
+    this.apartes = const [],
+    this.destacadaParaTodosId,
   });
 
-  /// Hasta tres propuestas comunes de grupos distintos.
+  /// Hasta tres propuestas principales de grupos distintos.
   final List<Propuesta> propuestas;
-
-  /// Plato aparte para quien no encaja en la común, si lo hay.
-  final PlatoAparte? aparte;
 
   /// Recetas descartadas por cada filtro (cuenta el primero que aplica).
   final Map<Filtro, int> descartes;
+
+  /// Apartados de plato aparte para quien no encaja en las principales.
+  final List<PlatoAparte> apartes;
+
+  /// Plato principal que gusta y podrían comer todos, si lo hay: va el
+  /// primero y se destaca con borde dorado.
+  final int? destacadaParaTodosId;
+
+  /// Primer apartado, si lo hay.
+  PlatoAparte? get aparte => apartes.firstOrNull;
 
   /// Filtro que más recetas descartó, para explicar un resultado vacío.
   Filtro? get filtroPrincipal => descartes.isEmpty
@@ -190,4 +219,37 @@ class ResultadoPropuestas {
       : (descartes.entries.toList()..sort((a, b) => b.value - a.value))
             .first
             .key;
+}
+
+/// Si un comensal es un caso especial habitual: alergia o decisión
+/// estricta vigente (sin cerdo, vegetariana, vegana, sin gluten…).
+///
+/// Args:
+///   comensal: persona a mirar.
+///   dia: día de la comida.
+///
+/// Returns:
+///   true si su plato puede necesitar ir aparte.
+bool esCasoEspecial(Comensal comensal, Dia dia) =>
+    comensal.tieneAlergias ||
+    comensal.dietas.any(
+      (d) => d.flexibilidad == Flexibilidad.estricta && d.vigenteEn(dia),
+    );
+
+/// Cuántos platos se pueden cocinar a la vez en esta casa.
+///
+/// De manera general, dos (el común y un aparte). Si entre los
+/// comensales habituales hay más de dos casos especiales, el límite
+/// crece para que nadie se quede sin su plato: el común más uno por
+/// cada caso especial.
+///
+/// Args:
+///   habituales: comensales que comen en casa habitualmente.
+///   dia: día de la comida.
+///
+/// Returns:
+///   El límite de platos a la vez, como mínimo dos.
+int limitePlatos(List<Comensal> habituales, Dia dia) {
+  final especiales = habituales.where((c) => esCasoEspecial(c, dia)).length;
+  return especiales > 2 ? especiales + 1 : 2;
 }

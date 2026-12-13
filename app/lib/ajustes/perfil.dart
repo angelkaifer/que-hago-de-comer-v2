@@ -1,6 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nucleo/nucleo.dart';
 
+import '../cocina/asistente.dart'
+    show
+        claveHoraCena,
+        claveHoraComida,
+        horaCenaPorDefecto,
+        horaComidaPorDefecto;
 import '../datos/proveedores.dart';
 import 'tu_cocina.dart';
 
@@ -12,6 +18,46 @@ const clavePerfilHorno = 'perfil_horno';
 const clavePerfilTiempoSemana = 'perfil_tiempo_semana';
 const clavePerfilTiempoFinde = 'perfil_tiempo_finde';
 const clavePerfilPresupuesto = 'perfil_presupuesto';
+
+/// Nombre visible del presupuesto, en llano: «presupuesto de la compra»
+/// sonaba a contabilidad y no se entendía qué hacía.
+const tituloGastoComida = 'Gasto en comida';
+
+/// Qué hace el gasto en comida, explicado sin rodeos.
+const explicacionGastoComida =
+    'No es un límite ni tienes que decir cuánto gastas. Solo le dice a '
+    'la app si prefieres ideas de platos más baratas o si puede proponer '
+    'también ingredientes más caros. Es opcional: si no tocas nada, se '
+    'queda en Normal.';
+
+/// Hora guardada como `HH:MM`, o la habitual si falta o no se entiende.
+///
+/// Args:
+///   texto: valor guardado, o null.
+///   porDefecto: hora habitual de ese momento.
+///
+/// Returns:
+///   Hora y minuto.
+(int, int) horaDesdeTexto(String? texto, (int, int) porDefecto) {
+  final partes = (texto ?? '').split(':');
+  if (partes.length != 2) return porDefecto;
+  final hora = int.tryParse(partes[0]);
+  final minuto = int.tryParse(partes[1]);
+  if (hora == null || minuto == null) return porDefecto;
+  if (hora < 0 || hora > 23 || minuto < 0 || minuto > 59) return porDefecto;
+  return (hora, minuto);
+}
+
+/// Hora como `HH:MM` para guardar y para enseñar.
+///
+/// Args:
+///   hora: hora y minuto.
+///
+/// Returns:
+///   El texto, p. ej. `14:00`.
+String textoHora((int, int) hora) =>
+    '${hora.$1.toString().padLeft(2, '0')}:'
+    '${hora.$2.toString().padLeft(2, '0')}';
 
 /// Clave del perfil ya hecho o saltado (`1` sí): no se insiste al arrancar.
 const clavePerfilHecho = 'perfil_hecho';
@@ -79,6 +125,8 @@ class PerfilCocinero {
     this.horno = true,
     this.tiempoSemana = 40,
     this.tiempoFinde = 60,
+    this.horaComida = horaComidaPorDefecto,
+    this.horaCena = horaCenaPorDefecto,
     this.presupuesto = Presupuesto.normal,
   });
 
@@ -99,6 +147,12 @@ class PerfilCocinero {
 
   /// Minutos habituales el fin de semana; 0 es sin límite.
   final int tiempoFinde;
+
+  /// Hora a la que se suele comer (hora y minuto).
+  final (int, int) horaComida;
+
+  /// Hora a la que se suele cenar (hora y minuto).
+  final (int, int) horaCena;
 
   /// Presupuesto orientativo de la compra.
   final Presupuesto presupuesto;
@@ -125,6 +179,8 @@ class PerfilCocinero {
     bool? horno,
     int? tiempoSemana,
     int? tiempoFinde,
+    (int, int)? horaComida,
+    (int, int)? horaCena,
     Presupuesto? presupuesto,
   }) => PerfilCocinero(
     nombre: nombre ?? this.nombre,
@@ -133,6 +189,8 @@ class PerfilCocinero {
     horno: horno ?? this.horno,
     tiempoSemana: tiempoSemana ?? this.tiempoSemana,
     tiempoFinde: tiempoFinde ?? this.tiempoFinde,
+    horaComida: horaComida ?? this.horaComida,
+    horaCena: horaCena ?? this.horaCena,
     presupuesto: presupuesto ?? this.presupuesto,
   );
 }
@@ -142,7 +200,7 @@ class PerfilControlador extends AsyncNotifier<PerfilCocinero> {
   @override
   Future<PerfilCocinero> build() async {
     final ajustes = ref.read(repositorioAjustesProvider);
-    // Fuegos y horno se precargan de «Tu cocina» si el perfil aún no los
+    // Fuegos y horno se precargan de «Tu cocina y tus horarios» si el perfil aún no los
     // fijó: una sola verdad visible en Ajustes.
     final cocina = leerCocina(await ajustes.leer(claveCocina));
     int minutos(String? valor, int porDefecto) =>
@@ -161,13 +219,23 @@ class PerfilControlador extends AsyncNotifier<PerfilCocinero> {
       },
       tiempoSemana: minutos(await ajustes.leer(clavePerfilTiempoSemana), 40),
       tiempoFinde: minutos(await ajustes.leer(clavePerfilTiempoFinde), 60),
+      // Las horas viven en las claves que ya lee el asistente para saber
+      // a qué hora se come y se cena: una sola verdad.
+      horaComida: horaDesdeTexto(
+        await ajustes.leer(claveHoraComida),
+        horaComidaPorDefecto,
+      ),
+      horaCena: horaDesdeTexto(
+        await ajustes.leer(claveHoraCena),
+        horaCenaPorDefecto,
+      ),
       presupuesto: Presupuesto.desde(
         await ajustes.leer(clavePerfilPresupuesto),
       ),
     );
   }
 
-  /// Guarda el perfil entero y sincroniza fuegos y horno con «Tu cocina»,
+  /// Guarda el perfil entero y sincroniza fuegos y horno con «Tu cocina y tus horarios»,
   /// que es lo que usa el asistente para repartir los pasos.
   ///
   /// Args:
@@ -180,6 +248,8 @@ class PerfilControlador extends AsyncNotifier<PerfilCocinero> {
     await ajustes.escribir(clavePerfilHorno, perfil.horno ? '1' : '0');
     await ajustes.escribir(clavePerfilTiempoSemana, '${perfil.tiempoSemana}');
     await ajustes.escribir(clavePerfilTiempoFinde, '${perfil.tiempoFinde}');
+    await ajustes.escribir(claveHoraComida, textoHora(perfil.horaComida));
+    await ajustes.escribir(claveHoraCena, textoHora(perfil.horaCena));
     await ajustes.escribir(clavePerfilPresupuesto, perfil.presupuesto.clave);
     await ajustes.escribir(clavePerfilHecho, '1');
     await ref.read(cocinaProvider.notifier).fijar(cocinaDesdePerfil(perfil));

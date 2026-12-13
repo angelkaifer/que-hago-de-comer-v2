@@ -72,7 +72,7 @@ void main() {
     await asentar(tester);
   }
 
-  testWidgets('1+2+7: bienvenida, nombre opcional y módulos presentados', (
+  testWidgets('1+2+7: bienvenida, nombre obligatorio y módulos presentados', (
     tester,
   ) async {
     await abrir(tester, hoy, bienvenidaHecha: false);
@@ -84,16 +84,20 @@ void main() {
     expect(find.text('Saltar por ahora'), findsOneWidget);
     await tocar(tester, find.text('Crear mi perfil'));
 
-    // 2. Sin nombre escrito, Siguiente avanza igual.
+    // 2. Sin nombre no se sigue: aviso y el cuadro remarcado.
     expect(find.text('¿Quién cocina en casa?'), findsOneWidget);
+    await tocar(tester, find.text('Siguiente'));
+    expect(find.text('Nombre es un campo obligatorio'), findsOneWidget);
+    expect(find.text('¿Quién cocina en casa?'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Angel');
     await tocar(tester, find.text('Siguiente'));
     expect(find.text('¿Quién más come en casa?'), findsOneWidget);
     await tocar(tester, find.text('Siguiente'));
-    // Sin nadie apuntado no hay confirmación de alergias que pedir.
     expect(find.text('Alergias: esto es seguridad'), findsOneWidget);
     await tocar(tester, find.text('Siguiente'));
+    await tocar(tester, find.text('Ninguna'));
     await tocar(tester, find.text('Siguiente'));
-    expect(find.text('Tu cocina'), findsWidgets);
+    expect(find.text('Tu cocina y tus horarios'), findsWidgets);
     await tocar(tester, find.text('Siguiente'));
 
     // 7. Restos y Despensa presentados con ejemplos, sin culpa si no.
@@ -352,7 +356,7 @@ void main() {
     expect(id, greaterThan(0));
   });
 
-  testWidgets('25: «Noche en la cocina» y Automático por hora, persistente', (
+  testWidgets('25: Oscuro, Claro y Automático por hora, persistente', (
     tester,
   ) async {
     // La regla de horas, en llano: oscuro 20:00–07:00.
@@ -370,8 +374,9 @@ void main() {
         tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode!;
     await tester.tap(find.byTooltip('Ajustes'));
     await tester.pumpAndSettle();
-    expect(find.text('Noche en la cocina'), findsOneWidget);
-    expect(find.text('Clara y directa'), findsOneWidget);
+    expect(find.text('Oscuro'), findsOneWidget);
+    expect(find.text('Claro'), findsOneWidget);
+    expect(find.text('Noche en la cocina'), findsNothing);
     await buscar(tester, find.text('Automático'));
     expect(find.textContaining('de 20:00 a 07:00'), findsOneWidget);
     await tocar(tester, find.text('Automático'));

@@ -111,7 +111,10 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
   /// Temporizador que se muestra en grande (al ponerlo o al acabar) hasta
   /// que se toca la pantalla, y lo que dice el paso sobre cuándo está listo.
   ({int id, String? listoCuando})? _destacado;
-  final Set<String> _notas = {};
+
+  /// Cambios anotados al terminar, por plato: con dos platos, cada uno
+  /// tiene los suyos.
+  final Map<int, Set<String>> _notas = {};
 
   /// Fotos propias por paso («receta:índice» → referencia), ya leídas.
   final Map<String, String?> _fotosPropias = {};
@@ -240,8 +243,15 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     });
     final combinado = _combinado(receta);
     final lista = <(PasoVisible, TareaPlan?, int)>[];
-    if (combinado == null || otra == null) {
+    if (otra == null) {
       lista.addAll([for (final (p, t) in _pasosDe(receta, plan)) (p, t, 0)]);
+    } else if (combinado == null) {
+      // Sin plan común (algún plato sin guion o nivel recordatorio) los
+      // dos platos se cocinan igual: primero los pasos de uno y después
+      // los del otro, con el turno bien claro en pantalla. Antes el
+      // segundo plato desaparecía de los pasos.
+      lista.addAll([for (final (p, t) in _pasosDe(receta, plan)) (p, t, 0)]);
+      lista.addAll([for (final (p, t) in _pasosDe(otra, null)) (p, t, 1)]);
     } else {
       final uno = _pasosDe(receta, combinado.planes[0]);
       final dos = _pasosDe(otra, combinado.planes[1]);
@@ -291,7 +301,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
 
   /// Plan de un plato con las horas del plan común.
   PlanCocina? _planDe(int plato, Receta receta) =>
-      _combinado(receta)?.planes[plato] ?? _plan(receta);
+      _combinado(receta)?.planes[plato] ?? (plato == 0 ? _plan(receta) : null);
 
   /// Nombre corto del plato para los relojes y la voz; vacío con un plato.
   String _prefijo(int plato, Receta receta) =>
@@ -373,17 +383,21 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
         if (mounted && si) setState(() => _recordando = true);
       }),
     );
-    unawaited(
-      ref
-          .read(queTalProvider.notifier)
-          .programar(
-            receta,
-            previstas: racionesDeMas(
-              widget.datos.raciones,
-              ref.read(presentesProvider).length,
+    // El «¿qué tal?» se programa para cada plato cocinado, también el
+    // segundo: gustos y restos de los dos.
+    for (final r in [receta, ?_otra]) {
+      unawaited(
+        ref
+            .read(queTalProvider.notifier)
+            .programar(
+              r,
+              previstas: racionesDeMas(
+                widget.datos.raciones,
+                ref.read(presentesProvider).length,
+              ),
             ),
-          ),
-    );
+      );
+    }
     for (final r in [receta, ?_otra]) {
       unawaited(
         ref
@@ -779,6 +793,16 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     final siguiente = ultimo
         ? null
         : _prefijo(pasos[indice + 1].$3, receta) + pasos[indice + 1].$1.texto;
+    // Turno de cada plato: en qué paso va cada uno y si el siguiente
+    // paso cambia de plato, para que nunca haya duda de qué toca.
+    final pasosDelPlato = pasos.where((p) => p.$3 == plato).length;
+    final pasoEnPlato = pasos
+        .take(indice + 1)
+        .where((p) => p.$3 == plato)
+        .length;
+    final cambiaDePlato =
+        !ultimo && _otra != null && pasos[indice + 1].$3 != plato;
+    final colorPlato = plato == 0 ? c.aviso : c.positivo;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -787,10 +811,18 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
             for (var i = 0; i < total; i++)
               Expanded(
                 child: Container(
-                  height: 5,
+                  height: i == indice ? 9 : 5,
                   margin: EdgeInsets.only(right: i < total - 1 ? 6 : 0),
                   decoration: BoxDecoration(
-                    color: i <= indice ? c.acento : c.borde,
+                    // Cada tramo lleva el color de su plato: se ve de un
+                    // vistazo cuánto queda de cada uno.
+                    color: i <= indice
+                        ? (_otra == null
+                              ? c.acento
+                              : pasos[i].$3 == 0
+                              ? c.aviso
+                              : c.positivo)
+                        : c.borde,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -805,6 +837,63 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
             letterSpacing: 0.6,
           ),
         ),
+        if (_otra != null) ...[
+          const SizedBox(height: 8),
+          // Turno bien claro: qué plato toca ahora, con su color y en
+          // qué paso va ese plato. El otro espera su turno.
+          Semantics(
+            liveRegion: true,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colorPlato.withValues(alpha: 0.16),
+                border: Border.all(color: colorPlato, width: 2),
+                borderRadius: BorderRadius.circular(c.radio),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 16,
+                      backgroundColor: colorPlato,
+                      child: Text(
+                        '${plato + 1}',
+                        style: tema.textTheme.titleMedium?.copyWith(
+                          color: c.fondo,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Ahora toca: ${suya.titulo}',
+                            style: tema.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            'Paso $pasoEnPlato de $pasosDelPlato de este '
+                            'plato · el otro plato espera su turno',
+                            style: tema.textTheme.bodySmall?.copyWith(
+                              color: c.textoSecundario,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
         if (relojes.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 8),
@@ -814,11 +903,20 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
               children: [
                 for (final t in relojes)
                   InputChip(
-                    avatar: Icon(
-                      t.cumplido
-                          ? Icons.notifications_active_outlined
-                          : (t.enMarcha ? Icons.timer_outlined : Icons.pause),
-                      size: 16,
+                    avatar: CircleAvatar(
+                      radius: 9,
+                      backgroundColor: _otra == null
+                          ? c.acento
+                          : t.id >= 5000
+                          ? c.positivo
+                          : c.aviso,
+                      child: Icon(
+                        t.cumplido
+                            ? Icons.notifications_active_outlined
+                            : (t.enMarcha ? Icons.timer_outlined : Icons.pause),
+                        size: 12,
+                        color: c.fondo,
+                      ),
                     ),
                     label: Text(
                       t.cumplido
@@ -872,17 +970,6 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                       ],
                     ),
                   ),
-                if (_otra != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Text(
-                      suya.titulo.toUpperCase(),
-                      style: tema.textTheme.labelLarge?.copyWith(
-                        color: plato == 0 ? c.aviso : c.positivo,
-                        letterSpacing: 0.6,
-                      ),
-                    ),
-                  ),
                 if (paso.fase case final f?)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 6),
@@ -897,7 +984,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                 // no, la del banco de acciones que encaje con la acción
                 // y el ingrediente; si ninguna encaja, sin foto.
                 FutureBuilder<String?>(
-                  future: _fotoPropia(suya.id, indice),
+                  future: _fotoPropia(suya.id, pasoEnPlato - 1),
                   builder: (context, snap) {
                     final propia = snap.data;
                     if (propia != null) {
@@ -918,7 +1005,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
-                  onPressed: () => _ponerFotoPropia(suya.id, indice),
+                  onPressed: () => _ponerFotoPropia(suya.id, pasoEnPlato - 1),
                   icon: const Icon(Icons.add_a_photo_outlined),
                   label: Text(textos.miFotoPaso),
                 ),
@@ -997,7 +1084,9 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                       child: Text(
                         relojAqui?.cumplido ?? false
                             ? textos.tiempoCumplido(indice + 1)
-                            : reloj(mostrado),
+                            : _otra == null
+                            ? reloj(mostrado)
+                            : '${suya.titulo}: ${reloj(mostrado)}',
                         style:
                             (relojAqui?.cumplido ?? false
                                     ? tema.textTheme.titleLarge
@@ -1031,7 +1120,11 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(
-              textos.despues(_primeraFrase(siguiente)),
+              cambiaDePlato
+                  ? 'Después cambias de plato, a '
+                        '${_recetaDe(pasos[indice + 1].$3, receta).titulo}: '
+                        '${_primeraFrase(pasos[indice + 1].$1.texto)}'
+                  : textos.despues(_primeraFrase(siguiente)),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: tema.textTheme.bodyMedium?.copyWith(
@@ -1134,7 +1227,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
 
   /// Añade a la nota de la casa un cambio rápido, con la fecha.
   Future<void> _anotar(Receta receta, String nota) async {
-    setState(() => _notas.add(nota));
+    setState(() => (_notas[receta.id] ??= {}).add(nota));
     final dia = Dia.de(ref.read(relojProvider).ahora());
     final linea = '${dia.dia}/${dia.mes}: $nota';
     final actual = (await ref.read(repositorioRecetasProvider).porId(receta.id))
@@ -1201,46 +1294,61 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
               ),
               const SizedBox(height: 6),
               Text(
-                '${receta.titulo} · ${textos.minutos(receta.minutos)}',
+                [receta.titulo, if (_otra case final o?) o.titulo].join(' y '),
                 style: tema.textTheme.bodyLarge?.copyWith(
                   color: c.textoSecundario,
                 ),
               ),
-              const SizedBox(height: 20),
-              CuestionarioFinal(receta: receta),
-              Text(textos.comoHaSalido, style: tema.textTheme.titleMedium),
               const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final nota in _rapidas(textos))
-                    FilterChip(
-                      label: Text(nota),
-                      selected: _notas.contains(nota),
-                      onSelected: _notas.contains(nota)
-                          ? null
-                          : (_) => _anotar(receta, nota),
-                    ),
-                  ActionChip(
-                    avatar: const Icon(Icons.edit_outlined, size: 18),
-                    label: Text(textos.notaOtro),
-                    onPressed: () => _anotarOtro(receta),
-                  ),
-                ],
-              ),
-              for (final nota in _notas.where(
-                (n) => !_rapidas(textos).contains(n),
-              ))
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(
-                    textos.anotadoEnNota(nota),
-                    style: tema.textTheme.bodyMedium?.copyWith(
-                      color: c.positivo,
-                    ),
-                  ),
+              // Al terminar se pregunta cuánta comida se ha hecho, la
+              // dificultad y qué cambiar la próxima vez, por plato. Si
+              // ha gustado no se pregunta ahora: primero a comer; eso
+              // lo pregunta el «¿qué tal?» una hora después.
+              Text(
+                'Si ha gustado te lo preguntamos cuando hayáis comido.',
+                style: tema.textTheme.bodyMedium?.copyWith(
+                  color: c.textoSecundario,
                 ),
+              ),
+              // Un bloque por plato cocinado, con su cuestionario y sus
+              // cambios: con dos platos, dos bloques bien separados.
+              for (final plato in [receta, ?_otra]) ...[
+                const SizedBox(height: 20),
+                CuestionarioFinal(receta: plato, conTitulo: _otra != null),
+                Text(textos.comoHaSalido, style: tema.textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final nota in _rapidas(textos))
+                      FilterChip(
+                        label: Text(nota),
+                        selected: _notas[plato.id]?.contains(nota) ?? false,
+                        onSelected: _notas[plato.id]?.contains(nota) ?? false
+                            ? null
+                            : (_) => _anotar(plato, nota),
+                      ),
+                    ActionChip(
+                      avatar: const Icon(Icons.edit_outlined, size: 18),
+                      label: Text(textos.notaOtro),
+                      onPressed: () => _anotarOtro(plato),
+                    ),
+                  ],
+                ),
+                for (final nota in (_notas[plato.id] ?? const <String>{}).where(
+                  (n) => !_rapidas(textos).contains(n),
+                ))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(
+                      textos.anotadoEnNota(nota),
+                      style: tema.textTheme.bodyMedium?.copyWith(
+                        color: c.positivo,
+                      ),
+                    ),
+                  ),
+              ],
             ],
           ),
         ),

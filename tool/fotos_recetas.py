@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Descarga las fotos fijadas de las 402 recetas de la semilla.
+"""Descarga las fotos fijadas de las 403 recetas de la semilla.
 
 Cada receta tiene su foto concreta en ``tool/recetas_fijadas.json``:
 elegida a ojo (el plato que se ve es el de la receta, acorde a sus
@@ -13,10 +13,10 @@ Guarda:
 - ``app/assets/recetas/<clave>.webp`` (800 px, calidad 75),
 - ``app/assets/recetas/creditos.json`` (autor, licencia, fuente y URL
   de la licencia de cada foto; la ficha enseña el crédito),
-- ``packages/datos/lib/src/semilla/fotos.dart`` con las 402 claves en
+- ``packages/datos/lib/src/semilla/fotos.dart`` con las 403 claves en
   ``clavesConFoto`` y la extensión ``.webp``.
 
-Los JPG antiguos se borran al final, cuando las 402 WebP están en su
+Los JPG antiguos se borran al final, cuando las 403 WebP están en su
 sitio, para que la app nunca apunte a un fichero que no existe. La
 recompresión a WebP necesita Pillow; sin él el script para sin tocar
 nada.
@@ -48,7 +48,7 @@ DESTINO = RAIZ / "app/assets/recetas"
 FIJADAS = RAIZ / "tool/recetas_fijadas.json"
 FOTOS_DART = RAIZ / "packages/datos/lib/src/semilla/fotos.dart"
 ANCHO = 800
-TOTAL = 402
+TOTAL = 403
 LICENCIAS = re.compile(r"^(cc0|public domain|pd|cc by(-sa)? [0-9.]+)", re.I)
 AGENTE = os.environ.get("FOTOS_USER_AGENT") or (
     "que-hago-de-comer/0.1 (https://github.com/angelkaifer/que-hago-de-comer-v2)"
@@ -97,7 +97,7 @@ def bajar(clave: str, datos: dict, destino: Path) -> tuple[str, int]:
 
 
 def escribir_creditos(fijadas: dict, destino: Path) -> None:
-    """Escribe ``creditos.json`` con las 402 fotos.
+    """Escribe ``creditos.json`` con las 403 fotos.
 
     Args:
         fijadas: entradas de ``recetas_fijadas.json``.
@@ -121,7 +121,7 @@ def escribir_creditos(fijadas: dict, destino: Path) -> None:
 
 
 def escribir_fotos_dart(fijadas: dict) -> None:
-    """Regenera ``clavesConFoto`` con las 402 claves y extensión WebP.
+    """Regenera ``clavesConFoto`` con las 403 claves y extensión WebP.
 
     Args:
         fijadas: entradas de ``recetas_fijadas.json``.

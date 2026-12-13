@@ -32,9 +32,12 @@ void main() {
 
   testWidgets('las propuestas explican lo descartado', (tester) async {
     await abrir(tester, hoy, comensales: familia);
+    await buscar(tester, find.text('Dame tres ideas'));
     await tocar(tester, find.text('Dame tres ideas'));
-    await tocar(tester, find.textContaining('platos descartados'));
-    expect(find.text('Llevan un alérgeno de alguien'), findsOneWidget);
+    // Las tres ideas de hoy las puede comer Lucía (gluten): no hace
+    // falta plato aparte y cada tarjeta ofrece cocinarla.
+    expect(find.text('Hacemos esta'), findsWidgets);
+    expect(find.textContaining('un plato aparte'), findsNothing);
   });
 
   testWidgets('el recetario filtra por tiempo y momento', (tester) async {

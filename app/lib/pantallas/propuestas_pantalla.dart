@@ -9,6 +9,8 @@ import '../comun/textos_dominio.dart';
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../hoy/apunte.dart';
+import '../hoy/dietas_guardadas.dart';
+import '../hoy/eleccion.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
 import '../recetas/fotos.dart';
@@ -36,6 +38,8 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
   bool _primerasIdeas = false;
   final Set<int> _apartadas = {};
   final Set<int> _respondidas = {};
+  List<DietaPropia> _dietasPropias = const [];
+  Map<int, PatronAlimentario> _patrones = const {};
 
   @override
   void initState() {
@@ -68,6 +72,12 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
           yaMostradas: _mostradas,
           nivelCocinero: ref.read(quienCocinaProvider)?.nivelCocina,
           sorprendeme: _sorprendeme,
+          dietasPropias: _dietasPropias = await ref.read(
+            dietasPropiasProvider.future,
+          ),
+          patronesPorComensal: _patrones = await ref.read(
+            dietaPorComensalProvider.future,
+          ),
         );
   }
 
@@ -99,24 +109,98 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
     if (mounted) setState(() => _respondidas.add(baseId));
   }
 
-  Future<void> _elegir(Receta receta, {int? aparteId}) async {
+  /// Elige una idea principal y la añade a la elección.
+  ///
+  /// Si deja a alguien fuera, avisa por nombre y recuerda añadir su
+  /// plato aparte; el apunte en el historial es solo de quienes pueden
+  /// comerla. Con apartes ya en la elección no se sale de la pantalla:
+  /// se cocina desde la elección, sabiendo cuál es cada plato.
+  Future<void> _elegir(Receta receta) async {
     final dia = Dia.de(ref.read(relojProvider).ahora());
-    // Con plato aparte, la común es para el resto: no se apunta como
-    // comida de quien tiene su plato propio.
-    final presentes = aparteId == null
-        ? _presentes
-        : _presentes.where((id) => id != aparteId).toSet();
+    final presentes = [
+      for (final c in _comensales)
+        if (_presentes.contains(c.id)) c,
+    ];
+    final dietasPropias = await ref.read(dietasPropiasProvider.future);
+    final patrones = await ref.read(dietaPorComensalProvider.future);
+    if (!mounted) return;
+    final confirmacion = await confirmarApunte(
+      context,
+      receta: receta,
+      presentes: presentes,
+      dia: dia,
+      dietasPropias: dietasPropias,
+      patronesPorComensal: patrones,
+    );
+    if (confirmacion == null || !mounted) return;
     try {
-      final previa = await ref
-          .read(registrarComidaProvider)
-          .call(
+      Comida? previa;
+      if (confirmacion.pueden.isNotEmpty) {
+        previa = await ref
+            .read(registrarComidaProvider)
+            .call(
+              dia: dia,
+              momento: _momento,
+              recetaId: receta.id,
+              presentes: confirmacion.pueden,
+            );
+        ref.invalidate(historialProvider);
+      }
+      final limite = limitePlatos(
+        _comensales.where((c) => c.activo).toList(),
+        dia,
+      );
+      final posicion = await ref
+          .read(eleccionProvider.notifier)
+          .anadir(
             dia: dia,
             momento: _momento,
-            recetaId: receta.id,
-            presentes: presentes,
+            limite: limite,
+            plato: PlatoElegido(
+              recetaId: receta.id,
+              titulo: receta.titulo,
+              paraIds: confirmacion.pueden.isEmpty
+                  ? [for (final c in presentes) c.id]
+                  : confirmacion.pueden.toList(),
+              paraNombres: [
+                for (final c in presentes)
+                  if (confirmacion.pueden.isEmpty ||
+                      confirmacion.pueden.contains(c.id))
+                    c.nombre,
+              ],
+              especial: confirmacion.pueden.isEmpty,
+            ),
           );
-      ref.invalidate(historialProvider);
       if (!mounted) return;
+      final eleccion = ref.read(eleccionProvider).value;
+      final hayApartes = eleccion?.especiales.isNotEmpty ?? false;
+      if (posicion == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Ya hay $limite platos en la elección, el límite de esta '
+              'casa.',
+            ),
+          ),
+        );
+        return;
+      }
+      if (confirmacion.anadirOtro || hayApartes) {
+        setState(() {});
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                confirmacion.anadirOtro
+                    ? 'Apuntado. Añade ahora el plato aparte de quien no '
+                          'podía comerlo, aquí abajo.'
+                    : 'Guardado en la elección con sus platos apartes.',
+              ),
+            ),
+          );
+        return;
+      }
       context.pushReplacement(
         '/receta/${receta.id}',
         extra: Apunte(dia: dia, momento: _momento, previa: previa),
@@ -126,6 +210,45 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(e.mensaje)));
     }
+  }
+
+  /// Añade un plato aparte a la elección como segundo o tercer plato.
+  Future<void> _anadirAparte(PlatoAparte aparte, Receta receta) async {
+    final dia = Dia.de(ref.read(relojProvider).ahora());
+    final limite = limitePlatos(
+      _comensales.where((c) => c.activo).toList(),
+      dia,
+    );
+    final posicion = await ref
+        .read(eleccionProvider.notifier)
+        .anadir(
+          dia: dia,
+          momento: _momento,
+          limite: limite,
+          plato: PlatoElegido(
+            recetaId: receta.id,
+            titulo: receta.titulo,
+            paraIds: aparte.comensalesIds,
+            paraNombres: aparte.nombres,
+            especial: true,
+          ),
+        );
+    if (!mounted) return;
+    setState(() {});
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            posicion == null
+                ? 'Ya hay $limite platos en la elección, el límite de '
+                      'esta casa.'
+                : 'Guardado como ${ordinalPlato(posicion)} plato de la '
+                      'elección, el aparte de '
+                      '${aparte.nombres.join(' y ')}.',
+          ),
+        ),
+      );
   }
 
   @override
@@ -220,24 +343,73 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                 if (!_apartadas.contains(p.receta.id))
                   _Tarjeta(
                     propuesta: p,
+                    destacadaParaTodos:
+                        resultado.destacadaParaTodosId == p.receta.id,
+                    avisoNoPueden: () {
+                      final fuera = quienesNoPuedenComer(
+                        p.receta,
+                        [
+                          for (final c in _comensales)
+                            if (_presentes.contains(c.id)) c,
+                        ],
+                        Dia.de(ref.read(relojProvider).ahora()),
+                        dietasPropias: _dietasPropias,
+                        patronesPorComensal: _patrones,
+                      );
+                      return fuera.isEmpty
+                          ? null
+                          : 'Ojo: ${fuera.map((f) => f.$1.nombre).join(' y ')} '
+                                'no podría comerlo; haría falta su plato '
+                                'aparte.';
+                    }(),
                     preguntar: [
                       for (final b in p.preguntar)
                         if (!_respondidas.contains(b)) b,
                     ],
-                    alElegir: () => _elegir(
-                      p.receta,
-                      aparteId: resultado.aparte?.comensalId,
-                    ),
+                    alElegir: () => _elegir(p.receta),
                     alVer: () => context.push('/receta/${p.receta.id}'),
                     alHoyNo: () => _hoyNo(p.receta),
                     alResponder: _responder,
                   ),
-              if (resultado.aparte case final aparte?)
-                _TarjetaAparte(
-                  aparte: aparte,
-                  alVer: () =>
-                      context.push('/receta/${aparte.propuesta.receta.id}'),
+              // Apartado grande por cada grupo que no encaja en ninguna
+              // de las tres ideas: sus tres opciones, con fotos igual
+              // que las principales, para que nadie quede olvidado.
+              for (final aparte in resultado.apartes) ...[
+                const SizedBox(height: 8),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Para ${unirLista(aparte.nombres, textos.y)}, '
+                    'un plato aparte',
+                    style: tema.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
+                const SizedBox(height: 4),
+                Text(
+                  'Ninguna de las tres ideas de arriba vale para '
+                  '${unirLista(aparte.nombres, textos.y)} por su alergia '
+                  'o su decisión. Estas sí:',
+                  style: tema.textTheme.bodyMedium?.copyWith(
+                    color: tema.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                for (final p in aparte.propuestas)
+                  if (!_apartadas.contains(p.receta.id))
+                    _Tarjeta(
+                      propuesta: p,
+                      textoElegir: 'Añadir a la elección',
+                      preguntar: const [],
+                      alElegir: () => _anadirAparte(aparte, p.receta),
+                      alVer: () => context.push('/receta/${p.receta.id}'),
+                      alHoyNo: () => _hoyNo(p.receta),
+                      alResponder: _responder,
+                    ),
+              ],
+              const TarjetaEleccion(),
+              const SizedBox(height: 16),
               const SizedBox(height: 8),
               if (resultado.propuestas.isNotEmpty)
                 Row(
@@ -291,6 +463,9 @@ class _Tarjeta extends ConsumerWidget {
     required this.alVer,
     required this.alHoyNo,
     required this.alResponder,
+    this.destacadaParaTodos = false,
+    this.textoElegir,
+    this.avisoNoPueden,
   });
 
   final Propuesta propuesta;
@@ -299,6 +474,15 @@ class _Tarjeta extends ConsumerWidget {
   final VoidCallback alVer;
   final VoidCallback alHoyNo;
   final Future<void> Function(int baseId, {required bool hay}) alResponder;
+
+  /// Gusta y podrían comerlo todos: borde dorado y su motivo.
+  final bool destacadaParaTodos;
+
+  /// Texto del botón de elegir, si no es «Hacemos esta».
+  final String? textoElegir;
+
+  /// Aviso de quién no podría comerlo, si deja a alguien fuera.
+  final String? avisoNoPueden;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -319,6 +503,12 @@ class _Tarjeta extends ConsumerWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       clipBehavior: Clip.antiAlias,
+      shape: destacadaParaTodos
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: const BorderSide(color: Color(0xFFD4A017), width: 3),
+            )
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -369,13 +559,30 @@ class _Tarjeta extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (avisoNoPueden case final aviso?) ...[
+                  Text(
+                    aviso,
+                    style: TextStyle(
+                      color: tema.colorScheme.error,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                if (destacadaParaTodos) ...[
+                  const Text(
+                    '⭐ ¡Les gusta y podrían comerlo todos!',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   children: [
                     FilledButton(
                       onPressed: alElegir,
-                      child: Text(textos.hacemosEsta),
+                      child: Text(textoElegir ?? textos.hacemosEsta),
                     ),
                     OutlinedButton(
                       onPressed: alVer,
@@ -459,57 +666,6 @@ class _Descartes extends StatelessWidget {
             trailing: Text('$n'),
           ),
       ],
-    );
-  }
-}
-
-/// Plato aparte para quien no encaja en la recomendación común.
-class _TarjetaAparte extends ConsumerWidget {
-  const _TarjetaAparte({required this.aparte, required this.alVer});
-
-  final PlatoAparte aparte;
-  final VoidCallback alVer;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final textos = Textos.of(context);
-    final tema = Theme.of(context);
-    final receta = aparte.propuesta.receta;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              textos.aparteTitulo(aparte.nombre),
-              style: tema.textTheme.titleMedium,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              textos.aparteDetalle(aparte.nombre),
-              style: tema.textTheme.bodySmall,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '${receta.titulo} · ${textos.minutos(receta.minutos)}',
-              style: tema.textTheme.titleSmall,
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              children: [
-                FilledButton.tonal(
-                  onPressed: alVer,
-                  child: Text(textos.aparteCocinar),
-                ),
-                OutlinedButton(onPressed: alVer, child: Text(textos.verReceta)),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

@@ -226,58 +226,83 @@ const vigenciaQueTal = Duration(hours: 24);
 /// la tarjeta pregunta si sobraron con esa cantidad ya marcada.
 typedef QueTal = ({int recetaId, DateTime desde, int previstas});
 
-/// «¿Qué tal?» pendiente: aparece en Hoy pasada [esperaQueTal] desde que se
-/// cocinó y hasta [vigenciaQueTal] después; nunca antes de probarlo.
-class QueTalControlador extends AsyncNotifier<QueTal?> {
+/// «¿Qué tal?» pendientes: aparecen en Hoy pasada [esperaQueTal] desde
+/// que se cocinó y hasta [vigenciaQueTal] después; nunca antes de
+/// probarlo. Es una cola: si se cocinan dos platos, se pregunta por los
+/// dos, uno tras otro, y ninguno pisa al otro.
+class QueTalControlador extends AsyncNotifier<List<QueTal>> {
   @override
-  Future<QueTal?> build() async {
+  Future<List<QueTal>> build() async {
     final json = await ref.read(repositorioAjustesProvider).leer(claveQueTal);
-    if (json == null || json.isEmpty) return null;
-    final mapa = jsonDecode(json) as Map<String, dynamic>;
-    return (
-      recetaId: mapa['r'] as int,
-      desde: DateTime.parse(mapa['d'] as String),
-      previstas: mapa['p'] as int? ?? 0,
-    );
+    if (json == null || json.isEmpty) return const [];
+    try {
+      final datos = jsonDecode(json);
+      // Versiones anteriores guardaban una sola pregunta, sin lista.
+      final lista = datos is List ? datos : [datos];
+      return [
+        for (final q in lista.cast<Map<String, dynamic>>())
+          (
+            recetaId: q['r'] as int,
+            desde: DateTime.parse(q['d'] as String),
+            previstas: q['p'] as int? ?? 0,
+          ),
+      ];
+    } on Object {
+      return const [];
+    }
   }
 
-  Future<void> _guardar(QueTal q) async {
+  Future<void> _guardar(List<QueTal> cola) async {
     await ref
         .read(repositorioAjustesProvider)
         .escribir(
           claveQueTal,
-          jsonEncode({
-            'r': q.recetaId,
-            'd': q.desde.toIso8601String(),
-            'p': q.previstas,
-          }),
+          jsonEncode([
+            for (final q in cola)
+              {
+                'r': q.recetaId,
+                'd': q.desde.toIso8601String(),
+                'p': q.previstas,
+              },
+          ]),
         );
-    state = AsyncData(q);
+    state = AsyncData(cola);
   }
 
   /// Programa la pregunta para una receta recién cocinada.
   ///
-  /// Si hay avisos activos (y por tanto permiso), también programa una
-  /// notificación discreta a la misma hora.
+  /// Siempre se programa también la notificación, haya o no avisos
+  /// diarios de comida y cena: el «¿qué tal?» es lo que alimenta los
+  /// gustos y los restos, y no puede depender de otro ajuste. Si aún no
+  /// hay permiso de notificaciones, se pide ahora, al terminar de
+  /// cocinar, que es cuando se entiende para qué es. Si no se da, queda
+  /// la tarjeta de Hoy y la de Avisos, y los restos se pueden anotar
+  /// igualmente a mano.
   ///
   /// Args:
   ///   receta: receta cocinada.
   ///   previstas: raciones cocinadas de más para quienes comen.
   Future<void> programar(Receta receta, {int previstas = 0}) async {
     final desde = ref.read(relojProvider).ahora().add(esperaQueTal);
-    await _guardar((recetaId: receta.id, desde: desde, previstas: previstas));
-    final plan = await ref.read(planAvisosProvider.future);
-    if (!plan.automaticos && !plan.conNombreActivos) return;
+    final cola = [
+      for (final q in await future)
+        if (q.recetaId != receta.id) q,
+      (recetaId: receta.id, desde: desde, previstas: previstas),
+    ];
+    await _guardar(cola);
     final textos = lookupTextos(const Locale('es'));
     try {
-      await ref
-          .read(avisosProvider)
-          .programarUnaVez(
-            idAvisoQueTal,
-            desde,
-            textos.queTalTitulo(receta.titulo),
-            textos.queTalCuerpo,
-          );
+      final avisos = ref.read(avisosProvider);
+      if (!await avisos.pedirPermiso()) return;
+      await avisos.programarUnaVez(
+        // Un id por receta: con dos platos suenan los dos avisos.
+        idAvisoQueTal + receta.id,
+        desde,
+        textos.queTalTitulo(receta.titulo),
+        // La notificación nombra las dos cosas que se preguntan: qué
+        // tal ha gustado y si ha sobrado algo.
+        'Cuéntanos qué os ha parecido y si ha sobrado algo.',
+      );
     } on Object {
       // Sin permiso o sin servicio de avisos: queda la tarjeta de Hoy.
     }
@@ -288,29 +313,52 @@ class QueTalControlador extends AsyncNotifier<QueTal?> {
   /// Args:
   ///   recetaId: receta de la que se ha dicho si sobró.
   Future<void> sinPrevision(int recetaId) async {
-    final q = await future;
-    if (q == null || q.recetaId != recetaId || q.previstas == 0) return;
-    await _guardar((recetaId: q.recetaId, desde: q.desde, previstas: 0));
+    final cola = await future;
+    if (!cola.any((q) => q.recetaId == recetaId && q.previstas > 0)) return;
+    await _guardar([
+      for (final q in cola)
+        q.recetaId == recetaId
+            ? (recetaId: q.recetaId, desde: q.desde, previstas: 0)
+            : q,
+    ]);
   }
 
-  /// Olvida la pregunta (respondida o «Ahora no»).
-  Future<void> olvidar() async {
-    await ref.read(repositorioAjustesProvider).escribir(claveQueTal, '');
-    state = const AsyncData(null);
+  /// Olvida una pregunta (respondida o «Ahora no») y cancela su aviso.
+  ///
+  /// Args:
+  ///   recetaId: receta de la pregunta a olvidar; sin él, todas.
+  Future<void> olvidar([int? recetaId]) async {
+    final cola = await future;
+    await _guardar([
+      for (final q in cola)
+        if (recetaId != null && q.recetaId != recetaId) q,
+    ]);
+    try {
+      await ref
+          .read(avisosProvider)
+          .cancelar(
+            recetaId == null ? idAvisoQueTal : idAvisoQueTal + recetaId,
+          );
+    } on Object {
+      // Sin servicio de avisos no hay nada que cancelar.
+    }
   }
 }
 
-/// Proveedor del «¿qué tal?» pendiente.
-final queTalProvider = AsyncNotifierProvider<QueTalControlador, QueTal?>(
+/// Proveedor de la cola de «¿qué tal?» pendientes.
+final queTalProvider = AsyncNotifierProvider<QueTalControlador, List<QueTal>>(
   QueTalControlador.new,
 );
 
-/// «¿Qué tal?» que toca mostrar ahora, o null.
+/// «¿Qué tal?» que toca mostrar ahora (el primero de la cola que ya
+/// toca), o null. Los que aún no tocan o ya caducaron no se enseñan.
 final queTalVisibleProvider = Provider<QueTal?>((ref) {
-  final q = ref.watch(queTalProvider).value;
-  if (q == null) return null;
+  final cola = ref.watch(queTalProvider).value ?? const <QueTal>[];
   final ahora = ref.watch(relojProvider).ahora();
-  if (ahora.isBefore(q.desde)) return null;
-  if (ahora.isAfter(q.desde.add(vigenciaQueTal))) return null;
-  return q;
+  for (final q in cola) {
+    if (ahora.isBefore(q.desde)) continue;
+    if (ahora.isAfter(q.desde.add(vigenciaQueTal))) continue;
+    return q;
+  }
+  return null;
 });

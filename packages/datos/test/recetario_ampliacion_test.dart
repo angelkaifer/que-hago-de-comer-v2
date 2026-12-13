@@ -31,13 +31,13 @@ void main() {
 
   group('ampliación del recetario', () {
     test('cuotas por bloque, con solapes declarados', () {
-      // 124 anteriores + 278 nuevas = 402, con solapes entre bloques:
+      // 124 anteriores + 279 nuevas = 403, con solapes entre bloques:
       // una arepa cuenta en Hispanoamérica y sin gluten, un tajín de
       // verduras en Marruecos y vegetal.
-      expect(recetasSemilla, hasLength(402));
-      expect(_nuevas, hasLength(278));
+      expect(recetasSemilla, hasLength(403));
+      expect(_nuevas, hasLength(279));
       expect(_bloque('espana'), 62);
-      expect(_bloque('hispanoamerica'), 90);
+      expect(_bloque('hispanoamerica'), 91);
       expect(_bloque('marroqui'), 50);
       expect(_bloque('vegetal'), 70);
       expect(_bloque('sinGluten'), 50);
@@ -196,11 +196,11 @@ void main() {
       }
     });
 
-    test('las 402 fotos están fijadas con licencia libre y crédito', () {
+    test('las 403 fotos están fijadas con licencia libre y crédito', () {
       final fijadas = jsonDecode(
         File('../../tool/recetas_fijadas.json').readAsStringSync(),
       ) as Map<String, Object?>;
-      expect(fijadas, hasLength(402));
+      expect(fijadas, hasLength(403));
       final licenciaLibre = RegExp(
         r'^(cc0|public domain|pd|cc by(-sa)? [0-9.]+)',
         caseSensitive: false,

@@ -32,14 +32,14 @@ const guionesVerduraSopa = <G>[
         'Alcachofa 12 min; zanahoria y judías 8 min; guisantes 4 min; enfriar.',
         [
           P(
-            'Limpia las alcachofas y córtalas en cuartos; cuécelas en agua con sal.',
+            'Limpia las alcachofas y córtalas en cuartos; cuécelas en agua con sal durante 12 minutos.',
             i: ['4 alcachofas'],
             f: 'Medio',
             m: 12,
             h: _lavar,
           ),
           P(
-            'Cuece en otra olla la zanahoria en rodajas y las judías troceadas; añade los guisantes al final.',
+            'Cuece en otra olla la zanahoria en rodajas y las judías troceadas durante 8 minutos; añade los guisantes al final.',
             i: ['2 zanahorias', '200 g de judías', '200 g de guisantes'],
             m: 8,
             t: 'escaldar',
@@ -53,14 +53,14 @@ const guionesVerduraSopa = <G>[
       ),
       F('Rehogar', '10 min', 'Cebolla y jamón; toda la verdura 3 min.', [
         P(
-          'Pocha la cebolla picada y añade el jamón.',
+          'Pocha la cebolla picada, añade el jamón y rehoga todo junto durante 6 minutos.',
           i: ['1 cebolla', '100 g de jamón', '4 cdas. de aceite'],
           f: 'Medio',
           m: 6,
           t: 'pochar',
         ),
         P(
-          'Añade la verdura escurrida y rehoga.',
+          'Añade la verdura escurrida y rehoga durante 3 minutos.',
           m: 3,
           t: 'rehogar',
           h: _sobra,
@@ -92,7 +92,7 @@ const guionesVerduraSopa = <G>[
         'Cebolla y pimientos 10 min; berenjena 8; calabacín 6.',
         [
           P(
-            'Pocha la cebolla y los pimientos en dados.',
+            'Pocha la cebolla y los pimientos en dados durante 10 minutos.',
             i: ['1 cebolla', '2 pimientos', '4 cdas. de aceite'],
             f: 'Medio',
             m: 10,
@@ -100,17 +100,21 @@ const guionesVerduraSopa = <G>[
             h: _lavar,
           ),
           P(
-            'Añade la berenjena en dados.',
+            'Añade la berenjena en dados y rehógala durante 8 minutos.',
             i: ['1 berenjena'],
             m: 8,
             t: 'picar en dados',
           ),
-          P('Añade el calabacín en dados.', i: ['1 calabacín'], m: 6),
+          P(
+            'Añade el calabacín en dados y rehógalo durante 6 minutos.',
+            i: ['1 calabacín'],
+            m: 6,
+          ),
         ],
       ),
       F('Tomate', '15 min', 'Tomate, azúcar y sal; reducir.', [
         P(
-          'Añade el tomate, el azúcar y la sal y deja reducir.',
+          'Añade el tomate, el azúcar y la sal y deja reducir durante 15 minutos.',
           i: ['400 g de tomate', '1 cdta. de azúcar'],
           f: 'Bajo',
           m: 15,
@@ -120,7 +124,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Huevo', '4 min', 'Huevos fritos encima.', [
         P(
-          'Fríe los huevos y sírvelos sobre el pisto.',
+          'Fríe los huevos durante 1 minuto y sírvelos sobre el pisto.',
           i: ['4 huevos', '1 cda. de aceite'],
           m: 1,
           t: 'freír',
@@ -151,7 +155,7 @@ const guionesVerduraSopa = <G>[
           h: _lavar,
         ),
         P(
-          'Cuece las patatas cascadas y las judías en agua con sal.',
+          'Cuece las patatas cascadas y las judías en agua con sal durante 18 minutos.',
           i: ['3 patatas'],
           f: 'Medio',
           m: 18,
@@ -161,7 +165,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Refrito', '3 min', 'Ajo laminado; fuera del fuego, pimentón; regar.', [
         P(
-          'Dora el ajo laminado, aparta del fuego, añade el pimentón y riega las judías escurridas.',
+          'Dora el ajo laminado durante 2 minutos, aparta del fuego, añade el pimentón y riega las judías escurridas.',
           i: ['2 ajos', '4 cdas. de aceite', '1 cdta. de pimentón'],
           m: 2,
           e: 'El pimentón en el fuego se quema.',
@@ -237,7 +241,7 @@ const guionesVerduraSopa = <G>[
         'Ramilletes en agua con sal 8-10 min; escurrir bien.',
         [
           P(
-            'Separa la coliflor en ramilletes y cuécela en agua con sal.',
+            'Separa la coliflor en ramilletes y cuécela en agua con sal durante 9 minutos.',
             i: ['1 coliflor'],
             f: 'Medio',
             m: 9,
@@ -253,7 +257,7 @@ const guionesVerduraSopa = <G>[
         'Mantequilla y harina; leche poco a poco; nuez moscada.',
         [
           P(
-            'Haz la bechamel: mantequilla y harina 2 minutos, luego la leche poco a poco. Sal y nuez moscada.',
+            'Haz la bechamel: mantequilla y harina 2 minutos, luego la leche poco a poco, unos 8 minutos en total. Sal y nuez moscada.',
             i: ['40 g de mantequilla', '40 g de harina', '500 ml de leche'],
             m: 8,
             t: 'bechamel',
@@ -267,7 +271,7 @@ const guionesVerduraSopa = <G>[
           f: 'Horno 220 °C, grill',
         ),
         P(
-          'Gratina.',
+          'Gratina la coliflor con el grill a 220 °C durante 10 minutos.',
           m: 10,
           t: 'gratinar',
           c: 'dorada y burbujeante.',
@@ -302,20 +306,25 @@ const guionesVerduraSopa = <G>[
             i: ['2 berenjenas', '2 cdas. de aceite'],
             f: 'Horno 200 °C',
           ),
-          P('Asa boca arriba.', m: 25, t: 'asar', c: 'la pulpa está blanda.'),
+          P(
+            'Asa las berenjenas boca arriba a 200 °C durante 25 minutos.',
+            m: 25,
+            t: 'asar',
+            c: 'la pulpa está blanda.',
+          ),
           P('Vacía la pulpa con una cuchara dejando 1 cm en la piel.'),
         ],
       ),
       F('Relleno', '15 min', 'Cebolla; carne; pulpa y tomate.', [
         P(
-          'Pocha la cebolla picada.',
+          'Pocha la cebolla picada durante 6 minutos.',
           i: ['1 cebolla', '2 cdas. de aceite'],
           f: 'Medio',
           m: 6,
           t: 'pochar',
         ),
         P(
-          'Añade la carne y dórala; luego la pulpa picada y el tomate.',
+          'Añade la carne y dórala; luego la pulpa picada y el tomate, y rehoga todo junto durante 8 minutos.',
           i: ['300 g de carne', '200 g de tomate frito'],
           f: 'Fuerte',
           m: 8,
@@ -325,7 +334,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Gratinar', '12 min', 'Rellenar; queso; gratinar 10 min.', [
         P(
-          'Rellena las berenjenas, cubre con queso y gratina.',
+          'Rellena las berenjenas, cubre con queso y gratina a 200 °C durante 10 minutos.',
           i: ['80 g de queso'],
           m: 10,
           t: 'gratinar',
@@ -350,7 +359,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Preparar', '10 min', 'Pasas en agua tibia; espinacas lavadas.', [
         P(
-          'Pon las pasas en agua tibia.',
+          'Pon las pasas en agua tibia durante 10 minutos.',
           i: ['40 g de pasas'],
           m: 10,
           w: 'Se hinchan y quedan jugosas.',
@@ -363,7 +372,7 @@ const guionesVerduraSopa = <G>[
         'Ajo y piñones dorados; pasas; espinacas hasta que bajen.',
         [
           P(
-            'Dora el ajo laminado y los piñones en el aceite.',
+            'Dora el ajo laminado y los piñones en el aceite durante 2 minutos.',
             i: ['2 ajos', '40 g de piñones', '4 cdas. de aceite'],
             f: 'Medio',
             m: 2,
@@ -371,7 +380,7 @@ const guionesVerduraSopa = <G>[
             e: 'Se queman en segundos.',
           ),
           P(
-            'Añade las pasas escurridas y las espinacas a puñados; sala.',
+            'Añade las pasas escurridas y las espinacas a puñados, sala y saltea durante 4 minutos.',
             f: 'Fuerte',
             m: 4,
             t: 'saltear',
@@ -407,7 +416,7 @@ const guionesVerduraSopa = <G>[
             w: 'Seco se dora; mojado se rompe.',
           ),
           P(
-            'Dóralo en el aceite sin moverlo mucho y sácalo.',
+            'Dóralo en el aceite sin moverlo mucho durante 6 minutos y sácalo.',
             i: ['2 cdas. de aceite'],
             f: 'Fuerte',
             m: 6,
@@ -422,7 +431,7 @@ const guionesVerduraSopa = <G>[
         'Brócoli y zanahoria salteados; tofu, soja y sésamo.',
         [
           P(
-            'Saltea el brócoli en ramilletes pequeños y la zanahoria en juliana.',
+            'Saltea el brócoli en ramilletes pequeños y la zanahoria en juliana durante 5 minutos.',
             i: ['1 brócoli', '1 zanahoria', '1 cda. de aceite'],
             f: 'Fuerte',
             m: 5,
@@ -430,7 +439,7 @@ const guionesVerduraSopa = <G>[
             h: _lavar,
           ),
           P(
-            'Vuelve el tofu, añade la soja y el sésamo y mezcla.',
+            'Vuelve el tofu, añade la soja y el sésamo y mezcla durante 1 minuto.',
             i: ['3 cdas. de salsa de soja', '1 cda. de sésamo'],
             m: 1,
             h: _sobra,
@@ -460,14 +469,14 @@ const guionesVerduraSopa = <G>[
         'Cebolla; carne dorada; arroz y la mitad del tomate.',
         [
           P(
-            'Pocha la cebolla picada.',
+            'Pocha la cebolla picada durante 6 minutos.',
             i: ['1 cebolla', '2 cdas. de aceite'],
             f: 'Medio',
             m: 6,
             t: 'pochar',
           ),
           P(
-            'Añade la carne salpimentada y dórala.',
+            'Añade la carne salpimentada y dórala durante 5 minutos.',
             i: ['400 g de carne'],
             f: 'Fuerte',
             m: 5,
@@ -475,7 +484,7 @@ const guionesVerduraSopa = <G>[
             hc: 'Carne cruda: lávate las manos y la tabla después.',
           ),
           P(
-            'Añade el arroz y la mitad del tomate.',
+            'Añade el arroz cocido y la mitad del tomate y rehoga durante 2 minutos.',
             i: ['100 g de arroz cocido', '100 g de tomate'],
             m: 2,
           ),
@@ -497,7 +506,7 @@ const guionesVerduraSopa = <G>[
             i: ['100 g de tomate', '2 cdas. de aceite'],
           ),
           P(
-            'Hornea.',
+            'Hornea los pimientos rellenos a 190 °C durante 40 minutos.',
             m: 40,
             t: 'asar',
             c: 'la piel está arrugada y el pimiento blando.',
@@ -540,7 +549,7 @@ const guionesVerduraSopa = <G>[
       ),
       F('Cocer', '18 min', 'Cocer en agua con sal 15 min; escurrir.', [
         P(
-          'Cuécelas en agua con sal.',
+          'Cuécelas en agua con sal durante 15 minutos.',
           f: 'Medio',
           m: 15,
           c: 'un cuchillo entra sin esfuerzo en la base.',
@@ -548,7 +557,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Saltear', '5 min', 'Ajo y jamón; alcachofas 3 min.', [
         P(
-          'Dora el ajo laminado y el jamón; añade las alcachofas escurridas y saltea.',
+          'Dora el ajo laminado y el jamón; añade las alcachofas escurridas y saltea durante 3 minutos.',
           i: ['2 ajos', '100 g de jamón', '4 cdas. de aceite'],
           f: 'Medio-alto',
           m: 3,
@@ -580,18 +589,22 @@ const guionesVerduraSopa = <G>[
           f: 'Horno 200 °C',
           h: _lavar,
         ),
-        P('Sala las barcas y hornéalas.', m: 10, t: 'asar'),
+        P(
+          'Sala las barcas de calabacín y hornéalas a 200 °C durante 10 minutos.',
+          m: 10,
+          t: 'asar',
+        ),
       ]),
       F('Relleno', '12 min', 'Cebolla y pulpa picada; carne; tomate.', [
         P(
-          'Pocha la cebolla y la pulpa picada.',
+          'Pocha la cebolla y la pulpa picada durante 6 minutos.',
           i: ['1 cebolla', '3 cdas. de aceite'],
           f: 'Medio',
           m: 6,
           t: 'pochar',
         ),
         P(
-          'Añade la carne y dórala; luego el tomate.',
+          'Añade la carne y dórala; luego el tomate, y rehoga todo junto durante 5 minutos.',
           i: ['300 g de carne', '3 cdas. de tomate frito'],
           f: 'Fuerte',
           m: 5,
@@ -601,7 +614,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Gratinar', '12 min', 'Rellenar; queso; gratinar.', [
         P(
-          'Rellena las barcas, cubre con el queso y gratina.',
+          'Rellena las barcas, cubre con el queso y gratina a 200 °C durante 10 minutos.',
           i: ['60 g de queso'],
           m: 10,
           t: 'gratinar',
@@ -628,7 +641,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Cocer', '25 min', 'Patatas con piel 20-25 min; huevos 10 min.', [
         P(
-          'Cuece las patatas con piel en agua con sal.',
+          'Cuece las patatas con piel en agua con sal durante 22 minutos.',
           i: ['4 patatas'],
           f: 'Medio',
           m: 22,
@@ -691,7 +704,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Asar', '35 min', '210 °C 30-35 min, removiendo a mitad.', [
         P(
-          'Asa removiendo a mitad de tiempo.',
+          'Asa el boniato con la verdura a 210 °C durante 32 minutos, removiendo a mitad de tiempo.',
           m: 32,
           t: 'asar',
           c: 'el boniato está tierno y con bordes tostados.',
@@ -722,7 +735,7 @@ const guionesVerduraSopa = <G>[
           h: _lavar,
         ),
         P(
-          'Cuécelo con las patatas cascadas en agua con sal y escurre.',
+          'Cuece el repollo con las patatas cascadas en agua con sal durante 18 minutos y escúrrelo bien.',
           i: ['3 patatas'],
           f: 'Medio',
           m: 18,
@@ -735,12 +748,12 @@ const guionesVerduraSopa = <G>[
         'Ajo laminado; pimentón fuera del fuego; rehogar 3 min.',
         [
           P(
-            'Dora el ajo laminado; aparta del fuego y añade el pimentón.',
+            'Dora el ajo laminado durante 2 minutos; aparta del fuego y añade el pimentón.',
             i: ['3 ajos', '4 cdas. de aceite', '1 cdta. de pimentón'],
             m: 2,
           ),
           P(
-            'Añade el repollo y la patata y rehoga.',
+            'Añade el repollo y la patata y rehoga durante 3 minutos.',
             m: 3,
             t: 'rehogar',
             h: _sobra,
@@ -776,7 +789,7 @@ const guionesVerduraSopa = <G>[
         'Fuego fuerte; ajo y guindilla al final; perejil.',
         [
           P(
-            'Saltea los champiñones en el aceite con sal.',
+            'Saltea los champiñones en el aceite con sal durante 6 minutos.',
             i: ['4 cdas. de aceite'],
             f: 'Fuerte',
             m: 6,
@@ -824,7 +837,7 @@ const guionesVerduraSopa = <G>[
             h: _lavar,
           ),
           P(
-            'Asa dándoles la vuelta a mitad.',
+            'Asa la verdura entera a 200 °C durante 55 minutos, dándole la vuelta a mitad de tiempo.',
             m: 55,
             t: 'asar',
             c: 'la piel está tostada y la carne cede al apretar.',
@@ -832,7 +845,11 @@ const guionesVerduraSopa = <G>[
         ],
       ),
       F('Pelar', '15 min', 'Tapar 10 min; pelar; tiras; aceite y sal.', [
-        P('Tapa la verdura caliente.', m: 10, w: 'El vapor despega la piel.'),
+        P(
+          'Tapa la verdura caliente y déjala sudar durante 10 minutos para pelarla mejor.',
+          m: 10,
+          w: 'El vapor despega la piel.',
+        ),
         P(
           'Pela, quita semillas y corta en tiras. Aliña con aceite y sal.',
           i: ['3 cdas. de aceite'],
@@ -855,7 +872,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Cocer', '8 min', 'Ramilletes en agua con sal 5 min; escurrir.', [
         P(
-          'Cuece los ramilletes en agua hirviendo con sal.',
+          'Cuece los ramilletes en agua hirviendo con sal durante 5 minutos.',
           i: ['1 brócoli'],
           f: 'Fuerte',
           m: 5,
@@ -870,11 +887,16 @@ const guionesVerduraSopa = <G>[
         'Nata con sal y nuez moscada; queso; grill 10 min.',
         [
           P(
-            'Enciende el grill. Pon el brócoli en la fuente, cubre con la nata sazonada y el queso.',
+            'Enciende el grill a 220 °C. Pon el brócoli en la fuente, cubre con la nata sazonada y el queso.',
             i: ['200 ml de nata', '80 g de queso'],
             f: 'Horno 220 °C, grill',
           ),
-          P('Gratina.', m: 10, t: 'gratinar', h: _sobra),
+          P(
+            'Gratina el brócoli con el grill a 220 °C durante 10 minutos.',
+            m: 10,
+            t: 'gratinar',
+            h: _sobra,
+          ),
         ],
       ),
     ],
@@ -895,7 +917,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Pochar', '8 min', 'Puerro en rodajas pochado.', [
         P(
-          'Lava bien el puerro y pocha en rodajas.',
+          'Lava bien el puerro, córtalo en rodajas y póchalo durante 6 minutos.',
           i: ['1 puerro', '3 cdas. de aceite'],
           f: 'Medio',
           m: 6,
@@ -905,7 +927,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Cocer', '22 min', 'Calabaza y patata con el caldo 20 min; triturar.', [
         P(
-          'Añade la calabaza y la patata en trozos y el caldo; sala.',
+          'Añade la calabaza y la patata en trozos y el caldo, sala y cuece durante 20 minutos.',
           i: ['800 g de calabaza', '1 patata', '1 l de caldo'],
           f: 'Medio',
           m: 20,
@@ -937,14 +959,14 @@ const guionesVerduraSopa = <G>[
     [
       F('Pochar', '8 min', 'Cebolla pochada; calabacín 3 min.', [
         P(
-          'Pocha la cebolla picada.',
+          'Pocha la cebolla picada durante 6 minutos.',
           i: ['1 cebolla', '3 cdas. de aceite'],
           f: 'Medio',
           m: 6,
           t: 'pochar',
         ),
         P(
-          'Añade el calabacín con piel en trozos y rehoga.',
+          'Añade el calabacín con piel en trozos y rehoga durante 3 minutos.',
           i: ['3 calabacines'],
           m: 3,
           t: 'rehogar',
@@ -957,7 +979,7 @@ const guionesVerduraSopa = <G>[
         'Patata y agua justa 15 min; triturar con los quesitos.',
         [
           P(
-            'Añade la patata y el agua justa para cubrir; sala.',
+            'Añade la patata y el agua justa para cubrir, sala y cuece durante 15 minutos.',
             i: ['1 patata', '700 ml de agua'],
             m: 15,
             e: 'Con mucha agua queda aguada.',
@@ -998,7 +1020,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Triturar', '8 min', 'Tomate, pan, ajo y sal; aceite en hilo; colar.', [
         P(
-          'Tritura los tomates lavados con el ajo y la sal; añade el pan en trozos y deja que se empape.',
+          'Tritura los tomates lavados con el ajo y la sal; añade el pan en trozos y deja que se empape durante 5 minutos.',
           i: ['1 kg de tomates', '200 g de pan', '1 ajo'],
           m: 5,
           t: 'triturar',
@@ -1039,13 +1061,13 @@ const guionesVerduraSopa = <G>[
         'Ajo laminado y jamón; pan; pimentón fuera del fuego.',
         [
           P(
-            'Dora el ajo laminado y el jamón en el aceite.',
+            'Dora el ajo laminado y el jamón en el aceite durante 3 minutos.',
             i: ['4 ajos', '100 g de jamón', '4 cdas. de aceite'],
             f: 'Medio',
             m: 3,
           ),
           P(
-            'Añade el pan y dóralo un poco; aparta y añade el pimentón.',
+            'Añade el pan y dóralo un poco durante 2 minutos; aparta del fuego y añade el pimentón.',
             i: ['150 g de pan', '1 cda. de pimentón'],
             m: 2,
             e: 'El pimentón en el fuego se quema.',
@@ -1054,14 +1076,14 @@ const guionesVerduraSopa = <G>[
       ),
       F('Sopa', '20 min', 'Caldo caliente 15 min; huevos escalfados 3-4 min.', [
         P(
-          'Añade el caldo caliente y cuece suave.',
+          'Añade el caldo caliente y cuece suave durante 15 minutos.',
           i: ['1,5 l de caldo'],
           f: 'Bajo',
           m: 15,
           t: 'cocer a fuego suave',
         ),
         P(
-          'Casca los huevos en la sopa y deja que cuajen sin remover.',
+          'Casca los huevos en la sopa y deja que cuajen sin remover durante 4 minutos.',
           i: ['4 huevos'],
           m: 4,
           t: 'escalfar',
@@ -1089,7 +1111,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Pochar', '10 min', 'Puerro, zanahoria y apio pochados.', [
         P(
-          'Pocha el puerro, la zanahoria y el apio en trozos.',
+          'Pocha el puerro, la zanahoria y el apio en trozos durante 8 minutos.',
           i: [
             '2 puerros',
             '2 zanahorias',
@@ -1104,7 +1126,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Cocer', '22 min', 'Calabacín, patata y agua 20 min; triturar.', [
         P(
-          'Añade el calabacín, las patatas y el agua; sala.',
+          'Añade el calabacín, las patatas y el agua, sala y cuece durante 20 minutos.',
           i: ['1 calabacín', '2 patatas', '1 l de agua'],
           f: 'Medio',
           m: 20,
@@ -1134,7 +1156,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Pochar', '10 min', 'Puerro en rodajas pochado sin dorar.', [
         P(
-          'Abre los puerros, lávalos bien y pocha en rodajas.',
+          'Abre los puerros, lávalos bien y pocha en rodajas durante 8 minutos.',
           i: ['4 puerros', '3 cdas. de aceite'],
           f: 'Medio-bajo',
           m: 8,
@@ -1144,7 +1166,7 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Cocer', '22 min', 'Patata y caldo 18 min; triturar con la nata.', [
         P(
-          'Añade las patatas y el caldo; sala.',
+          'Añade las patatas y el caldo, sala y cuece durante 18 minutos.',
           i: ['2 patatas', '1 l de caldo'],
           m: 18,
         ),
@@ -1197,20 +1219,20 @@ const guionesVerduraSopa = <G>[
         'Sofrito; caldo 10 min; pan; merluza y gambas al final.',
         [
           P(
-            'Pocha la cebolla y añade el tomate rallado.',
+            'Pocha la cebolla y añade el tomate rallado durante 10 minutos.',
             i: ['1 cebolla', '1 tomate', '3 cdas. de aceite'],
             f: 'Medio',
             m: 10,
             t: 'sofreír',
           ),
           P(
-            'Añade el caldo colado y el pan en trozos; cuece.',
+            'Añade el caldo colado y el pan en trozos; cuece durante 10 minutos.',
             i: ['4 rebanadas de pan'],
             m: 10,
             t: 'cocer a fuego suave',
           ),
           P(
-            'Añade la merluza en trozos y las gambas.',
+            'Añade la merluza en trozos y las gambas y cuece durante 3 minutos.',
             i: ['300 g de merluza'],
             m: 3,
             c: 'el pescado está blanco.',
@@ -1255,7 +1277,7 @@ const guionesVerduraSopa = <G>[
             hc: 'Pollo crudo: lávate las manos y la tabla antes de tocar otra cosa.',
           ),
           P(
-            'Cuando hierva, quita la espuma y baja el fuego al mínimo.',
+            'Cuando hierva, quita la espuma, baja el fuego al mínimo y cuece el caldo durante 1 hora y 20 minutos.',
             f: 'Mínimo',
             m: 80,
             t: 'cocer a fuego suave',
@@ -1266,7 +1288,7 @@ const guionesVerduraSopa = <G>[
       ),
       F('Fideos', '5 min', 'Fideos 3-4 min; carne desmigada.', [
         P(
-          'Cuece los fideos en el caldo y añade la carne.',
+          'Cuece los fideos en el caldo durante 4 minutos y añade la carne desmigada.',
           i: ['100 g de fideos'],
           m: 4,
           h: 'El caldo que sobre, a la nevera en menos de 2 horas; congelado aguanta 3 meses.',
@@ -1296,11 +1318,11 @@ const guionesVerduraSopa = <G>[
         'Pan remojado; almendra, ajo y sal; aceite en hilo; agua; vinagre.',
         [
           P(
-            'Remoja el pan en un poco de agua y escúrrelo.',
+            'Remoja el pan en un vaso de agua durante 5 minutos y escúrrelo.',
             i: ['100 g de pan'],
           ),
           P(
-            'Tritura las almendras con el ajo, el pan y la sal.',
+            'Tritura las almendras con el ajo, el pan y la sal durante 2 minutos.',
             i: ['150 g de almendras', '1 ajo'],
             t: 'triturar',
             m: 2,
@@ -1315,7 +1337,7 @@ const guionesVerduraSopa = <G>[
       ),
       F('Servir', '5 min', 'Muy frío, con uvas.', [
         P(
-          'Sírvelo muy frío con uvas peladas.',
+          'Enfríalo tapado en la nevera al menos 1 hora y sírvelo muy frío con uvas peladas.',
           i: ['uvas'],
           h: 'Guárdalo en la nevera y tómalo en 2 días.',
         ),
@@ -1338,7 +1360,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Pochar', '8 min', 'Cebolla y jengibre rallado.', [
         P(
-          'Pocha la cebolla picada con el jengibre pelado y rallado.',
+          'Pocha la cebolla picada con el jengibre pelado y rallado durante 6 minutos.',
           i: ['1 cebolla', 'jengibre', '3 cdas. de aceite'],
           f: 'Medio',
           m: 6,
@@ -1347,13 +1369,18 @@ const guionesVerduraSopa = <G>[
       ]),
       F('Cocer', '20 min', 'Zanahoria y caldo 18 min; triturar.', [
         P(
-          'Añade la zanahoria en rodajas y el caldo; sala.',
+          'Añade la zanahoria en rodajas y el caldo, sala y cuece durante 18 minutos.',
           i: ['600 g de zanahorias', '1 l de caldo'],
           m: 18,
           c: 'la zanahoria se aplasta fácil.',
           h: _lavar,
         ),
-        P('Tritura.', t: 'triturar', hc: _triturarCaliente, h: _sobra),
+        P(
+          'Tritura la crema hasta que quede fina.',
+          t: 'triturar',
+          hc: _triturarCaliente,
+          h: _sobra,
+        ),
       ]),
     ],
   ),
@@ -1373,7 +1400,7 @@ const guionesVerduraSopa = <G>[
     [
       F('Pochar', '10 min', 'Lo blanco del puerro en mantequilla sin dorar.', [
         P(
-          'Lava bien lo blanco del puerro y pocha en rodajas en la mantequilla.',
+          'Lava bien lo blanco del puerro y pocha en rodajas en la mantequilla durante 10 minutos.',
           i: ['4 puerros', '40 g de mantequilla'],
           f: 'Bajo',
           m: 10,
@@ -1388,7 +1415,7 @@ const guionesVerduraSopa = <G>[
         'Patata y caldo 20 min; triturar con nata; enfriar.',
         [
           P(
-            'Añade las patatas y el caldo; sala.',
+            'Añade las patatas y el caldo, sala y cuece durante 20 minutos.',
             i: ['2 patatas', '1 l de caldo'],
             m: 20,
           ),
@@ -1399,7 +1426,7 @@ const guionesVerduraSopa = <G>[
             hc: _triturarCaliente,
           ),
           P(
-            'Enfríala en la nevera y sírvela fría.',
+            'Enfríala tapada en la nevera durante 2 horas y sírvela fría.',
             h: 'Enfríala deprisa: a la nevera en cuanto deje de humear.',
           ),
         ],

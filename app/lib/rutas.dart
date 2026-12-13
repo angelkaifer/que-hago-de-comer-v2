@@ -28,7 +28,7 @@ import 'restos/restos_vistas.dart';
 
 /// Crea el enrutador de la app.
 ///
-/// Las cuatro pestañas (Ideas de hoy, Recetario, Cocina y Casa) conservan su propia
+/// Las cinco pestañas (Ideas de hoy, Recetario, Dietas, Despensa y Casa) conservan su propia
 /// pila de navegación; despensa, comensales, historial, ajustes, la
 /// bienvenida y las recetas se abren encima.
 ///
@@ -78,8 +78,16 @@ GoRouter crearRutas() => GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
+              path: '/dietas',
+              builder: (context, state) => const DietasPantalla(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
               path: '/cocina',
-              builder: (context, state) => const CocinaPantalla(),
+              builder: (context, state) => const DespensaPantalla(),
             ),
           ],
         ),

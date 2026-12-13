@@ -48,7 +48,7 @@ const guionesMuestra = <G>[
             hc: 'Aceite caliente: echa la patata despacio, desde cerca, para que no salpique.',
           ),
           P(
-            'Remueve de vez en cuando con la espumadera para que se haga por igual.',
+            'Deja confitar la patata con la cebolla durante 22 minutos, removiendo de vez en cuando con la espumadera para que se haga por igual.',
             m: 22,
             c: 'la patata se rompe al apretarla con la espumadera y apenas tiene color.',
             e: 'Si se dora pronto, baja el fuego: buscas patata blanda, no patata frita.',
@@ -70,7 +70,7 @@ const guionesMuestra = <G>[
             i: ['6 huevos'],
           ),
           P(
-            'Añade la patata aún caliente, mezcla y deja reposar.',
+            'Añade la patata aún caliente, mezcla y deja reposar durante 5 minutos.',
             m: 5,
             w: 'La patata absorbe huevo y el calor empieza a cuajarlo: la tortilla queda más jugosa y se rompe menos al darle la vuelta.',
           ),
@@ -88,7 +88,7 @@ const guionesMuestra = <G>[
             e: 'Con la sartén fría la tortilla se pega.',
           ),
           P(
-            'Vierte la mezcla, extiéndela y mueve la sartén en círculos. Con una espátula, redondea los bordes hacia dentro.',
+            'Vierte la mezcla, extiéndela y mueve la sartén en círculos para que cuaje por igual durante 2 minutos; redondea los bordes hacia dentro con una espátula.',
             m: 2,
             c: 'los bordes están cuajados y el centro aún tiembla.',
             t: 'cuajar',
@@ -99,7 +99,7 @@ const guionesMuestra = <G>[
             hc: 'Hazlo sobre el fregadero y con manga larga: puede caer huevo o aceite caliente.',
           ),
           P(
-            'Cuaja el otro lado.',
+            'Cuaja el otro lado durante 1 minuto.',
             m: 1,
             c: 'al presionar el centro con el dedo, rebota un poco (jugosa). Para hecha del todo, 2-3 min.',
             h: 'Si queda poco cuajada, cómela enseguida y no la guardes de un día para otro.',
@@ -158,7 +158,7 @@ const guionesMuestra = <G>[
         'Pochar la verdura 10 min; chorizo 2 min; pimentón fuera del fuego.',
         [
           P(
-            'Calienta el aceite en la olla y pocha la verdura con una pizca de sal, removiendo de vez en cuando.',
+            'Calienta el aceite en la olla y pocha la verdura con una pizca de sal, removiendo de vez en cuando durante 10 minutos.',
             i: ['3 cdas. de aceite'],
             f: 'Fuego medio',
             m: 10,
@@ -167,7 +167,7 @@ const guionesMuestra = <G>[
             t: 'pochar',
           ),
           P(
-            'Añade el chorizo y rehógalo.',
+            'Añade el chorizo y rehógalo durante 2 minutos.',
             f: 'Fuego medio',
             m: 2,
             c: 'suelta grasa roja.',
@@ -190,7 +190,7 @@ const guionesMuestra = <G>[
             i: ['1 hoja de laurel', '1,5 l de agua'],
           ),
           P(
-            'Lleva a ebullición a fuego fuerte; luego baja a suave y tapa a medias.',
+            'Lleva a ebullición a fuego fuerte; luego baja a fuego suave, tapa a medias y cuece durante 35 minutos.',
             f: 'Fuerte y luego suave',
             m: 35,
             c: 'burbujas pequeñas y constantes.',
@@ -209,7 +209,7 @@ const guionesMuestra = <G>[
       ),
       F('Reposo', '5 min', 'Retirar el laurel y reposar tapado.', [
         P(
-          'Apaga el fuego, retira el laurel y deja reposar tapado.',
+          'Apaga el fuego, retira el laurel y deja reposar tapado durante 5 minutos.',
           m: 5,
           w: 'El caldo espesa y los sabores se asientan.',
           h: 'Si sobra, a la nevera antes de 2 horas: aguanta 3 días.',
@@ -261,7 +261,7 @@ const guionesMuestra = <G>[
         'Triturar todo menos el aceite; aceite en hilo; ajustar sal y vinagre.',
         [
           P(
-            'Tritura las verduras, el pan, el vinagre y la sal hasta que no queden trozos.',
+            'Tritura las verduras, el pan, el vinagre y la sal durante 2 minutos, hasta que no queden trozos.',
             i: ['2 cdas. de vinagre'],
             m: 2,
           ),
@@ -282,7 +282,7 @@ const guionesMuestra = <G>[
       ),
       F('Enfriar', '2 h', 'Nevera al menos 2 horas.', [
         P(
-          'Guárdalo tapado en la nevera.',
+          'Guárdalo tapado en la nevera durante 2 horas.',
           m: 120,
           w: 'Frío sabe más fresco y menos ácido.',
           h: 'Aguanta 2 días en la nevera.',
@@ -330,7 +330,7 @@ const guionesMuestra = <G>[
         'Pollo en tandas, piel abajo, a fuego medio-alto 10-12 min; reservar.',
         [
           P(
-            'Calienta el aceite a fuego medio-alto y dora el pollo en tandas, con la piel hacia abajo, sin amontonarlo.',
+            'Calienta el aceite a fuego medio-alto y dora el pollo en tandas, con la piel hacia abajo, sin amontonarlo durante 12 minutos.',
             i: ['100 ml de aceite'],
             f: 'Medio-alto',
             m: 12,
@@ -338,7 +338,7 @@ const guionesMuestra = <G>[
             e: 'Si llenas la cazuela, el pollo suelta agua y se cuece en vez de dorarse.',
             t: 'sellar',
           ),
-          P('Sácalo a un plato.'),
+          P('Saca el pollo a un plato y resérvalo.'),
         ],
       ),
       F(
@@ -347,7 +347,7 @@ const guionesMuestra = <G>[
         'Ajos y laurel a fuego medio; vino y raspar el fondo.',
         [
           P(
-            'Baja a fuego medio y dora los ajos con el laurel (y la guindilla).',
+            'Baja a fuego medio y dora los ajos con el laurel (y la guindilla) durante 3 minutos.',
             i: ['1 hoja de laurel'],
             f: 'Medio',
             m: 3,
@@ -368,13 +368,13 @@ const guionesMuestra = <G>[
         'Tapado a fuego suave 15 min; destapar y reducir moviendo la cazuela.',
         [
           P(
-            'Tapa y cocina a fuego suave.',
+            'Tapa y cocina a fuego suave durante 15 minutos.',
             f: 'Suave',
             m: 15,
             p: 'Mientras tanto, pica el perejil y limpia la tabla del pollo con agua caliente y jabón.',
           ),
           P(
-            'Destapa y deja que reduzca, moviendo la cazuela en vaivén.',
+            'Destapa y deja que reduzca, moviendo la cazuela en vaivén durante 5 minutos.',
             m: 5,
             c: 'queda una salsa corta y brillante que se pega al pollo.',
             t: 'reducir',
@@ -418,7 +418,7 @@ const guionesMuestra = <G>[
         'Ajo a fuego suave; harina 1 min; vino; caldo poco a poco; 3 min.',
         [
           P(
-            'Calienta el aceite a fuego suave y añade el ajo.',
+            'Calienta el aceite a fuego suave, añade el ajo y dóralo despacio durante 2 minutos, sin que se queme.',
             i: ['6 cdas. de aceite'],
             f: 'Suave',
             m: 2,
@@ -445,9 +445,12 @@ const guionesMuestra = <G>[
         '8 min',
         'Merluza piel arriba 3-4 min; girar y 3 min más moviendo la cazuela; perejil.',
         [
-          P('Coloca la merluza con la piel hacia arriba y cocina.', m: 4),
           P(
-            'Dale la vuelta con la espátula, añade el perejil y mueve la cazuela en vaivén.',
+            'Coloca la merluza con la piel hacia arriba y cocina durante 4 minutos.',
+            m: 4,
+          ),
+          P(
+            'Dale la vuelta con la espátula, añade el perejil y mueve la cazuela en vaivén durante 3 minutos.',
             m: 3,
             c: 'la salsa se ve más espesa y brillante.',
             w: 'La gelatina de la piel de la merluza liga la salsa.',
@@ -500,7 +503,7 @@ const guionesMuestra = <G>[
         'Guanciale en sartén fría a fuego medio hasta crujiente.',
         [
           P(
-            'Pon el guanciale en la sartén en frío, sin aceite, y enciende a fuego medio.',
+            'Pon el guanciale en la sartén en frío, sin aceite, enciende a fuego medio y déjalo dorar durante 8 minutos.',
             f: 'Medio',
             m: 8,
             c: 'la grasa está transparente y las tiras, crujientes.',
@@ -572,11 +575,11 @@ const guionesMuestra = <G>[
             e: 'Amasar mucho las endurece.',
           ),
           P(
-            'Fríe una bolita pequeña y pruébala para ajustar la sal.',
+            'Fríe una bolita pequeña de la masa durante 2 minutos y pruébala para ajustar la sal.',
             hc: 'No pruebes la carne picada cruda.',
           ),
           P(
-            'Tapa el bol y déjalo en la nevera.',
+            'Tapa el bol y déjalo en la nevera durante 15 minutos.',
             m: 15,
             w: 'Fría se forma mejor y no se deshace.',
             p: 'Mientras tanto, pica la cebolla, la zanahoria y el otro ajo para la salsa.',
@@ -589,7 +592,7 @@ const guionesMuestra = <G>[
         'Bolas de 30-35 g; enharinar; freír en tandas solo para dorar.',
         [
           P(
-            'Con las manos húmedas, forma bolas del tamaño de una nuez (30-35 g).',
+            'Saca el bol de la nevera: esa masa es la que formas ahora. Con las manos húmedas, forma bolas del tamaño de una nuez (30-35 g).',
             t: 'bolear',
             h: 'Lávate las manos al terminar de bolear y antes de tocar nada más.',
           ),
@@ -599,14 +602,14 @@ const guionesMuestra = <G>[
             t: 'enharinar',
           ),
           P(
-            'Fríelas en tandas en aceite caliente, dándoles la vuelta.',
+            'Fríelas en tandas en aceite caliente, dándoles la vuelta durante 4 minutos.',
             i: ['200 ml de aceite'],
             f: 'Medio-alto',
             m: 4,
             c: 'están doradas por fuera; por dentro aún crudas, se acaban en la salsa.',
             e: 'Muchas a la vez enfrían el aceite y se rompen.',
           ),
-          P('Sácalas a un plato con papel.'),
+          P('Saca las albóndigas a un plato con papel de cocina.'),
         ],
       ),
       F(
@@ -623,13 +626,13 @@ const guionesMuestra = <G>[
             t: 'pochar',
           ),
           P(
-            'Añade el vino y deja que se evapore el alcohol.',
+            'Añade el vino y deja que se evapore el alcohol durante 2 minutos.',
             i: ['100 ml de vino'],
             m: 2,
             c: 'ya no huele a alcohol.',
           ),
           P(
-            'Añade el caldo (y el tomate) y cuece.',
+            'Añade el caldo (y el tomate) y cuece durante 10 minutos.',
             i: ['400 ml de caldo'],
             m: 10,
           ),
@@ -642,7 +645,7 @@ const guionesMuestra = <G>[
         'Albóndigas en la salsa, 15-20 min tapado, moviendo la cazuela.',
         [
           P(
-            'Mete las albóndigas en la salsa, tapa y cocina a fuego suave, moviendo la cazuela de vez en cuando.',
+            'Mete las albóndigas en la salsa, tapa y cocina a fuego suave, moviendo la cazuela de vez en cuando durante 18 minutos.',
             f: 'Suave',
             m: 18,
             w: 'En la salsa se terminan de hacer y le dan cuerpo.',
@@ -681,7 +684,7 @@ const guionesMuestra = <G>[
         'Salar el pollo; picar verdura; rallar tomate; calentar caldo.',
         [
           P(
-            'Sala el pollo.',
+            'Sala el pollo troceado por todos lados.',
             i: ['600 g de pollo'],
             h: 'Tabla y cuchillo solo para el pollo crudo.',
           ),
@@ -695,7 +698,7 @@ const guionesMuestra = <G>[
             i: ['2 tomates'],
           ),
           P(
-            'Calienta el caldo con el azafrán.',
+            'Calienta el caldo con el azafrán hasta que hierva y mantenlo caliente.',
             i: ['1 l de caldo', 'azafrán'],
             w: 'El caldo frío corta la cocción del arroz.',
           ),
@@ -707,7 +710,7 @@ const guionesMuestra = <G>[
         'Dorar pollo; sofrito de pimiento y cebolla 8 min, ajo, tomate 10 min; pimentón.',
         [
           P(
-            'Dora el pollo en el aceite a fuego medio-alto y sácalo.',
+            'Dora el pollo en el aceite a fuego medio-alto durante 8 minutos y sácalo.',
             i: ['4 cdas. de aceite'],
             f: 'Medio-alto',
             m: 8,
@@ -715,7 +718,7 @@ const guionesMuestra = <G>[
             t: 'sellar',
           ),
           P(
-            'En la misma grasa, sofríe el pimiento y la cebolla.',
+            'En la misma grasa, sofríe el pimiento y la cebolla durante 8 minutos.',
             f: 'Medio',
             m: 8,
             c: 'blandos y algo dorados.',
@@ -740,27 +743,27 @@ const guionesMuestra = <G>[
         'Nacarar 1-2 min; caldo caliente; 8 min fuerte + 10 suave sin remover; reposar 5.',
         [
           P(
-            'Echa el arroz y remueve.',
+            'Echa el arroz y remueve durante 2 minutos.',
             i: ['320 g de arroz'],
             m: 2,
             c: 'los granos brillan y están algo transparentes por los bordes.',
             t: 'nacarar',
           ),
           P(
-            'Añade el caldo caliente, reparte el arroz y prueba: el caldo debe estar un punto salado.',
+            'Añade el caldo caliente, reparte el arroz y prueba de sal: el caldo debe estar un punto salado. Cuece a fuego vivo durante 8 minutos sin remover.',
             f: 'Fuerte',
             m: 8,
             e: 'A partir de aquí, no remuevas: el arroz suelta almidón y se empasta.',
           ),
           P(
-            'Baja a fuego suave y deja que se haga.',
+            'Baja a fuego suave y deja que el arroz se haga durante 10 minutos.',
             f: 'Suave',
             m: 10,
             c: 'el caldo se ha absorbido y en la superficie aparecen agujeritos.',
             p: 'Mientras tanto, prepara un paño limpio.',
           ),
           P(
-            'Apaga, cubre con el paño y deja reposar.',
+            'Apaga, cubre con el paño y deja reposar durante 5 minutos.',
             m: 5,
             c: 'el grano está hecho con un leve punto en el centro.',
             h: 'Si sobra arroz, a la nevera enseguida y cómelo al día siguiente como mucho.',
@@ -831,12 +834,12 @@ const guionesMuestra = <G>[
             hc: 'Si hay un celíaco, fríe primero sus filetes con pan rallado sin gluten, en aceite limpio.',
           ),
           P(
-            'Fríe los filetes de dos en dos, sin amontonar, dándoles la vuelta una vez.',
+            'Fríe los filetes de dos en dos, sin amontonar, dándoles la vuelta una vez durante 5 minutos.',
             m: 5,
             c: 'están dorados por igual y, al cortar uno, el centro es blanco y el jugo sale claro.',
             hc: 'Pollo siempre hecho por dentro.',
           ),
-          P('Sácalos a un plato con papel de cocina.'),
+          P('Saca los filetes a un plato con papel de cocina.'),
         ],
       ),
     ],
@@ -875,7 +878,7 @@ const guionesMuestra = <G>[
             f: 'Fuerte',
           ),
           P(
-            'Echa los mejillones, tapa y agita la cazuela de vez en cuando.',
+            'Echa los mejillones, tapa y agita la cazuela de vez en cuando durante 4 minutos.',
             m: 4,
             c: 'las conchas se abren y la carne está hinchada y anaranjada.',
             e: 'Si se pasan, quedan gomosos: sácalos según se abran.',

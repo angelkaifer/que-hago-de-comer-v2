@@ -6,8 +6,8 @@ import '../datos/proveedores.dart';
 /// Clave del ajuste de tema en la base de datos.
 const claveTema = 'tema';
 
-/// Hora a la que el tema automático pasa a oscuro («Noche en la
-/// cocina»): a las 20:00 ya se cena y la cocina pide luz suave.
+/// Hora a la que el tema automático pasa a oscuro: a las 20:00 ya se
+/// cena y la cocina pide luz suave.
 const horaOscuroAutomatico = 20;
 
 /// Hora a la que el tema automático vuelve a claro: a las 07:00 empieza
@@ -54,14 +54,14 @@ enum PreferenciaTema {
   /// Sigue el tema claro u oscuro del sistema (valor por defecto).
   sistema,
 
-  /// Claro de día y oscuro («Noche en la cocina») de 20:00 a 07:00,
-  /// según la hora local del móvil.
+  /// Claro de día y oscuro de 20:00 a 07:00, según la hora local del
+  /// móvil.
   automatico,
 
-  /// Siempre oscuro: «Noche en la cocina».
+  /// Siempre oscuro.
   oscuro,
 
-  /// Siempre claro: «Clara y directa».
+  /// Siempre claro.
   claro;
 
   /// Interpreta el valor guardado.

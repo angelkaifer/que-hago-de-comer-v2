@@ -13,6 +13,8 @@ import '../despensa/compras.dart';
 import '../despensa/textos_compras.dart';
 import '../importar/lector_entradas.dart';
 import '../l10n/app_localizations.dart';
+import '../restos/restos_vistas.dart' show abrirAnotarRestos;
+import 'ticket_pantalla.dart';
 
 /// Lo que probablemente hay en casa.
 ///
@@ -28,10 +30,11 @@ class DespensaPantalla extends ConsumerWidget {
     final textos = Textos.of(context);
     return Scaffold(
       appBar: AppBar(
-        leading: BackButton(
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.go('/cocina'),
-        ),
+        // La despensa es una pestaña: en su raíz no hay atrás. Solo lo
+        // hay si se llegó empujando desde otra pantalla.
+        leading: context.canPop()
+            ? BackButton(onPressed: () => context.pop())
+            : null,
         title: Text(textos.navDespensa),
       ),
       body: Cargando(
@@ -107,22 +110,63 @@ class _Contenido extends ConsumerWidget {
       ),
     );
     if (origen == null || !context.mounted) return;
+    await _leerTicketFoto(context, ref, origen);
+  }
+
+  /// Hace o elige la foto y la lee, siempre con pantalla de carga y,
+  /// si no se reconoce, con su pantalla de no reconocido. Nunca un
+  /// aviso abajo en blanco ni una vuelta muda a la despensa.
+  Future<void> _leerTicketFoto(
+    BuildContext context,
+    WidgetRef ref,
+    ImageSource origen,
+  ) async {
     final foto = await ImagePicker().pickImage(source: origen);
     if (foto == null || !context.mounted) return;
-    _avisar(context, textos.ticketLeyendo);
+    final navegador = Navigator.of(context);
+    // Pantalla de carga con el círculo y «Leyendo el ticket…» mientras
+    // el OCR trabaja; se quita al terminar, salga bien o mal.
+    navegador.push(
+      MaterialPageRoute<void>(builder: (_) => const PantallaLeyendoTicket()),
+    );
+    String texto;
     try {
       final documento = await ref.read(lectorEntradasProvider).fotos([
         foto.path,
       ]);
-      if (!context.mounted) return;
       // Se rehacen los renglones por posición: el OCR lee por columnas.
-      await context.push(
-        '/despensa/ticket',
-        extra: (renglonesDeTicket(documento.lineas), foto.path),
-      );
-    } on ErrorDominio catch (e) {
-      if (context.mounted) _avisar(context, e.mensaje);
+      texto = renglonesDeTicket(documento.lineas);
+    } on Object {
+      texto = '';
     }
+    if (!context.mounted) return;
+    navegador.pop();
+    if (texto.trim().isEmpty) {
+      await navegador.push(
+        MaterialPageRoute<void>(
+          builder: (contextoError) => PantallaTicketNoReconocido(
+            alReintentar: () {
+              Navigator.of(contextoError).pop();
+              // Intentarlo de nuevo lleva a hacer la foto otra vez.
+              _leerTicketFoto(context, ref, ImageSource.camera);
+            },
+          ),
+        ),
+      );
+      return;
+    }
+    await navegador.push(
+      MaterialPageRoute<void>(
+        builder: (contextoTicket) => TicketPantalla(
+          texto: texto,
+          foto: foto.path,
+          alReintentar: () {
+            Navigator.of(contextoTicket).pop();
+            _leerTicketFoto(context, ref, ImageSource.camera);
+          },
+        ),
+      ),
+    );
   }
 
   Future<void> _estropeado(
@@ -359,6 +403,13 @@ class _Contenido extends ConsumerWidget {
               onPressed: () => context.push('/despensa/no-tengo'),
               icon: const Icon(Icons.remove_shopping_cart_outlined),
               label: Text(textos.noTengoEditar(estado.noTengo.length)),
+            ),
+            // Anotar lo que ha sobrado, sin esperar a ninguna
+            // notificación: también se puede desde aquí, cuando sea.
+            OutlinedButton.icon(
+              onPressed: () => abrirAnotarRestos(context, ref),
+              icon: const Icon(Icons.kitchen_outlined),
+              label: const Text('Anotar lo que ha sobrado'),
             ),
           ],
         ),
@@ -647,16 +698,50 @@ class _SiempreState extends ConsumerState<DespensaSiemprePantalla> {
           style: tema.textTheme.labelLarge,
         ),
         const SizedBox(height: 32),
-        Text(
-          textos.sueleHaber,
-          style: tema.textTheme.titleMedium,
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          nombreLegible(b),
-          style: tema.textTheme.displaySmall,
-          textAlign: TextAlign.center,
+        // Deslizar también vale, además de los botones: a la derecha
+        // sí, siempre hay; a la izquierda no. La tarjeta no se va:
+        // responde y sale la siguiente pregunta.
+        Dismissible(
+          key: ValueKey('repaso-${b.id}'),
+          background: _FondoGesto(
+            color: tema.colorScheme.primaryContainer,
+            icono: Icons.check,
+            texto: textos.siSiempreHay,
+            alineacion: Alignment.centerLeft,
+          ),
+          secondaryBackground: _FondoGesto(
+            color: tema.colorScheme.surfaceContainerHighest,
+            icono: Icons.close,
+            texto: textos.no,
+            alineacion: Alignment.centerRight,
+          ),
+          confirmDismiss: (direccion) async {
+            _responder(b, hay: direccion == DismissDirection.startToEnd);
+            return false;
+          },
+          child: Column(
+            children: [
+              Text(
+                textos.sueleHaber,
+                style: tema.textTheme.titleMedium,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                nombreLegible(b),
+                style: tema.textTheme.displaySmall,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                textos.siempreAyudaGestos,
+                style: tema.textTheme.bodySmall?.copyWith(
+                  color: tema.colorScheme.onSurfaceVariant,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 40),
         SizedBox(

@@ -70,6 +70,13 @@ class _GastoPantallaState extends ConsumerState<GastoPantalla> {
                 ],
               ),
               const SizedBox(height: 8),
+              const Text(
+                'El control del gasto en comida de la familia: sale de '
+                'los tickets y apoya la despensa, porque lo que compras '
+                'entra en casa. Los restos también alimentan esta '
+                'cuenta: lo que se estropea se ve abajo como merma.',
+              ),
+              const SizedBox(height: 12),
               Text(
                 euros(r.total),
                 style: tema.textTheme.displaySmall?.copyWith(

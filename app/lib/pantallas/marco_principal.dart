@@ -4,11 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 
-/// Marco con las cuatro pestañas: Ideas de hoy, Recetario, Cocina y Casa.
+/// Marco con las cuatro pestañas: Ideas de hoy, Recetario, Despensa y Casa.
 ///
 /// Los ajustes van arriba (en Ideas de hoy y en Casa), no en la barra: la barra es
-/// para lo de cada día. Despensa, comensales e historial viven dentro de
-/// Cocina y Casa, sin pestaña propia.
+/// para lo de cada día. La tercera pestaña es la despensa, tal cual: elegir
+/// plato es del recetario y lo último comido, del historial. Comensales e
+/// historial viven dentro de Casa, sin pestaña propia.
 class MarcoPrincipal extends ConsumerWidget {
   /// Crea el marco alrededor de la rama activa.
   const MarcoPrincipal({required this.navegacion, super.key});
@@ -38,10 +39,15 @@ class MarcoPrincipal extends ConsumerWidget {
             selectedIcon: const Icon(Icons.menu_book),
             label: textos.navRecetario,
           ),
+          const NavigationDestination(
+            icon: Icon(Icons.restaurant_menu_outlined),
+            selectedIcon: Icon(Icons.restaurant_menu),
+            label: 'Dietas',
+          ),
           NavigationDestination(
-            icon: const Icon(Icons.soup_kitchen_outlined),
-            selectedIcon: const Icon(Icons.soup_kitchen),
-            label: textos.navCocina,
+            icon: const Icon(Icons.kitchen_outlined),
+            selectedIcon: const Icon(Icons.kitchen),
+            label: textos.navDespensa,
           ),
           NavigationDestination(
             icon: const Icon(Icons.home_outlined),

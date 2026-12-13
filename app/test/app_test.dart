@@ -89,6 +89,11 @@ void main() {
     expect(find.text(primera), findsNothing);
 
     await tocar(tester, find.text('Hacemos esta').first);
+    // Si la idea deja a Lucía fuera, avisa por nombre antes de apuntar.
+    if (find.text('Apuntarlo así').evaluate().isNotEmpty) {
+      expect(find.textContaining('Lucía no podría comerlo'), findsWidgets);
+      await tocar(tester, find.text('Apuntarlo así'));
+    }
     expect(find.text('Apuntada como comida de hoy'), findsOneWidget);
     await buscar(tester, find.text('Ingredientes'));
     expect(find.text('Ingredientes'), findsOneWidget);
@@ -103,6 +108,9 @@ void main() {
 
     await tocar(tester, find.text('Dame tres ideas'));
     await tocar(tester, find.text('Hacemos esta').first);
+    if (find.text('Apuntarlo así').evaluate().isNotEmpty) {
+      await tocar(tester, find.text('Apuntarlo así'));
+    }
     await tocar(tester, find.byType(BackButton));
 
     expect(find.text('Esta semana'), findsOneWidget);
@@ -141,10 +149,10 @@ void main() {
 
     await tester.tap(find.byTooltip('Ajustes'));
     await tester.pumpAndSettle();
-    await tocar(tester, find.text('Noche en la cocina'));
+    await tocar(tester, find.text('Oscuro'));
     expect(modo(), ThemeMode.dark);
 
-    await tocar(tester, find.text('Clara y directa'));
+    await tocar(tester, find.text('Claro'));
     expect(modo(), ThemeMode.light);
   });
 

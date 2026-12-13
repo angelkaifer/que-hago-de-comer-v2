@@ -246,9 +246,10 @@ void main() {
       ),
     );
     expect(find.text('¿Qué tal Lentejas estofadas?'), findsNothing);
+    // La cola de «¿qué tal?» queda vacía.
     expect(
       await tester.runAsync(() => RepositorioAjustesSql(db).leer('que_tal')),
-      '',
+      '[]',
     );
   });
 

@@ -51,7 +51,7 @@ const guionesLegumbrePasta = <G>[
         'Pochar la verdura en aceite a fuego medio; pimentón fuera del fuego.',
         [
           P(
-            'Calienta el aceite en la olla a fuego medio y pocha la verdura.',
+            'Calienta el aceite en la olla a fuego medio y pocha la verdura durante 8 minutos.',
             i: ['3 cdas. de aceite'],
             f: 'Medio',
             m: 8,
@@ -76,7 +76,7 @@ const guionesLegumbrePasta = <G>[
             f: 'Fuerte',
           ),
           P(
-            'Baja el fuego, tapa a medias y deja que se haga despacio. Remueve de vez en cuando.',
+            'Baja el fuego, tapa a medias y deja que se haga despacio. Remueve de vez en cuando durante 30 minutos.',
             f: 'Bajo',
             m: 30,
             c: 'las lentejas están tiernas y la patata se deshace al apretarla.',
@@ -122,7 +122,7 @@ const guionesLegumbrePasta = <G>[
             w: 'El líquido del bote es salado y espeso.',
           ),
           P(
-            'Fríe los ajos enteros pelados y el pan en el aceite a fuego medio y sácalos.',
+            'Fríe los ajos enteros pelados y el pan en el aceite a fuego medio durante 3 minutos y sácalos.',
             i: ['3 ajos', '1 rebanada de pan', '5 cdas. de aceite'],
             f: 'Medio',
             m: 3,
@@ -138,7 +138,7 @@ const guionesLegumbrePasta = <G>[
       ),
       F('Espinacas', '6 min', 'Espinacas en el mismo aceite hasta que bajen.', [
         P(
-          'En el mismo aceite, echa las espinacas a puñados y remueve.',
+          'En el mismo aceite, echa las espinacas a puñados y rehógalas durante 4 minutos, removiendo.',
           i: ['300 g de espinacas'],
           f: 'Medio',
           m: 4,
@@ -153,7 +153,7 @@ const guionesLegumbrePasta = <G>[
           i: ['200 ml de agua'],
         ),
         P(
-          'Cuece a fuego suave, moviendo la cazuela en vaivén.',
+          'Cuece a fuego suave, moviendo la cazuela en vaivén durante 8 minutos.',
           f: 'Bajo',
           m: 8,
           c: 'la salsa envuelve los garbanzos.',
@@ -223,7 +223,7 @@ const guionesLegumbrePasta = <G>[
             e: 'Echarlos en agua fría los endurece.',
           ),
           P(
-            'Baja el fuego al mínimo y cuece tapado a medias.',
+            'Baja el fuego al mínimo y cuece tapado a medias durante 2 horas y media.',
             f: 'Bajo',
             m: 150,
             t: 'cocer a fuego suave',
@@ -238,13 +238,13 @@ const guionesLegumbrePasta = <G>[
         'Zanahoria, apio y patatas los últimos 30 min; chorizo y repollo aparte.',
         [
           P(
-            'Añade las zanahorias, el apio y las patatas peladas enteras. Sala.',
+            'Añade las zanahorias, el apio y las patatas peladas enteras, sala y cuece durante 30 minutos más.',
             i: ['2 zanahorias', '1 rama de apio', '4 patatas'],
             m: 30,
             c: 'las patatas se pinchan sin esfuerzo.',
           ),
           P(
-            'Mientras, cuece el chorizo y el repollo en un cazo con agua aparte.',
+            'Mientras, cuece el chorizo y el repollo en un cazo con agua aparte durante 20 minutos.',
             i: ['1 chorizo', '1/4 de repollo'],
             m: 20,
             w: 'El chorizo cocido en la olla tiñe y engrasa el caldo.',
@@ -287,7 +287,7 @@ const guionesLegumbrePasta = <G>[
         'Pochar cebolla y pimiento; calabacín; tomate rallado hasta que espese.',
         [
           P(
-            'Pica la cebolla y el pimiento en dados y pocha en el aceite.',
+            'Pica la cebolla y el pimiento en dados y pocha en el aceite durante 10 minutos.',
             i: ['1 cebolla', '1 pimiento rojo', '3 cdas. de aceite'],
             f: 'Medio',
             m: 10,
@@ -295,13 +295,13 @@ const guionesLegumbrePasta = <G>[
             c: 'la cebolla está transparente.',
           ),
           P(
-            'Añade el calabacín en dados y rehoga.',
+            'Añade el calabacín en dados y rehoga durante 4 minutos.',
             i: ['1 calabacín'],
             m: 4,
             t: 'rehogar',
           ),
           P(
-            'Ralla los tomates, añádelos con el pimentón y deja que se haga.',
+            'Ralla los tomates, añádelos con el pimentón y deja que se haga durante 6 minutos.',
             i: ['2 tomates', '1 cdta. de pimentón'],
             m: 6,
             c: 'el tomate ha perdido el agua y el aceite brilla por los bordes.',
@@ -315,7 +315,7 @@ const guionesLegumbrePasta = <G>[
           i: ['600 g de alubias', '300 ml de agua'],
         ),
         P(
-          'Cuece a fuego suave moviendo la cazuela, sin remover con cuchara.',
+          'Cuece a fuego suave moviendo la cazuela, sin remover con cuchara durante 10 minutos.',
           f: 'Bajo',
           m: 10,
           t: 'cocer a fuego suave',
@@ -373,7 +373,7 @@ const guionesLegumbrePasta = <G>[
         'Fuego mínimo 2 h 30 min; asustar 3 veces; azafrán a media cocción.',
         [
           P(
-            'Baja al mínimo y cuece sin tapar del todo. No remuevas: mueve la olla por las asas.',
+            'Baja al mínimo y cuece sin tapar del todo durante 2 horas y media. No remuevas: mueve la olla por las asas.',
             f: 'Mínimo',
             m: 150,
             t: 'cocer a fuego suave',
@@ -392,7 +392,7 @@ const guionesLegumbrePasta = <G>[
       ),
       F('Servir', '10 min', 'Reposar; servir el compango troceado aparte.', [
         P(
-          'Apaga y deja reposar. Saca el compango, trocéalo y sírvelo aparte.',
+          'Apaga y deja reposar la fabada durante 10 minutos. Saca el compango, trocéalo y sírvelo aparte.',
           m: 10,
           t: 'reposar',
           h: 'Si sobra, a la nevera en menos de 2 horas.',
@@ -482,7 +482,7 @@ const guionesLegumbrePasta = <G>[
             t: 'triturar',
           ),
           P(
-            'Añade el agua fría a cucharadas y sigue triturando.',
+            'Añade el agua fría a cucharadas y sigue triturando durante 3 minutos.',
             i: ['agua fría'],
             m: 3,
             c: 'está liso y cae lento de la cuchara.',
@@ -528,45 +528,40 @@ const guionesLegumbrePasta = <G>[
     [
       F('Huevos', '12 min', 'Cocer los huevos 10 min y enfriar.', [
         P(
-          'Cuece los huevos en agua hirviendo y pásalos a agua fría.',
+          'Cuece los huevos en agua hirviendo durante 10 minutos y pásalos a agua fría.',
           i: ['2 huevos'],
           m: 10,
           h: 'Lávate las manos después de tocar huevos crudos.',
         ),
       ]),
-      F(
-        'Sofrito',
-        '12 min',
-        'Pochar cebolla y ajo; pimentón fuera del fuego.',
-        [
-          P(
-            'Pocha la cebolla y el ajo picados en el aceite.',
-            i: ['1 cebolla', '2 ajos', '3 cdas. de aceite'],
-            f: 'Medio',
-            m: 10,
-            t: 'pochar',
-          ),
-          P(
-            'Aparta del fuego y añade el pimentón.',
-            i: ['1 cdta. de pimentón'],
-            e: 'Quemado amarga.',
-          ),
-        ],
-      ),
+      F('Sofrito', '12 min', 'Pochar cebolla y ajo; pimentón fuera del fuego.', [
+        P(
+          'Pocha la cebolla y el ajo picados en el aceite durante 10 minutos.',
+          i: ['1 cebolla', '2 ajos', '3 cdas. de aceite'],
+          f: 'Medio',
+          m: 10,
+          t: 'pochar',
+        ),
+        P(
+          'Aparta del fuego y añade el pimentón.',
+          i: ['1 cdta. de pimentón'],
+          e: 'Quemado amarga.',
+        ),
+      ]),
       F(
         'Potaje',
         '25 min',
         'Garbanzos, agua y espinacas 15 min; bacalao 5 min suave.',
         [
           P(
-            'Añade los garbanzos enjuagados, el agua y las espinacas.',
+            'Añade los garbanzos enjuagados, el agua y las espinacas, y cuece durante 15 minutos.',
             i: ['400 g de garbanzos', '1 l de agua', '300 g de espinacas'],
             f: 'Medio',
             m: 15,
             t: 'cocer a fuego suave',
           ),
           P(
-            'Añade el bacalao y cuece muy suave. Prueba antes de salar.',
+            'Añade el bacalao y cuece muy suave durante 5 minutos. Prueba antes de salar.',
             i: ['250 g de bacalao'],
             f: 'Bajo',
             m: 5,
@@ -605,7 +600,7 @@ const guionesLegumbrePasta = <G>[
         'Pochar cebolla, pimiento y zanahoria; pimentón fuera del fuego.',
         [
           P(
-            'Pica la verdura en dados pequeños y pocha en el aceite.',
+            'Pica la verdura en dados pequeños y pocha en el aceite durante 10 minutos.',
             i: ['1 cebolla', '1 pimiento', '1 zanahoria', '3 cdas. de aceite'],
             f: 'Medio',
             m: 10,
@@ -619,7 +614,7 @@ const guionesLegumbrePasta = <G>[
       ),
       F('Guisar', '25 min', 'Agua y arroz 18 min; judías los últimos 5 min.', [
         P(
-          'Añade el agua, sala y cuando hierva echa el arroz.',
+          'Añade el agua, sala y, cuando hierva, echa el arroz y cuece durante 18 minutos.',
           i: ['1 l de agua', '100 g de arroz'],
           f: 'Medio',
           m: 18,
@@ -627,13 +622,13 @@ const guionesLegumbrePasta = <G>[
           e: 'Si espesa demasiado, añade agua caliente.',
         ),
         P(
-          'Añade las judías enjuagadas y calienta a fuego suave.',
+          'Añade las judías enjuagadas y calienta a fuego suave durante 5 minutos.',
           i: ['400 g de judías'],
           m: 5,
           t: 'cocer a fuego suave',
         ),
         P(
-          'Deja reposar antes de servir.',
+          'Deja reposar el potaje 5 minutos antes de servir.',
           m: 5,
           t: 'reposar',
           h: 'Si sobra, a la nevera en menos de 2 horas; el arroz cocido no debe quedarse a temperatura ambiente.',
@@ -721,14 +716,14 @@ const guionesLegumbrePasta = <G>[
       ),
       F('Sofrito', '12 min', 'Cebolla y ajo pochados; tomate; vino reducido.', [
         P(
-          'Pocha la cebolla y el ajo picados en el resto del aceite.',
+          'Pocha la cebolla y el ajo picados en el resto del aceite durante 8 minutos.',
           i: ['1 cebolla', '2 ajos'],
           f: 'Medio',
           m: 8,
           t: 'pochar',
         ),
         P(
-          'Añade el tomate rallado y luego el vino.',
+          'Añade el tomate rallado y sofríelo; luego echa el vino y deja que se evapore, 4 minutos en total.',
           i: ['1 tomate', '100 ml de vino'],
           m: 4,
           t: 'reducir',
@@ -737,12 +732,12 @@ const guionesLegumbrePasta = <G>[
       ]),
       F('Juntar', '6 min', 'Garbanzos y caldo 4 min; langostinos 2 min.', [
         P(
-          'Añade los garbanzos y el caldo; sala.',
+          'Añade los garbanzos y el caldo, sala y cuece durante 4 minutos.',
           i: ['400 g de garbanzos'],
           m: 4,
         ),
         P(
-          'Echa los langostinos y apaga cuando cambien de color.',
+          'Echa los langostinos, cuece durante 2 minutos y apaga en cuanto cambien de color.',
           m: 2,
           c: 'están rosados y opacos.',
           e: 'Más tiempo los deja gomosos.',
@@ -794,7 +789,7 @@ const guionesLegumbrePasta = <G>[
             t: 'triturar',
           ),
           P(
-            'Añade la harina y deja la masa en la nevera.',
+            'Añade la harina y deja la masa en la nevera durante 10 minutos.',
             i: ['2 cdas. de harina'],
             m: 10,
           ),
@@ -806,7 +801,7 @@ const guionesLegumbrePasta = <G>[
       ),
       F('Freír', '15 min', 'Aceite a 175 °C; tandas de 3-4 min; escurrir.', [
         P(
-          'Calienta el aceite y fríe en tandas pequeñas.',
+          'Calienta el aceite y fríe los falafel en tandas pequeñas durante 4 minutos, dándoles la vuelta.',
           i: ['500 ml de aceite'],
           f: 'Medio-alto',
           m: 4,
@@ -839,17 +834,20 @@ const guionesLegumbrePasta = <G>[
     [
       F('Sofrito', '10 min', 'Pochar cebolla; pimentón fuera del fuego.', [
         P(
-          'Pocha la cebolla picada en el aceite.',
+          'Pocha la cebolla picada en el aceite durante 8 minutos.',
           i: ['1 cebolla', '3 cdas. de aceite'],
           f: 'Medio',
           m: 8,
           t: 'pochar',
         ),
-        P('Aparta y añade el pimentón.', i: ['1 cdta. de pimentón']),
+        P(
+          'Aparta la olla del fuego y añade el pimentón, para que no se queme.',
+          i: ['1 cdta. de pimentón'],
+        ),
       ]),
       F('Cocer', '30 min', 'Calabaza, patata y agua 20 min; garbanzos 8 min.', [
         P(
-          'Añade la calabaza y la patata en trozos y el agua. Sala.',
+          'Añade la calabaza y la patata en trozos y el agua, sala y cuece durante 20 minutos.',
           i: ['300 g de calabaza', '1 patata', '800 ml de agua'],
           f: 'Medio',
           m: 20,
@@ -857,13 +855,13 @@ const guionesLegumbrePasta = <G>[
           t: 'cocer a fuego suave',
         ),
         P(
-          'Añade los garbanzos enjuagados y cuece suave. Aplasta unos trozos de calabaza contra la olla.',
+          'Añade los garbanzos enjuagados y cuece suave durante 8 minutos. Aplasta unos trozos de calabaza contra la olla para espesar.',
           i: ['400 g de garbanzos'],
           m: 8,
           w: 'Así espesa sin harina.',
         ),
         P(
-          'Reposa antes de servir.',
+          'Reposa antes de servir durante 5 minutos.',
           m: 5,
           t: 'reposar',
           h: 'Si sobra, a la nevera en menos de 2 horas.',
@@ -895,7 +893,7 @@ const guionesLegumbrePasta = <G>[
           h: 'El puerro guarda tierra entre las capas: ábrelo y lávalo bajo el grifo.',
         ),
         P(
-          'Pocha la verdura en el aceite.',
+          'Pocha la verdura en el aceite durante 10 minutos.',
           i: ['3 cdas. de aceite'],
           f: 'Medio',
           m: 10,
@@ -904,13 +902,13 @@ const guionesLegumbrePasta = <G>[
       ]),
       F('Guisar', '30 min', 'Patata cascada y agua 20 min; alubias 8 min.', [
         P(
-          'Añade la patata cascada y el agua. Sala.',
+          'Añade la patata cascada y el agua, sala y cuece durante 20 minutos.',
           i: ['1 patata', '700 ml de agua'],
           m: 20,
           t: 'cascar',
         ),
         P(
-          'Añade las alubias enjuagadas y cuece suave.',
+          'Añade las alubias enjuagadas y cuece suave durante 8 minutos.',
           i: ['400 g de alubias'],
           m: 8,
           t: 'cocer a fuego suave',
@@ -942,14 +940,14 @@ const guionesLegumbrePasta = <G>[
         'Pochar cebolla y ajo; tomate con azúcar y sal 12 min.',
         [
           P(
-            'Pocha la cebolla y el ajo picados en el aceite.',
+            'Pocha la cebolla y el ajo picados en el aceite durante 7 minutos.',
             i: ['1 cebolla', '1 ajo', '3 cdas. de aceite'],
             f: 'Medio',
             m: 7,
             t: 'pochar',
           ),
           P(
-            'Añade el tomate, el azúcar y la sal y deja que reduzca.',
+            'Añade el tomate, el azúcar y la sal y deja que reduzca durante 12 minutos.',
             i: ['500 g de tomate', '1 cdta. de azúcar'],
             f: 'Medio-bajo',
             m: 12,
@@ -1006,7 +1004,7 @@ const guionesLegumbrePasta = <G>[
           t: 'picar en dados',
         ),
         P(
-          'Pocha en el aceite.',
+          'Pocha la cebolla, la zanahoria y el apio picados en el aceite durante 10 minutos.',
           i: ['3 cdas. de aceite'],
           f: 'Medio',
           m: 10,
@@ -1016,7 +1014,7 @@ const guionesLegumbrePasta = <G>[
       ]),
       F('Carne', '8 min', 'Subir el fuego y dorar la carne deshaciéndola.', [
         P(
-          'Sube el fuego, añade la carne y deshazla con la cuchara.',
+          'Sube el fuego, añade la carne y deshazla con la cuchara durante 6 minutos.',
           i: ['400 g de carne picada'],
           f: 'Fuerte',
           m: 6,
@@ -1028,7 +1026,7 @@ const guionesLegumbrePasta = <G>[
       ]),
       F('Salsa', '30 min', 'Tomate, sal y pimienta; 25 min a fuego suave.', [
         P(
-          'Añade el tomate, sal y pimienta, y deja cocer tapado a medias.',
+          'Añade el tomate, sal y pimienta, y deja cocer tapado a medias durante 25 minutos.',
           i: ['400 g de tomate'],
           f: 'Bajo',
           m: 25,
@@ -1037,7 +1035,7 @@ const guionesLegumbrePasta = <G>[
           p: 'En los últimos 12 minutos, cuece la pasta.',
         ),
         P(
-          'Cuece los espaguetis al dente, escúrrelos y mézclalos con la salsa.',
+          'Cuece los espaguetis al dente durante 10 minutos, escúrrelos y mézclalos con la salsa.',
           i: ['400 g de espaguetis', '4 l de agua'],
           m: 10,
           t: 'cocer la pasta',
@@ -1075,7 +1073,7 @@ const guionesLegumbrePasta = <G>[
             p: 'Pon a hervir el agua de la pasta.',
           ),
           P(
-            'Saltea la verdura en dos tandas con el aceite. Sala al final.',
+            'Saltea la verdura en dos tandas con el aceite durante 8 minutos. Sala al final.',
             i: ['4 cdas. de aceite'],
             f: 'Fuerte',
             m: 8,
@@ -1087,7 +1085,7 @@ const guionesLegumbrePasta = <G>[
       ),
       F('Pasta', '12 min', 'Pasta al dente; mezclar con verdura y orégano.', [
         P(
-          'Cuece la pasta al dente.',
+          'Cuece la pasta al dente durante 10 minutos.',
           i: ['400 g de pasta', '4 l de agua'],
           f: 'Fuerte',
           m: 10,
@@ -1131,7 +1129,7 @@ const guionesLegumbrePasta = <G>[
             hc: 'Marisco crudo: en la nevera hasta usarlo y lávate las manos después.',
           ),
           P(
-            'Sofríe el calamar con el ajo picado; añade el tomate rallado y el pimentón.',
+            'Sofríe el calamar con el ajo picado; añade el tomate rallado y el pimentón y sofríe todo junto durante 5 minutos.',
             i: [
               '200 g de calamar',
               '2 ajos',
@@ -1149,7 +1147,7 @@ const guionesLegumbrePasta = <G>[
         'Tostar fideos; caldo caliente; 10 min fuerte + 5 suave; gambas encima.',
         [
           P(
-            'Añade los fideos y remueve hasta que se tuesten.',
+            'Añade los fideos y remueve durante 3 minutos, hasta que se tuesten.',
             i: ['400 g de fideos'],
             f: 'Medio',
             m: 3,
@@ -1157,20 +1155,20 @@ const guionesLegumbrePasta = <G>[
             t: 'nacarar',
           ),
           P(
-            'Vierte el caldo caliente, sala y reparte los fideos. No remuevas más.',
+            'Vierte el caldo caliente, sala y reparte los fideos. Cuece a fuego fuerte durante 10 minutos sin remover.',
             i: ['1 l de caldo'],
             f: 'Fuerte',
             m: 10,
             e: 'Caldo frío corta la cocción y quedan pastosos.',
           ),
           P(
-            'Baja el fuego, coloca las gambas encima y deja que se seque.',
+            'Baja el fuego, coloca las gambas encima y deja que se seque durante 5 minutos.',
             f: 'Bajo',
             m: 5,
             c: 'no queda caldo y los fideos de arriba se levantan.',
           ),
           P(
-            'Reposa antes de servir.',
+            'Deja reposar la fideuá 5 minutos antes de servir.',
             m: 5,
             t: 'reposar',
             h: 'Se sirve recién hecha: el marisco no se guarda para otro día.',
@@ -1213,7 +1211,7 @@ const guionesLegumbrePasta = <G>[
             i: ['2 latas de atún', '400 g de tomate frito'],
           ),
           P(
-            'Cubre con el queso y gratina.',
+            'Cubre con el queso y gratina con el grill a 220 °C durante 8 minutos.',
             i: ['100 g de queso'],
             m: 8,
             c: 'el queso burbujea con manchas doradas.',
@@ -1240,7 +1238,7 @@ const guionesLegumbrePasta = <G>[
     [
       F('Caldo', '20 min', 'Pechuga, zanahoria y apio en el caldo 15 min.', [
         P(
-          'Calienta el caldo con la pechuga, la zanahoria en rodajas y el apio picado.',
+          'Cuece la pechuga en el caldo con la zanahoria en rodajas y el apio picado durante 15 minutos.',
           i: ['1,5 l de caldo', '1 pechuga', '1 zanahoria', '1 rama de apio'],
           f: 'Medio',
           m: 15,
@@ -1255,7 +1253,7 @@ const guionesLegumbrePasta = <G>[
       ]),
       F('Fideos', '5 min', 'Fideos 3-4 min; volver el pollo.', [
         P(
-          'Echa los fideos y cuece lo que indique el paquete.',
+          'Echa los fideos y cuécelos durante 4 minutos, lo que indique el paquete.',
           i: ['150 g de fideos'],
           m: 4,
           e: 'Si los dejas más, absorben todo el caldo.',
@@ -1287,14 +1285,14 @@ const guionesLegumbrePasta = <G>[
     [
       F('Relleno', '25 min', 'Pochar cebolla; dorar carne; tomate 15 min.', [
         P(
-          'Pocha la cebolla picada en el aceite.',
+          'Pocha la cebolla picada en el aceite durante 7 minutos.',
           i: ['1 cebolla', '3 cdas. de aceite'],
           f: 'Medio',
           m: 7,
           t: 'pochar',
         ),
         P(
-          'Sube el fuego y dora la carne deshaciéndola.',
+          'Sube el fuego y dora la carne deshaciéndola durante 5 minutos.',
           i: ['500 g de carne'],
           f: 'Fuerte',
           m: 5,
@@ -1302,7 +1300,7 @@ const guionesLegumbrePasta = <G>[
           h: 'Lávate las manos tras tocar la carne cruda.',
         ),
         P(
-          'Añade el tomate, sal y pimienta y deja reducir.',
+          'Añade el tomate, sal y pimienta y deja reducir durante 15 minutos.',
           i: ['400 g de tomate'],
           f: 'Bajo',
           m: 15,
@@ -1316,14 +1314,14 @@ const guionesLegumbrePasta = <G>[
         'Mantequilla y harina 2 min; leche poco a poco; nuez moscada.',
         [
           P(
-            'Derrite la mantequilla, añade la harina y remueve.',
+            'Derrite la mantequilla, añade la harina y remueve durante 2 minutos.',
             i: ['50 g de mantequilla', '50 g de harina'],
             f: 'Medio-bajo',
             m: 2,
             c: 'huele a galleta y no a harina cruda.',
           ),
           P(
-            'Añade la leche poco a poco sin dejar de batir. Sala y añade nuez moscada.',
+            'Añade la leche poco a poco sin dejar de batir durante 6 minutos. Sala y añade nuez moscada.',
             i: ['500 ml de leche'],
             m: 6,
             t: 'bechamel',
@@ -1342,13 +1340,13 @@ const guionesLegumbrePasta = <G>[
             f: 'Horno 200 °C',
           ),
           P(
-            'Termina con placas, el resto de bechamel y el queso. Hornea.',
+            'Termina con placas, el resto de bechamel y el queso. Hornea a 200 °C durante 25 minutos.',
             i: ['100 g de queso'],
             m: 25,
             c: 'los bordes burbujean.',
           ),
           P(
-            'Gratina y deja reposar antes de cortar.',
+            'Gratina con el grill durante 5 minutos, hasta que la superficie se dore.',
             m: 5,
             t: 'gratinar',
             hc: 'Saca la fuente con guantes de horno.',
@@ -1385,7 +1383,7 @@ const guionesLegumbrePasta = <G>[
         'Almejas en agua fría con sal 30 min en la nevera.',
         [
           P(
-            'Pon las almejas en agua fría con sal en la nevera para que suelten la arena.',
+            'Pon las almejas en agua fría con sal en la nevera para que suelten la arena durante 30 minutos.',
             i: ['500 g de almejas'],
             m: 30,
             hc: 'Tira las almejas rotas o abiertas que no se cierran al golpearlas.',
@@ -1398,14 +1396,14 @@ const guionesLegumbrePasta = <G>[
         'Ajo laminado sin dorar; vino; almejas tapadas hasta que abran.',
         [
           P(
-            'Calienta el aceite con el ajo laminado y la guindilla a fuego suave.',
+            'Calienta el aceite con el ajo laminado y la guindilla a fuego suave durante 2 minutos.',
             i: ['3 ajos', '5 cdas. de aceite', 'guindilla'],
             f: 'Bajo',
             m: 2,
             c: 'el ajo baila en el aceite sin tomar color.',
           ),
           P(
-            'Sube el fuego, añade las almejas escurridas y el vino, y tapa.',
+            'Sube el fuego, añade las almejas escurridas y el vino, tapa y cuece durante 3 minutos, hasta que se abran.',
             i: ['100 ml de vino'],
             f: 'Fuerte',
             m: 3,
@@ -1460,7 +1458,7 @@ const guionesLegumbrePasta = <G>[
     [
       F('Pasta', '12 min', 'Pasta al dente; enfriar bajo el grifo.', [
         P(
-          'Cuece la pasta al dente.',
+          'Cuece la pasta al dente durante 10 minutos.',
           i: ['300 g de pasta', '3 l de agua'],
           f: 'Fuerte',
           m: 10,
@@ -1520,7 +1518,7 @@ const guionesLegumbrePasta = <G>[
         'Chorizo hasta que suelte grasa; cebolla; tomate 12 min.',
         [
           P(
-            'Dora el chorizo en rodajas finas en el aceite.',
+            'Dora el chorizo en rodajas finas en el aceite durante 3 minutos.',
             i: ['150 g de chorizo', '2 cdas. de aceite'],
             f: 'Medio',
             m: 3,
@@ -1528,13 +1526,13 @@ const guionesLegumbrePasta = <G>[
             t: 'sofreír',
           ),
           P(
-            'Añade la cebolla picada y pocha.',
+            'Añade la cebolla picada y pocha durante 6 minutos.',
             i: ['1 cebolla'],
             m: 6,
             t: 'pochar',
           ),
           P(
-            'Añade el tomate y sal y deja reducir.',
+            'Añade el tomate y sal y deja reducir durante 12 minutos.',
             i: ['400 g de tomate'],
             f: 'Bajo',
             m: 12,
@@ -1549,7 +1547,7 @@ const guionesLegumbrePasta = <G>[
         'Macarrones al dente con la salsa; queso y gratinar si quieres.',
         [
           P(
-            'Cuece los macarrones al dente y mézclalos con la salsa.',
+            'Cuece los macarrones al dente durante 10 minutos, escúrrelos y mézclalos con la salsa.',
             i: ['400 g de macarrones', '4 l de agua'],
             m: 10,
             t: 'cocer la pasta',
@@ -1583,7 +1581,7 @@ const guionesLegumbrePasta = <G>[
     [
       F('Pasta', '10 min', 'Tallarines al dente; guardar un vaso del agua.', [
         P(
-          'Cuece los tallarines al dente y guarda un vaso del agua de cocción.',
+          'Cuece los tallarines al dente durante 9 minutos y guarda un vaso del agua de cocción.',
           i: ['400 g de tallarines', '4 l de agua'],
           f: 'Fuerte',
           m: 9,
@@ -1597,14 +1595,14 @@ const guionesLegumbrePasta = <G>[
         'Ajo y guindilla a fuego suave; gambas 2 min; pasta y perejil.',
         [
           P(
-            'Calienta el aceite con el ajo laminado y la guindilla a fuego suave.',
+            'Calienta el aceite con el ajo laminado y la guindilla a fuego suave durante 2 minutos.',
             i: ['4 ajos', '6 cdas. de aceite', 'guindilla'],
             f: 'Bajo',
             m: 2,
             e: 'Ajo dorado oscuro amarga.',
           ),
           P(
-            'Sube el fuego y saltea las gambas con sal.',
+            'Sube el fuego y saltea las gambas con sal durante 2 minutos.',
             i: ['300 g de gambas'],
             f: 'Fuerte',
             m: 2,
@@ -1645,7 +1643,7 @@ const guionesLegumbrePasta = <G>[
         'Tostar piñones; triturar con albahaca, ajo, queso y aceite.',
         [
           P(
-            'Tuesta los piñones en la sartén sin aceite, moviéndolos.',
+            'Tuesta los piñones en la sartén sin aceite, moviéndolos durante 3 minutos.',
             i: ['50 g de piñones'],
             f: 'Medio-bajo',
             m: 3,
@@ -1666,7 +1664,7 @@ const guionesLegumbrePasta = <G>[
         'Pasta al dente; mezclar fuera del fuego con pesto y agua de cocción.',
         [
           P(
-            'Cuece la pasta al dente y guarda un vaso del agua.',
+            'Cuece la pasta al dente durante 10 minutos y guarda un vaso del agua de cocción.',
             i: ['400 g de pasta', '4 l de agua'],
             m: 10,
             t: 'cocer la pasta',
@@ -1710,14 +1708,14 @@ const guionesLegumbrePasta = <G>[
       ),
       F('Relleno', '12 min', 'Pochar cebolla; pollo picado y tomate.', [
         P(
-          'Pocha la cebolla picada en el aceite.',
+          'Pocha la cebolla picada en el aceite durante 8 minutos.',
           i: ['1 cebolla', '3 cdas. de aceite'],
           f: 'Medio',
           m: 8,
           t: 'pochar',
         ),
         P(
-          'Añade el pollo picado fino y el tomate, y rehoga.',
+          'Añade el pollo picado fino y el tomate, y rehoga durante 3 minutos.',
           i: ['400 g de pollo', '2 cdas. de tomate frito'],
           m: 3,
           t: 'rehogar',
@@ -1725,7 +1723,7 @@ const guionesLegumbrePasta = <G>[
       ]),
       F('Bechamel', '10 min', 'Bechamel; 3 cucharadas al relleno.', [
         P(
-          'Haz la bechamel: mantequilla y harina 2 minutos, luego la leche poco a poco. Sal y nuez moscada.',
+          'Haz la bechamel: mantequilla y harina 2 minutos, luego la leche poco a poco, unos 8 minutos en total. Sal y nuez moscada.',
           i: ['50 g de mantequilla', '50 g de harina', '600 ml de leche'],
           m: 8,
           t: 'bechamel',
@@ -1746,12 +1744,12 @@ const guionesLegumbrePasta = <G>[
             f: 'Horno 200 °C',
           ),
           P(
-            'Cubre con la bechamel y el queso y hornea.',
+            'Cubre con la bechamel y el queso y hornea a 200 °C durante 15 minutos.',
             i: ['80 g de queso'],
             m: 15,
           ),
           P(
-            'Gratina hasta que se dore.',
+            'Gratina con el grill durante 5 minutos, hasta que se dore.',
             m: 5,
             t: 'gratinar',
             hc: 'Saca la fuente con guantes de horno.',

@@ -10,6 +10,8 @@ import '../comun/reloj.dart';
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../hoy/anadir_plato.dart';
+import '../hoy/dietas_guardadas.dart';
+import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
 
 /// Clave del menú guardado (JSON de [MenuPropuesto]).
@@ -17,6 +19,10 @@ const claveMenu = 'menu_propuesto';
 
 /// Clave del patrón elegido para el menú.
 const clavePatronMenu = 'patron_menu';
+
+/// Clave del menú fijado (`1` sí): a la hora de cocinar se enseña ese
+/// plato, sin «Dame 3 ideas».
+const claveMenuFijado = 'menu_fijado';
 
 /// Estado del menú: patrón, tramo visible y menú propuesto.
 class EstadoMenu {
@@ -26,6 +32,7 @@ class EstadoMenu {
     required this.dias,
     required this.desde,
     this.menu,
+    this.fijado = false,
   });
 
   /// Patrón elegido.
@@ -40,17 +47,22 @@ class EstadoMenu {
   /// Menú propuesto y guardado, o null si aún no se ha propuesto.
   final MenuPropuesto? menu;
 
+  /// Menú fijado para el tramo: manda a la hora de cocinar.
+  final bool fijado;
+
   /// Copia con cambios.
   EstadoMenu copiar({
     PatronAlimentario? patron,
     int? dias,
     Dia? desde,
     MenuPropuesto? menu,
+    bool? fijado,
   }) => EstadoMenu(
     patron: patron ?? this.patron,
     dias: dias ?? this.dias,
     desde: desde ?? this.desde,
     menu: menu ?? this.menu,
+    fijado: fijado ?? this.fijado,
   );
 }
 
@@ -76,12 +88,14 @@ class MenuControlador extends AsyncNotifier<EstadoMenu> {
       dias: 7,
       desde: hoy,
       menu: menu,
+      fijado: await ajustes.leer(claveMenuFijado) == '1',
     );
   }
 
   Future<void> _guardar(EstadoMenu estado) async {
     final ajustes = ref.read(repositorioAjustesProvider);
     await ajustes.escribir(clavePatronMenu, estado.patron.name);
+    await ajustes.escribir(claveMenuFijado, estado.fijado ? '1' : '0');
     if (estado.menu != null) {
       await ajustes.escribir(claveMenu, jsonEncode(estado.menu!.aDatos()));
     }
@@ -127,6 +141,9 @@ class MenuControlador extends AsyncNotifier<EstadoMenu> {
     final ultimaVez = await ref
         .read(repositorioComidasProvider)
         .ultimaVezPorReceta();
+    // El menú se programa según lo aprendido de la familia (gustos y
+    // rotación) y respeta la dieta de cada comensal: su patrón, sus
+    // decisiones y su dieta propia si la creó.
     final menu = generarMenu(
       recetas: recetas,
       comensales: comensales,
@@ -135,8 +152,24 @@ class MenuControlador extends AsyncNotifier<EstadoMenu> {
       dias: estado.dias,
       ultimaVez: ultimaVez,
       conservar: estado.menu,
+      dietasPropias: await ref.read(dietasPropiasProvider.future),
+      patronesPorComensal: await ref.read(dietaPorComensalProvider.future),
+      gustos: await ref.read(gustosRecetaProvider.future),
     );
     await _guardar(estado.copiar(menu: menu));
+  }
+
+  /// Fija o desfija el menú del tramo (día, semana o mes).
+  ///
+  /// Fijado, a la hora de cocinar la app enseña ese plato y ya no hace
+  /// falta «Dame 3 ideas» para ese hueco.
+  ///
+  /// Args:
+  ///   fijado: true para fijarlo.
+  Future<void> fijar(bool fijado) async {
+    final estado = await future;
+    if (fijado && estado.menu == null) await proponer();
+    await _guardar((await future).copiar(fijado: fijado));
   }
 
   /// Salta un plato o un día entero, o deshace el salto.
@@ -248,11 +281,29 @@ class MenuPantalla extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          textos.menuRestriccionesTitulo,
+                          'Decisiones alimenticias y dietas, por comensal',
                           style: tema.textTheme.titleMedium,
                         ),
                         const SizedBox(height: 6),
-                        Text(textos.menuRestriccionesDetalle),
+                        const Text(
+                          'Vegetariana, vegana o sin cerdo son decisiones '
+                          'de una persona, no dietas del menú entero. '
+                          'Quien decide hacer una dieta sigue usando la '
+                          'app y la app le ayuda: se marca en su ficha de '
+                          'dietas y se aplica en las ideas y en el menú. '
+                          'Sin gluten y sin lactosa no van aquí: ya están '
+                          'en los alérgenos (gluten y lácteos).',
+                        ),
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const DietasPantalla(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.restaurant_menu_outlined),
+                          label: const Text('Dietas por comensal'),
+                        ),
                       ],
                     ),
                   ),
@@ -276,6 +327,28 @@ class MenuPantalla extends ConsumerWidget {
                         : textos.menuRegenerar,
                   ),
                 ),
+                const SizedBox(height: 8),
+                if (estado.menu != null)
+                  OutlinedButton.icon(
+                    onPressed: () => control.fijar(!estado.fijado),
+                    icon: Icon(
+                      estado.fijado ? Icons.push_pin : Icons.push_pin_outlined,
+                    ),
+                    label: Text(
+                      estado.fijado
+                          ? 'Menú fijado: desfijar'
+                          : 'Fijar este menú',
+                    ),
+                  ),
+                if (estado.fijado)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8),
+                    child: Text(
+                      'Menú fijado para el tramo elegido (comida y cena): '
+                      'a la hora de cocinar se enseña ese plato, sin '
+                      '«Dame 3 ideas».',
+                    ),
+                  ),
                 const SizedBox(height: 8),
                 Text(
                   textos.menuSeguridad,
@@ -461,14 +534,319 @@ class TarjetaMenuHoy extends ConsumerWidget {
               '${recetas[hueco.recetaId] ?? ''}',
     ];
     if (platos.isEmpty) return const SizedBox.shrink();
+    // Menú fijado: a la hora de cocinar se enseña ese plato, sin ideas.
+    final ahora = ref.watch(relojProvider).ahora();
+    final momento = ref.watch(peticionProvider).momentoEn(ahora);
+    final huecoAhora = (estado?.fijado ?? false)
+        ? menu.hueco(hoy, momento)
+        : null;
+    final platoAhora =
+        huecoAhora != null && !huecoAhora.saltado && huecoAhora.recetaId != null
+        ? recetas[huecoAhora.recetaId]
+        : null;
     return Card(
       margin: const EdgeInsets.only(top: 16),
-      child: ListTile(
-        leading: const Icon(Icons.calendar_month_outlined),
-        title: Text(textos.menuHoy),
-        subtitle: Text(platos.join('\n')),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push('/menu'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListTile(
+            leading: const Icon(Icons.calendar_month_outlined),
+            title: Text(
+              (estado?.fijado ?? false) ? 'Menú fijado de hoy' : textos.menuHoy,
+            ),
+            subtitle: Text(platos.join('\n')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/menu'),
+          ),
+          if (platoAhora != null && huecoAhora?.recetaId != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: FilledButton.icon(
+                onPressed: () =>
+                    context.push('/receta/${huecoAhora!.recetaId}'),
+                icon: const Icon(Icons.soup_kitchen_outlined),
+                label: Text('Hoy toca $platoAhora: a cocinar'),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Plato del menú fijado para el momento elegido en Hoy, o null si el
+/// menú no está fijado o ese hueco está saltado o sin plato.
+///
+/// Con plato fijado, Hoy enseña ese plato y no «Dame 3 ideas».
+final platoFijadoAhoraProvider = Provider<Receta?>((ref) {
+  final estado = ref.watch(menuProvider).value;
+  if (estado == null || !estado.fijado || estado.menu == null) return null;
+  final ahora = ref.watch(relojProvider).ahora();
+  final momento = ref.watch(peticionProvider).momentoEn(ahora);
+  final hueco = estado.menu!.hueco(Dia.de(ahora), momento);
+  if (hueco == null || hueco.saltado || hueco.recetaId == null) return null;
+  final recetas = ref.watch(recetasProvider).value ?? const <Receta>[];
+  return recetas.where((r) => r.id == hueco.recetaId).firstOrNull;
+});
+
+/// Pestaña de dietas: la dieta es de cada comensal, no del menú entero.
+///
+/// Quien decide hacer una dieta sigue usando la app y la app le ayuda:
+/// sus decisiones alimenticias (vegetariana, vegana, sin cerdo), la
+/// dieta (patrón) que sigue y su dieta propia si la crea se aplican en
+/// las ideas, en el plato aparte y en el menú programado.
+class DietasPantalla extends ConsumerWidget {
+  /// Crea la pantalla de dietas por comensal.
+  const DietasPantalla({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tema = Theme.of(context);
+    final comensales =
+        ref.watch(comensalesProvider).value ?? const <Comensal>[];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Dietas')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        children: [
+          Text('Cada comensal, su dieta', style: tema.textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          const Text(
+            'Si una persona decide hacer una dieta, sigue usando la app '
+            'y la app le ayuda a llevarla. Las decisiones alimenticias '
+            '(vegetariana, vegana, sin cerdo) dependen de la persona; '
+            'sin gluten y sin lactosa ya están en los alérgenos. '
+            'También puedes crear la dieta que lleva cada comensal.',
+          ),
+          if (comensales.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 24),
+              child: Text('Todavía no hay comensales.'),
+            ),
+          for (final comensal in comensales)
+            _DietasComensal(comensal: comensal),
+        ],
+      ),
+    );
+  }
+}
+
+class _DietasComensal extends ConsumerWidget {
+  const _DietasComensal({required this.comensal});
+
+  final Comensal comensal;
+
+  Future<void> _alternarDecision(
+    BuildContext context,
+    WidgetRef ref,
+    TipoDieta tipo,
+    bool si,
+  ) async {
+    final dietas = [
+      for (final d in comensal.dietas)
+        if (d.tipo != tipo) d,
+      if (si) Dieta(tipo: tipo),
+    ];
+    try {
+      await ref
+          .read(guardarComensalProvider)
+          .call(comensal.copiar(dietas: dietas));
+      ref
+        ..invalidate(comensalesProvider)
+        ..invalidate(comensalesTodosProvider);
+    } on ErrorDominio catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(e.mensaje)));
+      }
+    }
+  }
+
+  Future<void> _crearPropia(BuildContext context, WidgetRef ref) async {
+    final nombre = TextEditingController();
+    final evitar = TextEditingController();
+    final exige = <TipoDieta>{};
+    final crear = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: Text('Dieta propia de ${comensal.nombre}'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  controller: nombre,
+                  autofocus: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Nombre de la dieta',
+                    hintText: 'Sin cebolla, de la nutricionista…',
+                  ),
+                ),
+                TextField(
+                  controller: evitar,
+                  decoration: const InputDecoration(
+                    labelText: 'Ingredientes que evita (separados por comas)',
+                    hintText: 'cebolla, cerdo',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text('El plato debe cumplir además:'),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final tipo in TipoDieta.decisiones)
+                      FilterChip(
+                        label: Text(tipo.etiqueta),
+                        selected: exige.contains(tipo),
+                        onSelected: (si) => setState(
+                          () => si ? exige.add(tipo) : exige.remove(tipo),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Crear dieta'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (crear != true || nombre.text.trim().isEmpty) return;
+    final actuales = await ref.read(dietasPropiasProvider.future);
+    await guardarDietasPropias(ref, [
+      ...actuales,
+      DietaPropia(
+        comensalId: comensal.id,
+        nombre: nombre.text,
+        evitar: evitar.text.split(','),
+        exige: exige,
+      ),
+    ]);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tema = Theme.of(context);
+    final patrones =
+        ref.watch(dietaPorComensalProvider).value ??
+        const <int, PatronAlimentario>{};
+    final propias = [
+      for (final d
+          in ref.watch(dietasPropiasProvider).value ?? const <DietaPropia>[])
+        if (d.comensalId == comensal.id) d,
+    ];
+    final decisiones = {
+      for (final d in comensal.dietas)
+        if (d.tipo.esDecision) d.tipo,
+    };
+    final sinGlutenLactosa = comensal.dietas.any((d) => !d.tipo.esDecision);
+    return Card(
+      margin: const EdgeInsets.only(top: 16),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(comensal.nombre, style: tema.textTheme.titleMedium),
+            const SizedBox(height: 8),
+            const Text('Decisiones alimenticias'),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final tipo in TipoDieta.decisiones)
+                  FilterChip(
+                    label: Text(tipo.etiqueta),
+                    selected: decisiones.contains(tipo),
+                    onSelected: (si) =>
+                        _alternarDecision(context, ref, tipo, si),
+                  ),
+              ],
+            ),
+            if (sinGlutenLactosa)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text(
+                  'Sin gluten o sin lactosa se marcan como alergia '
+                  '(gluten y lácteos), no como decisión.',
+                ),
+              ),
+            const SizedBox(height: 12),
+            const Text('Dieta que sigue'),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ChoiceChip(
+                  label: const Text('Sin dieta fijada'),
+                  selected: !patrones.containsKey(comensal.id),
+                  onSelected: (_) => guardarDietaPorComensal(ref, {
+                    for (final e in patrones.entries)
+                      if (e.key != comensal.id) e.key: e.value,
+                  }),
+                ),
+                for (final patron in PatronAlimentario.values)
+                  ChoiceChip(
+                    label: Text(patron.nombre),
+                    selected: patrones[comensal.id] == patron,
+                    onSelected: (_) => guardarDietaPorComensal(ref, {
+                      ...patrones,
+                      comensal.id: patron,
+                    }),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            const Text('Dietas propias'),
+            for (final propia in propias)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(propia.nombre),
+                subtitle: Text(
+                  [
+                    if (propia.evitar.isNotEmpty)
+                      'Evita: ${propia.evitar.join(', ')}',
+                    if (propia.exige.isNotEmpty)
+                      'Exige: ${propia.exige.map((t) => t.etiqueta).join(', ')}',
+                  ].join(' · '),
+                ),
+                trailing: IconButton(
+                  tooltip: 'Borrar dieta propia',
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () async {
+                    final actuales = await ref.read(
+                      dietasPropiasProvider.future,
+                    );
+                    await guardarDietasPropias(ref, [
+                      for (final d in actuales)
+                        if (d != propia) d,
+                    ]);
+                  },
+                ),
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                onPressed: () => _crearPropia(context, ref),
+                icon: const Icon(Icons.add),
+                label: const Text('Crear dieta propia'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

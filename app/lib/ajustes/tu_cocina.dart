@@ -3,6 +3,17 @@ import 'package:nucleo/nucleo.dart';
 
 import '../datos/proveedores.dart';
 
+/// Nombre visible del bloque de fuegos, horno, tiempos y horas de
+/// comida y cena: «Tu cocina» solo cubría los fuegos y el horno.
+const tituloCocinaHorarios = 'Tu cocina y tus horarios';
+
+/// Qué se pregunta en ese bloque y para qué sirve, en llano.
+const ayudaCocinaHorarios =
+    'Tus fuegos y tu horno sirven para repartir los pasos al cocinar. '
+    'El tiempo que sueles tener ayuda a proponerte platos que te dé '
+    'tiempo a hacer, y la hora a la que soléis comer y cenar ayuda a '
+    'la app a saber qué toca en cada momento del día.';
+
 /// Clave de los fuegos y el horno (`fuegos,horno`, p. ej. `4,1`).
 const claveCocina = 'cocina';
 

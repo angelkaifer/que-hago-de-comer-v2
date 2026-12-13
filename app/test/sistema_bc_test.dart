@@ -82,8 +82,8 @@ void main() {
       expect(fotoAccionPara('Remueve con cuidado.'), isNull);
     });
 
-    test('el banco tiene entre 40 y 60 acciones sin claves repetidas', () {
-      expect(bancoAcciones.length, inInclusiveRange(40, 60));
+    test('el banco tiene acciones con foto real, sin claves repetidas', () {
+      expect(bancoAcciones.length, inInclusiveRange(30, 40));
       expect(
         bancoAcciones.map((f) => f.clave).toSet().length,
         bancoAcciones.length,
@@ -92,10 +92,10 @@ void main() {
   });
 
   testWidgets(
-    'las cuatro pestañas son Ideas de hoy, Recetario, Cocina y Casa',
+    'las cuatro pestañas son Ideas de hoy, Recetario, Despensa y Casa',
     (tester) async {
       await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
-      for (final pestana in ['Ideas de hoy', 'Recetario', 'Cocina', 'Casa']) {
+      for (final pestana in ['Ideas de hoy', 'Recetario', 'Despensa', 'Casa']) {
         expect(
           find.descendant(
             of: find.byType(NavigationBar),

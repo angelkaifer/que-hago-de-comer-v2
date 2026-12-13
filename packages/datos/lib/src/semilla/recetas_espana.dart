@@ -106,7 +106,7 @@ const recetasEspana = <SemillaReceta>[
       'Aceite, vinagre y sal',
     ],
     [
-      'Cuece las patatas con piel 25 minutos y los huevos 10; deja templar y pela.',
+      'Cuece las patatas con piel 25 minutos y los huevos 10 minutos; deja templar 10 minutos y pela.',
       'Trocea todo en dados y mezcla con el atún, el tomate, el pimiento y las aceitunas.',
       'Aliña con aceite, vinagre y sal y sirve templada o fría.',
     ],
@@ -271,7 +271,7 @@ const recetasEspana = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla 8 minutos, añade el tomate y el azúcar y cuece 10 minutos a fuego suave.',
-      'Incorpora el jamón en tiras.',
+      'Incorpora el jamón en tiras y cocina 2 minutos con el tomate.',
       'Casca los huevos sobre el tomate, tapa y cuaja 4 minutos a fuego bajo.',
     ],
     cultura: 'espana',
@@ -327,7 +327,7 @@ const recetasEspana = <SemillaReceta>[
     [
       'Dora el pollo salpimentado 10 minutos y reserva.',
       'Sofríe la cebolla, el pimiento y la zanahoria 10 minutos; añade el tomate.',
-      'Vuelve el pollo con un vaso de agua y guisa 25 minutos a fuego suave; añade los guisantes los últimos 5.',
+      'Vuelve el pollo con 200 ml de agua y guisa 25 minutos a fuego suave; añade los guisantes los últimos 5 minutos.',
     ],
     cultura: 'espana',
     coste: 'medio',
@@ -381,7 +381,7 @@ const recetasEspana = <SemillaReceta>[
     [
       'Calienta el horno a 200 °C. Pon las patatas en rodajas con aceite y sal en la bandeja.',
       'Coloca el pollo encima con romero, ajo y limón en cuartos.',
-      'Hornea 45 minutos, regando con el jugo a mitad de cocción.',
+      'Hornea los muslos sobre las patatas a 200 °C durante 45 minutos, regando con el jugo a mitad de cocción.',
     ],
     cultura: 'espana',
     coste: 'medio',
@@ -432,8 +432,8 @@ const recetasEspana = <SemillaReceta>[
     ],
     [
       'Dora las chuletas salpimentadas 4 minutos por cada lado y reserva.',
-      'Dora los ajos laminados en el mismo aceite sin quemarlos.',
-      'Vierte el vino, reduce 2 minutos y napar las chuletas con la salsa y el perejil.',
+      'Dora los ajos laminados en el mismo aceite 2 minutos a fuego medio, sin quemarlos.',
+      'Vuelve las chuletas a la sartén, vierte el vino, reduce 2 minutos y nápalas con la salsa y el perejil.',
     ],
     cultura: 'espana',
     coste: 'medio',
@@ -486,8 +486,8 @@ const recetasEspana = <SemillaReceta>[
       'Aceite, sal y perejil',
     ],
     [
-      'Mezcla el pollo con el huevo, el pan rallado, sal y perejil; forma las albóndigas y dóralas.',
-      'Sofríe la cebolla y el ajo; tritura con las almendras tostadas y un vaso de agua.',
+      'Mezcla el pollo con el huevo, el pan rallado, sal y perejil; forma las albóndigas y dóralas 6 minutos en tandas.',
+      'Sofríe la cebolla y el ajo 8 minutos; tritura con las almendras tostadas y 200 ml de agua.',
       'Guisa las albóndigas en la salsa 15 minutos a fuego suave.',
     ],
     cultura: 'espana',
@@ -647,7 +647,7 @@ const recetasEspana = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Asa o sofríe los pimientos en tiras con la cebolla 15 minutos a fuego suave.',
+      'Sofríe los pimientos en tiras con la cebolla 15 minutos a fuego suave.',
       'Dora el ajo laminado en otra sartén y marca el bacalao 3 minutos por cada lado.',
       'Sirve el bacalao sobre los pimientos con su aceite.',
     ],
@@ -676,7 +676,7 @@ const recetasEspana = <SemillaReceta>[
     [
       'Calienta el horno a 190 °C. Hornea las patatas y la cebolla en rodajas con aceite 25 minutos.',
       'Coloca las lubinas saladas encima con limón y el vino.',
-      'Hornea 20 minutos más y sirve con perejil.',
+      'Hornea la lubina sobre las patatas a 190 °C durante 20 minutos más y sirve con perejil.',
     ],
     cultura: 'espana',
     coste: 'caro',
@@ -700,8 +700,8 @@ const recetasEspana = <SemillaReceta>[
     ],
     [
       'Calienta el horno a 200 °C. Haz una cama de sal húmeda en la bandeja.',
-      'Cubre las doradas con el resto de la sal, apretando bien.',
-      'Hornea 30 minutos, rompe la costra y sirve la carne limpia con aceite y limón.',
+      'Cubre las doradas con el resto de la sal húmeda, apretando bien para sellarlas.',
+      'Hornea las doradas bajo la sal a 200 °C durante 30 minutos, rompe la costra y sirve la carne limpia con aceite y limón.',
     ],
     cultura: 'espana',
     coste: 'caro',
@@ -724,7 +724,7 @@ const recetasEspana = <SemillaReceta>[
       'Aceite, vinagre y sal',
     ],
     [
-      'Salpimenta las sardinas y ásalas a la plancha o al horno fuerte 4 minutos por cada lado.',
+      'Salpimenta las sardinas y ásalas a la plancha o al horno a 220 °C durante 4 minutos por cada lado.',
       'Trocea el tomate y la cebolla y aliña la ensalada.',
       'Sirve las sardinas recién hechas con la ensalada al lado.',
     ],
@@ -804,7 +804,7 @@ const recetasEspana = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Mezcla la harina, la levadura, la sal y el agua fría hasta una masa ligera.',
+      'Mezcla la harina, la levadura, la sal y el agua fría y deja reposar la masa 10 minutos.',
       'Pasa las anillas secas por la masa y fríe en aceite caliente 2 minutos por tandas.',
       'Escurre y sirve al momento con limón.',
     ],
@@ -911,7 +911,7 @@ const recetasEspana = <SemillaReceta>[
       'Perejil y sal',
     ],
     [
-      'Calienta el aceite en cazuela de barro y dora los ajos laminados con la guindilla.',
+      'Calienta el aceite en cazuela de barro y dora los ajos laminados con la guindilla 2 minutos a fuego medio.',
       'Añade las gambas saladas y cocina 2 minutos removiendo.',
       'Retira del fuego, espolvorea perejil y sirve burbujeando.',
     ],
@@ -993,7 +993,7 @@ const recetasEspana = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Dora los ajos laminados en aceite sin quemarlos; añade el pan en rebanadas y el pimentón.',
+      'Dora los ajos laminados en aceite 2 minutos sin quemarlos; añade el pan en rebanadas y el pimentón fuera del fuego.',
       'Vierte el caldo y cuece 12 minutos a fuego suave.',
       'Casca los huevos, tapa y cuaja 3 minutos.',
     ],
@@ -1103,7 +1103,7 @@ const recetasEspana = <SemillaReceta>[
     ],
     [
       'Sofríe las verduras picadas 8 minutos y añade el pimentón.',
-      'Incorpora las lentejas y agua que cubra; cuece 25 minutos a fuego suave.',
+      'Incorpora las lentejas y agua que las cubra dos dedos; cuece 25 minutos a fuego suave.',
       'Añade el arroz y cuece 15 minutos más, añadiendo agua si espesa demasiado.',
     ],
     cultura: 'espana',
@@ -1130,7 +1130,7 @@ const recetasEspana = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla 8 minutos y el chorizo en rodajas 3 minutos.',
-      'Añade las patatas en dados, el pimentón y agua que cubra; cuece 18 minutos.',
+      'Añade las patatas en dados, el pimentón y agua que lo cubra dos dedos; cuece 18 minutos.',
       'Incorpora los garbanzos y cuece 8 minutos más.',
     ],
     cultura: 'espana',
@@ -1158,7 +1158,7 @@ const recetasEspana = <SemillaReceta>[
     ],
     [
       'Sofríe la cebolla y el ajo 8 minutos; añade el vino y reduce 2 minutos.',
-      'Incorpora las alubias con un poco de su caldo y cuece 10 minutos a fuego suave.',
+      'Incorpora las alubias con un vaso de su caldo y cuece 10 minutos a fuego suave.',
       'Añade las almejas, tapa y cocina 3 minutos hasta que se abran.',
     ],
     cultura: 'espana',
@@ -1328,7 +1328,7 @@ const recetasEspana = <SemillaReceta>[
     [
       'Dora los fideos en aceite 3 minutos y reserva.',
       'Sofríe las verduras troceadas 10 minutos y el tomate rallado 5 minutos.',
-      'Añade los fideos y el caldo caliente; cuece 10 minutos y reposa 5.',
+      'Añade los fideos y el caldo caliente; cuece 10 minutos y deja reposar 5 minutos.',
     ],
     cultura: 'espana',
     coste: 'barato',
@@ -1353,9 +1353,9 @@ const recetasEspana = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Cuece la pasta en agua con sal el tiempo del paquete y reserva un vaso del agua.',
+      'Cuece la pasta en agua con sal unos 10 minutos, lo que indique el paquete, y reserva un vaso del agua.',
       'Sofríe la cebolla 8 minutos, añade el tomate y cuece 10 minutos.',
-      'Mezcla la pasta con la salsa, el atún y un poco del agua de cocción.',
+      'Mezcla la pasta con la salsa, el atún y medio vaso del agua de cocción.',
     ],
     cultura: 'espana',
     coste: 'barato',
@@ -1378,7 +1378,7 @@ const recetasEspana = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Tuesta el pan hasta que esté crujiente.',
+      'Tuesta el pan 3 minutos, hasta que esté crujiente.',
       'Ralla el tomate o frótalo sobre la tostada.',
       'Riega con aceite de oliva y una pizca de sal y sirve al momento.',
     ],
@@ -1455,7 +1455,7 @@ const recetasEspana = <SemillaReceta>[
     [
       'Humedece el pan con agua salada y déjalo reposar 30 minutos.',
       'Fríe la panceta y los ajos; añade el pan y el pimentón y remueve 15 minutos a fuego medio hasta soltar las migas.',
-      'Fríe los huevos y sírvelos encima.',
+      'Fríe los huevos 1 minuto en aceite caliente y sírvelos encima de las migas.',
     ],
     cultura: 'espana',
     coste: 'barato',
@@ -1482,7 +1482,7 @@ const recetasEspana = <SemillaReceta>[
     ],
     [
       'Tuesta la harina en el aceite 2 minutos removiendo.',
-      'Añade la leche caliente con la canela en rama poco a poco sin dejar de remover.',
+      'Añade la leche caliente con la canela en rama poco a poco, removiendo 3 minutos sin parar.',
       'Cuece 8 minutos a fuego suave hasta espesar; sirve con canela molida.',
     ],
     cultura: 'espana',
@@ -1536,7 +1536,7 @@ const recetasEspana = <SemillaReceta>[
       'Aceite y sal',
     ],
     [
-      'Pocha la cebolla y el pimiento 15 minutos; añade el tomate y el pollo y deja enfriar el relleno.',
+      'Pocha la cebolla y el pimiento 15 minutos; añade el tomate y el pollo y deja enfriar el relleno 15 minutos.',
       'Extiende la masa, rellena y cierra con la otra mitad sellando los bordes.',
       'Pinta con huevo y hornea 35 minutos a 190 °C hasta dorar.',
     ],
@@ -1621,7 +1621,7 @@ const recetasEspana = <SemillaReceta>[
     [
       'Sofríe la cebolla 8 minutos y el bacalao 3 minutos; haz una bechamel espesa con la harina y la leche y mezcla.',
       'Rellena los pimientos con cuidado con una cucharilla.',
-      'Calienta en una cazuela con un poco de su jugo 8 minutos a fuego suave.',
+      'Calienta los pimientos rellenos en una cazuela con medio vaso de su jugo 8 minutos a fuego suave.',
     ],
     cultura: 'espana',
     coste: 'medio',
@@ -1650,7 +1650,7 @@ const recetasEspana = <SemillaReceta>[
       'Sal',
     ],
     [
-      'Cuece los garbanzos escurridos en una olla grande con agua fría, el morcillo, el tocino y el hueso de jamón, espumando el caldo al hervir.',
+      'Pon los garbanzos escurridos en una olla grande con agua fría, el morcillo, el tocino y el hueso de jamón y lleva a ebullición, espumando el caldo.',
       'Cuece a fuego suave 1 hora; añade el pollo, el puerro y el apio y cuece 30 minutos más.',
       'Añade las patatas y las zanahorias en trozos grandes y cuece 25 minutos, hasta que los garbanzos estén tiernos. Sazona al final.',
       'Sirve primero el caldo (con fideos si quieres) y después los garbanzos, las verduras y las carnes troceadas.',
@@ -1680,9 +1680,9 @@ const recetasEspana = <SemillaReceta>[
       'Aceite de oliva, sal y pimienta',
     ],
     [
-      'Dora la carne salpimentada en una cazuela con aceite, por tandas, y reserva.',
+      'Dora la carne salpimentada en una cazuela con aceite 8 minutos, por tandas, y resérvala.',
       'Sofríe la cebolla, el pimiento y el ajo picados 10 minutos a fuego suave.',
-      'Vuelve la carne, añade el vino y deja evaporar; incorpora el tomate y el laurel y cuece 5 minutos.',
+      'Vuelve la carne, añade el vino y deja que se evapore 2 minutos; incorpora el tomate y el laurel.',
       'Guisa tapado a fuego suave 35 minutos, hasta que la carne esté tierna y la salsa espesa.',
     ],
     cultura: 'espana',

@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import 'dia.dart';
 import 'error_dominio.dart';
+import 'ingrediente.dart';
 import 'momento.dart';
 
 /// Tipos de dieta que puede seguir un comensal.
@@ -25,6 +26,131 @@ enum TipoDieta {
 
   /// Nombre para mostrar.
   final String etiqueta;
+
+  /// Es una decisión alimenticia de la persona (religión, ética…), no
+  /// una alergia: vegetariana, vegana y sin cerdo. Sin gluten y sin
+  /// lactosa no se ofrecen como decisión porque ya están en los
+  /// alérgenos (gluten y lácteos); los valores se conservan para los
+  /// datos y filtros que ya los usan.
+  bool get esDecision => switch (this) {
+    TipoDieta.vegetariana || TipoDieta.vegana || TipoDieta.sinCerdo => true,
+    TipoDieta.sinGluten || TipoDieta.sinLactosa => false,
+  };
+
+  /// Decisiones alimenticias que se ofrecen por comensal.
+  static const decisiones = [
+    TipoDieta.vegetariana,
+    TipoDieta.vegana,
+    TipoDieta.sinCerdo,
+  ];
+}
+
+/// Dieta creada por la familia para un comensal concreto.
+///
+/// Quien decide seguirla sigue usando la app y la app le ayuda: un plato
+/// no se le propone si lleva un ingrediente que su dieta evita (según el
+/// texto apuntado en la receta) o si no cumple una decisión exigida.
+@immutable
+class DietaPropia {
+  /// Crea una dieta propia.
+  ///
+  /// Args:
+  ///   comensalId: de quién es la dieta.
+  ///   nombre: nombre que le pone la familia, no vacío.
+  ///   evitar: ingredientes que evita, en texto libre («cebolla»…).
+  ///   exige: decisiones que el plato debe cumplir además.
+  ///
+  /// Throws:
+  ///   ErrorDominio: si el nombre está vacío.
+  DietaPropia({
+    required this.comensalId,
+    required String nombre,
+    List<String> evitar = const [],
+    Set<TipoDieta> exige = const {},
+  }) : nombre = textoObligatorio(nombre, 'El nombre de la dieta'),
+       evitar = List.unmodifiable(
+         evitar.map((e) => e.trim()).where((e) => e.isNotEmpty),
+       ),
+       exige = Set.unmodifiable(exige);
+
+  /// Comensal de la dieta.
+  final int comensalId;
+
+  /// Nombre visible.
+  final String nombre;
+
+  /// Ingredientes que evita, tal cual se escribieron.
+  final List<String> evitar;
+
+  /// Decisiones que el plato debe cumplir.
+  final Set<TipoDieta> exige;
+
+  /// Indica si un plato encaja en esta dieta según lo apuntado.
+  ///
+  /// Args:
+  ///   ingredientes: textos de ingrediente de la receta.
+  ///   dietasQueCumple: decisiones que la receta declara cumplir.
+  ///
+  /// Returns:
+  ///   false si algún ingrediente evitado aparece en la receta o falta
+  ///   una decisión exigida.
+  bool admite({
+    required Iterable<String> ingredientes,
+    required Set<TipoDieta> dietasQueCumple,
+  }) {
+    if (!dietasQueCumple.containsAll(exige)) return false;
+    final lineas = [for (final i in ingredientes) normalizar(i)];
+    for (final evitado in evitar) {
+      final termino = normalizar(evitado);
+      if (termino.isEmpty) continue;
+      final patron = RegExp(
+        '(^|[^a-zñ])${RegExp.escape(termino)}s?(\$|[^a-zñ])',
+      );
+      if (lineas.any(patron.hasMatch)) return false;
+    }
+    return true;
+  }
+
+  /// Datos para guardar.
+  Map<String, Object?> aDatos() => {
+    'comensal': comensalId,
+    'nombre': nombre,
+    'evitar': evitar,
+    'exige': [for (final t in exige) t.name],
+  };
+
+  /// Lee una dieta propia guardada, o null si no cuadra.
+  static DietaPropia? desde(Map<String, Object?> datos) {
+    try {
+      return DietaPropia(
+        comensalId: datos['comensal']! as int,
+        nombre: datos['nombre']! as String,
+        evitar: [
+          for (final e in datos['evitar'] as List<Object?>? ?? const [])
+            e! as String,
+        ],
+        exige: {
+          for (final e in datos['exige'] as List<Object?>? ?? const [])
+            TipoDieta.values.byName(e! as String),
+        },
+      );
+    } on Object {
+      return null;
+    }
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is DietaPropia &&
+      other.comensalId == comensalId &&
+      other.nombre == nombre &&
+      other.evitar.join('|') == evitar.join('|') &&
+      other.exige.length == exige.length &&
+      other.exige.containsAll(exige);
+
+  @override
+  int get hashCode =>
+      Object.hash(comensalId, nombre, Object.hashAll(evitar), exige.length);
 }
 
 /// Cómo de estricta es una dieta.

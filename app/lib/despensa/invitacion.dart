@@ -7,6 +7,7 @@ import '../comun/reloj.dart';
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../l10n/app_localizations.dart';
+import 'textos_compras.dart' show explicacionListaCompraCorta;
 
 /// Clave del día hasta el que la invitación a la despensa está callada.
 const claveInvitacionDespensa = 'invitacion_despensa';
@@ -60,7 +61,8 @@ class InvitacionDespensa extends ConsumerWidget {
             Text(textos.invitacionDespensa, style: tema.textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(
-              textos.invitacionDespensaDetalle,
+              '${textos.invitacionDespensaDetalle} '
+              '$explicacionListaCompraCorta',
               style: tema.textTheme.bodySmall,
             ),
             Wrap(

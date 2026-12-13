@@ -2,6 +2,29 @@ import 'package:nucleo/nucleo.dart';
 
 import '../l10n/app_localizations.dart';
 
+/// Título de la explicación de la lista de la compra.
+const tituloListaCompra = 'La lista de la compra, sin apuntarla a mano';
+
+/// La lista de la compra explicada con ejemplos, para la presentación
+/// de compras y guardado del perfil.
+const explicacionListaCompra =
+    'Cuando eliges un plato, lo que falta para hacerlo pasa solo a la '
+    'lista de la compra: si la tortilla necesita huevos y no quedan, '
+    'los huevos aparecen en la lista. También puedes apuntar tú '
+    'cualquier cosa en un momento, o marcar en la despensa lo que se '
+    'ha acabado, y aparecerá igual. La lista va ordenada por las '
+    'secciones del súper (fruta y verdura, carne, pan…) para no dar '
+    'vueltas, y al volver de comprar marcas lo comprado y entra solo '
+    'en la despensa. Así no tienes que acordarte de apuntar nada ni '
+    'de tacharlo al llegar a casa.';
+
+/// La misma idea en corto, para la invitación a la despensa.
+const explicacionListaCompraCorta =
+    'Y la lista de la compra sale casi sola: lo que falta para el plato '
+    'que elijas y lo que marques que se ha acabado aparece en la lista, '
+    'ordenado por las secciones del súper. Al comprar, marcas lo '
+    'comprado y entra solo en la despensa.';
+
 /// Nombre de una partida de gasto (y sección del súper).
 ///
 /// Args:

@@ -18,6 +18,8 @@ import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../despensa/invitacion.dart';
 import '../hoy/anadir_plato.dart';
+import '../hoy/dietas_guardadas.dart';
+import '../hoy/eleccion.dart';
 import '../hoy/peticion.dart';
 import '../hoy/que_comisteis.dart';
 import '../l10n/app_localizations.dart';
@@ -60,20 +62,9 @@ class _HoyState extends ConsumerState<HoyPantalla> {
     });
   }
 
-  /// Añade un plato en este momento: elegir del recetario y apuntarlo.
-  Future<void> _anadirPlato() async {
-    final receta = await elegirPlato(context);
-    if (receta == null || !mounted) return;
-    try {
-      await apuntarHoy(ref, receta.id);
-      if (mounted) unawaited(context.push('/receta/${receta.id}'));
-    } on ErrorDominio catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(e.mensaje)));
-      }
-    }
-  }
+  /// Añade un plato en este momento, con aviso por nombre si deja a
+  /// alguien fuera y su segundo plato si se quiere.
+  Future<void> _anadirPlato() => _anadirPlatoDesde(context, ref);
 
   @override
   Widget build(BuildContext context) {
@@ -157,6 +148,7 @@ class _HoyState extends ConsumerState<HoyPantalla> {
                 const TarjetaQueTal(),
                 const TarjetaQueComisteis(),
                 const TarjetaMenuHoy(),
+                const TarjetaEleccion(),
                 if (moduloActivo(ref, ModuloOpcional.restos))
                   const RestosDeHoy(),
                 if (moduloActivo(ref, ModuloOpcional.despensa))
@@ -260,18 +252,32 @@ class _Formulario extends ConsumerWidget {
           ),
         ],
         const SizedBox(height: 24),
-        FilledButton(
-          onPressed: presentes.isEmpty
-              ? null
-              : () {
-                  if (!peticion.minutosTocados) {
-                    control.elegirMinutos(minutosEfectivos);
-                  }
-                  context.push('/hoy/propuestas');
-                },
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-          child: Text(textos.dameTresIdeas),
-        ),
+        // Menú fijado: a la hora de cocinar se enseña ese plato y no
+        // hace falta «Dame 3 ideas» para este hueco.
+        if (ref.watch(platoFijadoAhoraProvider) case final platoFijado?)
+          FilledButton.icon(
+            onPressed: () => context.push('/receta/${platoFijado.id}'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+            ),
+            icon: const Icon(Icons.push_pin_outlined),
+            label: Text('Menú fijado: hoy toca ${platoFijado.titulo}'),
+          )
+        else
+          FilledButton(
+            onPressed: presentes.isEmpty
+                ? null
+                : () {
+                    if (!peticion.minutosTocados) {
+                      control.elegirMinutos(minutosEfectivos);
+                    }
+                    context.push('/hoy/propuestas');
+                  },
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+            ),
+            child: Text(textos.dameTresIdeas),
+          ),
         if (presentes.isEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 8),
@@ -282,21 +288,7 @@ class _Formulario extends ConsumerWidget {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () async {
-                  final receta = await elegirPlato(context);
-                  if (receta == null || !context.mounted) return;
-                  try {
-                    await apuntarHoy(ref, receta.id);
-                    if (context.mounted) {
-                      await context.push('/receta/${receta.id}');
-                    }
-                  } on ErrorDominio catch (e) {
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(SnackBar(content: Text(e.mensaje)));
-                    }
-                  }
-                },
+                onPressed: () => _anadirPlatoDesde(context, ref),
                 icon: const Icon(Icons.add_circle_outline),
                 label: Text(textos.anadirPlato),
               ),
@@ -390,5 +382,103 @@ class _Semana extends ConsumerWidget {
           ),
       ],
     );
+  }
+}
+
+/// Añadir un plato desde el formulario de Hoy, con el aviso por nombre
+/// de quién no podría comerlo y su segundo plato si se quiere.
+Future<void> _anadirPlatoDesde(BuildContext context, WidgetRef ref) async {
+  final receta = await elegirPlato(context);
+  if (receta == null || !context.mounted) return;
+  final ahora = ref.read(relojProvider).ahora();
+  final dia = Dia.de(ahora);
+  final momento = ref.read(peticionProvider).momentoEn(ahora);
+  final todos = await ref.read(comensalesTodosProvider.future);
+  final presentesIds = ref.read(presentesProvider);
+  final presentes = [
+    for (final c in todos)
+      if (presentesIds.contains(c.id)) c,
+  ];
+  final dietasPropias = await ref.read(dietasPropiasProvider.future);
+  final patrones = await ref.read(dietaPorComensalProvider.future);
+  if (!context.mounted) return;
+  final confirmacion = await confirmarApunte(
+    context,
+    receta: receta,
+    presentes: presentes,
+    dia: dia,
+    dietasPropias: dietasPropias,
+    patronesPorComensal: patrones,
+  );
+  if (confirmacion == null || !context.mounted) return;
+  final limite = limitePlatos(todos.where((c) => c.activo).toList(), dia);
+  final eleccion = ref.read(eleccionProvider.notifier);
+  try {
+    if (confirmacion.pueden.isNotEmpty) {
+      await apuntarHoy(ref, receta.id, presentes: confirmacion.pueden);
+    }
+    await eleccion.anadir(
+      dia: dia,
+      momento: momento,
+      limite: limite,
+      plato: PlatoElegido(
+        recetaId: receta.id,
+        titulo: receta.titulo,
+        paraIds: confirmacion.pueden.isEmpty
+            ? [for (final c in presentes) c.id]
+            : confirmacion.pueden.toList(),
+        paraNombres: [
+          for (final c in presentes)
+            if (confirmacion.pueden.isEmpty ||
+                confirmacion.pueden.contains(c.id))
+              c.nombre,
+        ],
+        especial: confirmacion.pueden.isEmpty,
+      ),
+    );
+    if (!context.mounted) return;
+    if (!confirmacion.anadirOtro) {
+      await context.push('/receta/${receta.id}');
+      return;
+    }
+    final fuera = [
+      for (final c in presentes)
+        if (!confirmacion.pueden.contains(c.id)) c,
+    ];
+    final nombresFuera = fuera.map((c) => c.nombre).join(' y ');
+    final otro = await elegirPlato(
+      context,
+      titulo: 'Un plato para $nombresFuera',
+    );
+    if (otro == null || !context.mounted) return;
+    final posicion = await eleccion.anadir(
+      dia: dia,
+      momento: momento,
+      limite: limite,
+      plato: PlatoElegido(
+        recetaId: otro.id,
+        titulo: otro.titulo,
+        paraIds: [for (final c in fuera) c.id],
+        paraNombres: [for (final c in fuera) c.nombre],
+        especial: true,
+      ),
+    );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          posicion == null
+              ? 'Ya hay $limite platos en la elección, el límite de esta '
+                    'casa.'
+              : 'Guardado como ${ordinalPlato(posicion)} plato de la '
+                    'elección, el aparte de $nombresFuera.',
+        ),
+      ),
+    );
+  } on ErrorDominio catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.mensaje)));
+    }
   }
 }

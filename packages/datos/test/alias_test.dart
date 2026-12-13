@@ -8,8 +8,8 @@ String _marca() => '2026-12-13T10:00:00.000Z';
 
 void main() {
   group('alias locales', () {
-    test('las 402 recetas llevan alias y los de a mano existen', () {
-      expect(recetasSemilla, hasLength(402));
+    test('las 403 recetas llevan alias y los de a mano existen', () {
+      expect(recetasSemilla, hasLength(403));
       final titulos = {for (final s in recetasSemilla) s.titulo};
       for (final titulo in aliasAMano.keys) {
         expect(titulos, contains(titulo), reason: titulo);
@@ -30,7 +30,7 @@ void main() {
       addTearDown(db.close);
       await sembrar(db, _marca);
       final todas = await RepositorioRecetasSql(db, _marca).todas();
-      expect(todas, hasLength(402));
+      expect(todas, hasLength(403));
       expect(todas.every((r) => r.alias.isNotEmpty), isTrue);
 
       List<String> buscar(String texto) => [

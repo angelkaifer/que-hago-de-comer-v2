@@ -28,23 +28,35 @@ void main() {
     expect(find.textContaining('Lentejas'), findsWidgets);
   });
 
-  testWidgets('si ayer no se apuntó nada, pregunta qué comisteis y aprende', (
-    tester,
-  ) async {
-    final db = await abrir(tester, hoy, comensales: familia);
-    expect(
-      find.text('Ayer no apuntaste nada. ¿Qué comisteis?'),
-      findsOneWidget,
-    );
-    await tocar(tester, find.text('Fuera de casa'));
-    await asentar(tester);
-    expect(find.text('Ayer no apuntaste nada. ¿Qué comisteis?'), findsNothing);
-    final guardado = await tester.runAsync(
-      () => RepositorioAjustesSql(db).leer('que_comisteis'),
-    );
-    expect(guardado, contains('fuera'));
-    expect(guardado, contains('2026-12-13'));
-  });
+  testWidgets(
+    'recién creado el perfil no pregunta qué cenó ayer; pasada la hora '
+    'fijada sin apuntar, sí',
+    (tester) async {
+      final db = await abrir(tester, hoy, comensales: familia);
+      // Recién creado: ni se tenía la app ayer, no se pregunta.
+      expect(
+        find.text('Ayer no apuntaste nada. ¿Qué comisteis?'),
+        findsNothing,
+      );
+      // Perfil creado hace días y comida de hoy sin apuntar pasada su
+      // hora fijada (12:30): pregunta por ese hueco.
+      await tester.runAsync(
+        () =>
+            RepositorioAjustesSql(db)
+                .escribir('perfil_creado_el', '2026-12-10'),
+      );
+      await abrir(tester, hoy, base: db, comensales: const []);
+      expect(find.textContaining('¿Qué comisteis?'), findsOneWidget);
+      await tocar(tester, find.text('Fuera de casa'));
+      await asentar(tester);
+      expect(find.textContaining('¿Qué comisteis?'), findsNothing);
+      final guardado = await tester.runAsync(
+        () => RepositorioAjustesSql(db).leer('que_comisteis'),
+      );
+      expect(guardado, contains('fuera'));
+      expect(guardado, contains('2026-12-14|comida'));
+    },
+  );
 
   testWidgets('el recetario encuentra por alias local sin acentos', (
     tester,
@@ -75,8 +87,14 @@ void main() {
     await tocar(tester, find.text('Verdura, legumbre y poca sal'));
     await asentar(tester);
     expect(find.textContaining('NHLBI'), findsWidgets);
-    await buscar(tester, find.textContaining('no son patrones'));
-    expect(find.textContaining('no son patrones'), findsWidgets);
+    await buscar(
+      tester,
+      find.textContaining('Decisiones alimenticias y dietas, por comensal'),
+    );
+    expect(
+      find.textContaining('Decisiones alimenticias y dietas, por comensal'),
+      findsWidgets,
+    );
     await buscar(tester, find.text('Volver a proponer'));
     await tocar(tester, find.text('Volver a proponer'));
     await asentar(tester);

@@ -241,7 +241,7 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await asentar(tester);
 
-    await tocar(tester, find.text('Cocina'));
+    await tocar(tester, find.text('Despensa'));
     await tocar(tester, find.text('Despensa'));
     await capturar(tester, '05-despensa');
     await tocar(tester, find.text('Lo que siempre hay'));
@@ -280,7 +280,7 @@ void main() {
     // Lector: un ticket inglés se registra en español y sin libras.
     await tester.tap(find.byType(BackButton));
     await asentar(tester);
-    await tocar(tester, find.text('Cocina'));
+    await tocar(tester, find.text('Despensa'));
     await tocar(tester, find.text('Despensa'));
     unawaited(
       GoRouter.of(tester.element(find.byType(Scaffold).first)).push(

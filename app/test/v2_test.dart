@@ -47,17 +47,13 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text(
-        'Si lo dejas en blanco no pasa nada: pulsa Siguiente y seguimos sin nombre. Puedes ponerlo cuando quieras en Ajustes.',
-      ),
+      find.text('Escribe tu nombre para poder seguir: la app te hablará a ti.'),
       findsOneWidget,
     );
     await tester.enterText(find.byType(TextField).first, 'Carmen');
     await asentar(tester);
     expect(
-      find.text(
-        'Si lo dejas en blanco no pasa nada: pulsa Siguiente y seguimos sin nombre. Puedes ponerlo cuando quieras en Ajustes.',
-      ),
+      find.text('Escribe tu nombre para poder seguir: la app te hablará a ti.'),
       findsNothing,
     );
     await tocar(tester, find.text('Siguiente'));
@@ -169,7 +165,7 @@ void main() {
     expect(await tester.runAsync(() => ajustes.leer('bienvenida_hecha')), '1');
   });
 
-  testWidgets('apagar la despensa la quita de Cocina y Hoy sigue', (
+  testWidgets('apagar la despensa la quita de Despensa y Hoy sigue', (
     tester,
   ) async {
     await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
@@ -177,10 +173,11 @@ void main() {
       tester,
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Cocina'),
+        matching: find.text('Despensa'),
       ),
     );
-    expect(find.text('Despensa'), findsOneWidget);
+    // La pestaña se llama Despensa y dentro está la entrada Despensa.
+    expect(find.text('Despensa'), findsWidgets);
     await tocar(
       tester,
       find.descendant(
@@ -210,10 +207,12 @@ void main() {
       tester,
       find.descendant(
         of: find.byType(NavigationBar),
-        matching: find.text('Cocina'),
+        matching: find.text('Despensa'),
       ),
     );
-    expect(find.text('Despensa'), findsNothing);
+    // Quedan el título de la pestaña y su nombre en la barra: la
+    // entrada Despensa de dentro ya no está.
+    expect(find.text('Despensa'), findsNWidgets(2));
   });
 
   testWidgets('lo aprendido se ve y se puede quitar', (tester) async {
@@ -278,8 +277,8 @@ void main() {
     await tocar(tester, find.text('En casa gusta').first);
     await tocar(tester, find.text('Siguiente'));
 
-    // 5. Tu cocina: 2 fuegos, sin horno, 20 min entre semana.
-    expect(find.text('Tu cocina'), findsWidgets);
+    // 5. Tu cocina y tus horarios: 2 fuegos, sin horno, 20 min.
+    expect(find.text('Tu cocina y tus horarios'), findsWidgets);
     // Visibles sin desplazar: tocar directo, buscar pasaría de largo.
     await tester.tap(find.text('2'));
     await asentar(tester);
@@ -304,13 +303,13 @@ void main() {
       ),
     );
     await asentar(tester);
-    expect(find.text('Presupuesto de la compra'), findsNothing);
+    expect(find.text('Gasto en comida'), findsNothing);
     await tocar(tester, find.text('Siguiente'));
 
     // 7. Resumen editable, con presupuesto Normal por defecto visible.
     expect(find.text('Así te conoce la app'), findsOneWidget);
     expect(find.textContaining('Angel'), findsWidgets);
-    await buscar(tester, find.textContaining('Presupuesto de la compra'));
+    await buscar(tester, find.textContaining('Gasto en comida'));
     expect(find.textContaining('Normal'), findsWidgets);
     await tocar(tester, find.text('Guardar mi perfil'));
 
@@ -372,14 +371,8 @@ void main() {
     // De vuelta en Ajustes, el resumen del perfil se ve y el
     // presupuesto vive aquí, con su ayuda.
     expect(find.textContaining('Carmen · Directo'), findsOneWidget);
-    await buscar(tester, find.text('Presupuesto de la compra'));
-    expect(
-      find.text(
-        'Solo sirve para ajustar las ideas de platos. '
-        'Puedes cambiarlo cuando quieras.',
-      ),
-      findsOneWidget,
-    );
+    await buscar(tester, find.text('Gasto en comida'));
+    expect(find.textContaining('No es un límite'), findsOneWidget);
     await tocar(tester, find.text('Ajustado'));
     final ajustesPrevio = RepositorioAjustesSql(db);
     expect(

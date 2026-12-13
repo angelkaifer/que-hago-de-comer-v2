@@ -35,6 +35,10 @@ void main() {
     expect(find.text('Hacemos esta'), findsWidgets);
 
     await tocar(tester, find.text('Hacemos esta').first);
+    // Si la idea deja a Lucía fuera, avisa por nombre antes de apuntar.
+    if (find.text('Apuntarlo así').evaluate().isNotEmpty) {
+      await tocar(tester, find.text('Apuntarlo así'));
+    }
     final fin = await tester.runAsync(() => senales.senales(desde: hoy));
     expect(fin!.map((s) => s.tipo), contains(TipoSenal.elegida));
     final rondas = await tester.runAsync(() => senales.mostradas(desde: hoy));

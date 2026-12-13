@@ -57,8 +57,13 @@ void main() {
       final soloCarmen = await caso()(presentes: {1});
       expect(soloCarmen.propuestas.map((p) => p.receta.id), [3, 1, 2]);
 
+      // Común + aparte: las principales son las del resto; Lucía tiene
+      // opciones válidas entre ellas (3 y 2), así que no hay apartado, y
+      // la 3, que gusta y podrían comer todos, va primera y destacada.
       final ambas = await caso()(presentes: {1, 2});
-      expect(ambas.propuestas.map((p) => p.receta.id), [3, 2]);
+      expect(ambas.propuestas.map((p) => p.receta.id), [3, 1, 2]);
+      expect(ambas.destacadaParaTodosId, 3);
+      expect(ambas.apartes, isEmpty);
 
       reloj.valor = DateTime(2026, 12, 11, 21);
       final cena = await caso()(presentes: {1});

@@ -30,7 +30,7 @@ const guionesOtros = <G>[
         [
           P('Enciende el horno a 250 °C (o al máximo).', f: 'Horno 250 °C'),
           P(
-            'Reduce el tomate con sal y orégano.',
+            'Reduce el tomate con sal y orégano durante 6 minutos.',
             i: ['200 g de tomate', 'orégano'],
             f: 'Medio',
             m: 6,
@@ -51,7 +51,7 @@ const guionesOtros = <G>[
           i: ['1 base de pizza', '200 g de mozzarella', '2 cdas. de aceite'],
         ),
         P(
-          'Hornea en la parte baja.',
+          'Hornea la pizza en la parte baja del horno a 250 °C durante 11 minutos.',
           m: 11,
           c: 'el borde está dorado y el queso burbujea.',
           hc: _horno,
@@ -81,14 +81,14 @@ const guionesOtros = <G>[
         'Cebolla y pimiento muy pochados; tomate; atún; enfriar.',
         [
           P(
-            'Pocha la cebolla y el pimiento en juliana.',
+            'Pocha la cebolla y el pimiento en juliana durante 18 minutos.',
             i: ['2 cebollas', '1 pimiento', '3 cdas. de aceite'],
             f: 'Medio-bajo',
             m: 18,
             t: 'pochar',
           ),
           P(
-            'Añade el tomate y el atún escurrido y deja enfriar en un colador.',
+            'Añade el tomate y el atún escurrido y deja enfriar el relleno en un colador durante 15 minutos.',
             i: ['200 g de tomate frito', '2 latas de atún'],
             e: 'Relleno caliente o con aceite empapa la masa.',
           ),
@@ -109,9 +109,14 @@ const guionesOtros = <G>[
             i: ['1 huevo'],
             h: 'Lávate las manos después de cascar el huevo.',
           ),
-          P('Hornea.', m: 30, c: 'dorada por arriba y por abajo.', hc: _horno),
           P(
-            'Deja templar antes de cortar.',
+            'Hornea la empanada a 190 °C durante 30 minutos.',
+            m: 30,
+            c: 'dorada por arriba y por abajo.',
+            hc: _horno,
+          ),
+          P(
+            'Deja templar la empanada 10 minutos antes de cortarla.',
             m: 10,
             t: 'reposar',
             h: 'Lleva atún y huevo: tenla en la nevera si no se come enseguida y cómela ese día.',
@@ -147,7 +152,7 @@ const guionesOtros = <G>[
             f: 'Horno 190 °C',
           ),
           P(
-            'Cubre con papel y legumbres secas y hornea.',
+            'Cubre la masa con papel y legumbres secas y hornéala en blanco a 190 °C durante 12 minutos.',
             m: 12,
             w: 'El peso evita que la masa suba.',
           ),
@@ -159,7 +164,7 @@ const guionesOtros = <G>[
         'Puerro y calabacín pochados; huevo, nata, queso y sal.',
         [
           P(
-            'Pocha el puerro y el calabacín en dados.',
+            'Pocha el puerro y el calabacín en dados durante 8 minutos.',
             i: ['1 puerro', '1 calabacín', '2 cdas. de aceite'],
             f: 'Medio',
             m: 8,
@@ -175,13 +180,18 @@ const guionesOtros = <G>[
       ),
       F('Hornear', '30 min', 'Rellenar; 180 °C 25-30 min; templar.', [
         P(
-          'Quita el papel, vierte el relleno y hornea a 180 °C.',
+          'Quita el papel y las legumbres, vierte el relleno y hornea a 180 °C durante 27 minutos.',
           m: 27,
           c: 'el centro tiembla apenas al mover el molde.',
           t: 'cuajar',
           hc: _horno,
         ),
-        P('Deja templar antes de cortar.', m: 10, t: 'reposar', h: _huevoAlDia),
+        P(
+          'Deja templar la quiche 10 minutos antes de cortarla.',
+          m: 10,
+          t: 'reposar',
+          h: _huevoAlDia,
+        ),
       ]),
     ],
   ),
@@ -210,14 +220,14 @@ const guionesOtros = <G>[
       ]),
       F('Tostar', '6 min', 'Fuego medio, 2-3 min por lado apretando.', [
         P(
-          'Dóralos a fuego medio apretando con la espátula.',
+          'Dóralos a fuego medio apretando con la espátula durante 3 minutos.',
           f: 'Medio',
           m: 3,
           c: 'dorado por abajo.',
           e: 'Fuego fuerte: se quema fuera y el queso sigue frío.',
         ),
         P(
-          'Dales la vuelta y termina.',
+          'Dales la vuelta a los sándwiches y termina de dorarlos durante 2 minutos.',
           m: 2,
           t: 'dar la vuelta',
           c: 'el queso asoma fundido por los bordes.',
@@ -244,7 +254,11 @@ const guionesOtros = <G>[
         '5 min',
         'Tostar pan; aguacate machacado con limón, sal y aceite.',
         [
-          P('Tuesta el pan.', i: ['4 rebanadas de pan'], m: 3),
+          P(
+            'Tuesta el pan durante 3 minutos.',
+            i: ['4 rebanadas de pan'],
+            m: 3,
+          ),
           P(
             'Machaca el aguacate con el zumo de limón, sal, pimienta y el aceite, y úntalo.',
             i: ['2 aguacates', '1/2 limón', '2 cdas. de aceite'],
@@ -253,14 +267,17 @@ const guionesOtros = <G>[
       ),
       F('Huevo', '5 min', 'Escalfar en agua que apenas tiembla 3 min.', [
         P(
-          'Calienta agua hasta que apenas tiemble, remuévela en remolino y escalfa los huevos, muy frescos, desde una taza.',
+          'Calienta agua hasta que apenas tiemble, remuévela en remolino y escalfa los huevos, muy frescos, desde una taza durante 3 minutos.',
           i: ['4 huevos'],
           f: 'Medio-bajo',
           m: 3,
           t: 'escalfar',
           h: 'Lávate las manos después de cascar los huevos.',
         ),
-        P('Ponlos sobre las tostas.', h: _huevoAlDia),
+        P(
+          'Pon los huevos escalfados sobre las tostas y sirve.',
+          h: _huevoAlDia,
+        ),
       ]),
     ],
   ),
@@ -296,21 +313,21 @@ const guionesOtros = <G>[
       ]),
       F('Saltear', '10 min', 'Tofu dorado; verdura en tandas; soja y sésamo.', [
         P(
-          'Dora el tofu y sácalo.',
+          'Dora el tofu durante 5 minutos y sácalo.',
           i: ['2 cdas. de aceite'],
           f: 'Fuerte',
           m: 5,
           t: 'saltear',
         ),
         P(
-          'Saltea la verdura, primero zanahoria y brócoli, luego el resto.',
+          'Saltea la verdura, primero zanahoria y brócoli, luego el resto durante 4 minutos.',
           i: ['1 cda. de aceite'],
           m: 4,
           t: 'saltear',
           c: 'brillante y crujiente.',
         ),
         P(
-          'Vuelve el tofu, añade la soja y el sésamo y sirve.',
+          'Vuelve el tofu a la sartén, añade la soja y el sésamo, mezcla durante 1 minuto y sirve.',
           i: ['3 cdas. de salsa de soja', '1 cda. de sésamo'],
           m: 1,
           h: 'Si sobra, a la nevera en menos de 2 horas.',
@@ -346,7 +363,10 @@ const guionesOtros = <G>[
             m: 5,
             w: 'Se hidrata con el vapor, sin cocerlo.',
           ),
-          P('Suéltalo con un tenedor.', e: 'Con cuchara se apelmaza.'),
+          P(
+            'Suelta el cuscús hidratado con un tenedor.',
+            e: 'Con cuchara se apelmaza.',
+          ),
         ],
       ),
       F(
@@ -355,7 +375,7 @@ const guionesOtros = <G>[
         'Verdura en dados salteada con comino; garbanzos; mezclar.',
         [
           P(
-            'Saltea la verdura en dados con el resto del aceite y el comino.',
+            'Saltea la verdura en dados con el resto del aceite y el comino durante 7 minutos.',
             i: [
               '1 calabacín',
               '1 zanahoria',
@@ -369,7 +389,7 @@ const guionesOtros = <G>[
             h: 'Lava la verdura bajo el grifo.',
           ),
           P(
-            'Añade los garbanzos enjuagados, mezcla con el cuscús y sirve.',
+            'Añade los garbanzos enjuagados, mezcla con el cuscús, calienta durante 2 minutos y sirve.',
             i: ['200 g de garbanzos'],
             m: 2,
             h: 'Si sobra, a la nevera en menos de 2 horas.',
@@ -417,7 +437,7 @@ const guionesOtros = <G>[
       ),
       F('Freír', '15 min', 'Aceite a 175 °C; 1-2 min por lado; escurrir.', [
         P(
-          'Fríe en tandas.',
+          'Fríe las empanadillas en tandas durante 2 minutos por cada lado.',
           i: ['500 ml de aceite'],
           f: 'Medio-alto',
           m: 2,

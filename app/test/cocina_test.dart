@@ -302,10 +302,13 @@ void main() {
     await tocar(tester, find.text('Hecho, siguiente paso'));
     final platos = <String>{};
     for (var i = 0; i < 30 && find.text('Terminar').evaluate().isEmpty; i++) {
-      if (find.text('LENTEJAS ESTOFADAS').evaluate().isNotEmpty) {
+      if (find.text('Ahora toca: Lentejas estofadas').evaluate().isNotEmpty) {
         platos.add('lentejas');
       }
-      if (find.text('POLLO AL HORNO CON PATATAS').evaluate().isNotEmpty) {
+      if (find
+          .text('Ahora toca: Pollo al horno con patatas')
+          .evaluate()
+          .isNotEmpty) {
         platos.add('pollo');
       }
       await tocar(tester, find.text('Hecho, siguiente paso'));

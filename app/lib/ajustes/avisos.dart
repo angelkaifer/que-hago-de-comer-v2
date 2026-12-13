@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +7,7 @@ import 'package:nucleo/nucleo.dart';
 
 import '../comun/reloj.dart';
 
+import '../datos/consultas.dart' show recetaProvider;
 import '../datos/proveedores.dart';
 import '../l10n/app_localizations.dart';
 import 'plan_avisos.dart';
@@ -132,11 +135,44 @@ class AvisosControlador extends AsyncNotifier<PlanAvisos> {
     for (final d in diarios) {
       await avisos.programar(d);
     }
+    // Cancelar todo también se lleva el «¿qué tal?» pendiente, que no
+    // depende de este plan: se vuelve a programar tal cual estaba.
+    await _reprogramarQueTal();
     final ajustes = ref.read(repositorioAjustesProvider);
     await ajustes.escribir(clavePlanAvisos, plan.aJson());
     await ajustes.escribir(claveRecordatorioAntiguo, '');
     state = AsyncData(plan);
     return true;
+  }
+
+  /// Reprograma las notificaciones «¿qué tal?» pendientes tras un
+  /// [Avisos.cancelarTodos]. La cola vive en el ajuste `que_tal` (ver
+  /// restos); aquí solo se lee para no perder el aviso al tocar el plan
+  /// de avisos diarios.
+  Future<void> _reprogramarQueTal() async {
+    try {
+      final json = await ref.read(repositorioAjustesProvider).leer('que_tal');
+      if (json == null || json.isEmpty) return;
+      final datos = jsonDecode(json);
+      final lista = datos is List ? datos : [datos];
+      final ahora = ref.read(relojProvider).ahora();
+      final avisos = ref.read(avisosProvider);
+      for (final q in lista.cast<Map<String, dynamic>>()) {
+        final desde = DateTime.parse(q['d'] as String);
+        if (!desde.isAfter(ahora)) continue;
+        final receta = await ref.read(recetaProvider(q['r'] as int).future);
+        if (receta == null) continue;
+        final textos = lookupTextos(const Locale('es'));
+        await avisos.programarUnaVez(
+          9000 + receta.id,
+          desde,
+          textos.queTalTitulo(receta.titulo),
+          'Cuéntanos qué os ha parecido y si ha sobrado algo.',
+        );
+      }
+    } on Object {
+      // Sin permiso o sin servicio: queda la tarjeta de Hoy.
+    }
   }
 
   /// Vuelve a leer el plan guardado y lo programa (tras restaurar o borrar).

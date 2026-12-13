@@ -4,6 +4,7 @@ import 'package:nucleo/nucleo.dart';
 
 import '../ajustes/avisos.dart';
 import '../ajustes/plan_avisos.dart';
+import '../hoy/que_comisteis.dart';
 import '../l10n/app_localizations.dart';
 
 /// Ajustes de avisos: automáticos de comida y cena y avisos con nombre.
@@ -83,6 +84,7 @@ class AvisosSeccion extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const AvisoAlimentarModelo(),
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(textos.recordatorioCocinarDetalle),
@@ -220,6 +222,36 @@ class _DialogoAvisoEstado extends State<_DialogoAviso> {
           child: Text(textos.guardar),
         ),
       ],
+    );
+  }
+}
+
+/// Aviso permanente hacia alimentar lo que la app aprende.
+///
+/// Siempre está en Avisos, para quien quiera contar lo que comió sin
+/// apuntarlo; no salta al crear el perfil ni insiste.
+class AvisoAlimentarModelo extends StatelessWidget {
+  /// Crea el aviso permanente.
+  const AvisoAlimentarModelo({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      child: ListTile(
+        leading: const Icon(Icons.psychology_outlined),
+        title: const Text('Alimentar lo que la app aprende'),
+        subtitle: const Text(
+          'Cuenta qué comisteis cuando no lo apuntasteis, cuando tú '
+          'quieras.',
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const AlimentarModeloPantalla(),
+          ),
+        ),
+      ),
     );
   }
 }
