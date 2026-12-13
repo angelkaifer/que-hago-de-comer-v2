@@ -1,52 +1,50 @@
-# Para activarlo: copiar este fichero a .github/workflows/fotos-acciones.yml
-# y subirlo a main. Se ejecutara solo al aparecer (push) y tambien se
-# puede lanzar a mano desde la pestana Actions (workflow_dispatch).
+# Fotos de los pasos (banco de acciones).
+#
+# Las 40 fotos del banco viven como WebP en app/assets/acciones/, pero la
+# subida por instantánea de texto no admite binarios: este trabajo las
+# descarga de sus fuentes con licencia libre (las URL revisadas a ojo
+# están en tool/acciones_fijadas.json), las recomprime a WebP y las deja
+# en el repositorio, para que entren en el APK.
+#
+# Uso (un solo paso): copiar este fichero a
+# .github/workflows/fotos-acciones.yml y subirlo a main; al subirlo se
+# ejecuta solo. También se puede lanzar a mano desde Actions. Si las 40
+# fotos ya están, no hace nada.
 
-name: Fotos acciones (rellenar huecos)
+name: Fotos de los pasos
 
 on:
   push:
+    branches: [main]
     paths:
-      - '.github/workflows/fotos-acciones.yml'
+      - .github/workflows/fotos-acciones.yml
+      - tool/acciones_fijadas.json
+      - tool/fotos_acciones.py
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency:
-  group: fotos-acciones
-  cancel-in-progress: false
-
 jobs:
-  rellenar:
+  acciones:
+    name: Descargar el banco de acciones
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Instalar Pillow
-        run: python3 -m pip install --quiet pillow
-
-      - name: Rellenar fotos de acciones que falten
-        env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-        run: python3 tool/fetch_pexels_photos.py --actions
-
-      - name: Guardar en el repo si hay fotos nuevas
+      - uses: actions/checkout@v7
+      - name: Descargar y recomprimir las 40 fotos
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/images/actions
-          if git diff --cached --quiet; then
-            echo "Sin fotos nuevas."
+          if [ "$(ls app/assets/acciones/*.webp 2>/dev/null | wc -l)" -ge 40 ]; then
+            echo "El banco de acciones ya está completo; nada que hacer."
             exit 0
           fi
-          git commit -m "Fotos de acciones: rellenar huecos desde Pexels"
-          for intento in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
-            echo "Reintentando ($intento)..."
-            sleep 10
-          done
-          exit 1
+          python3 -m pip install --quiet Pillow
+          python3 tool/fotos_acciones.py
+          ls app/assets/acciones/*.webp | wc -l
+      - name: Dejar las fotos en el repositorio
+        run: |
+          git config user.name "Angel Kaifer Guzman"
+          git config user.email "267691279+angelkaifer@users.noreply.github.com"
+          git add app/assets/acciones
+          git commit -m "feat(cocina): banco de fotos de acciones para los pasos" || exit 0
+          git push
