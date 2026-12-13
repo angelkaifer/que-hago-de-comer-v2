@@ -1,21 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Colores de la marca en claro y oscuro, tal como están en el diseño UX/UI.
+/// Colores de los dos sistemas de interfaz.
 ///
-/// Todos los pares texto/fondo cumplen el contraste WCAG AA.
+/// Claro «Clara y directa»: blanco, tinta casi negra verdosa, acento
+/// verde y esquinas de 12 px. Oscuro «Noche en la cocina»: fondo oscuro
+/// cálido, acento ámbar y esquinas de 24 px, para que las fotos destaquen
+/// y no deslumbre cocinando de noche.
+///
+/// Todos los pares texto/fondo cumplen el contraste WCAG AA (4,5:1);
+/// lo comprueba `test/tema_test.dart`.
 abstract final class Paleta {
-  /// Colores del tema claro.
+  /// Colores del tema claro «Clara y directa».
   static const claro = ColoresTema(
     fondo: Color(0xFFFFFFFF),
-    texto: Color(0xFF1D1B16),
-    textoSecundario: Color(0xFF5D574C),
-    acento: Color(0xFFC8381F),
+    texto: Color(0xFF14201A),
+    textoSecundario: Color(0xFF44544B),
+    acento: Color(0xFF15803D),
     sobreAcento: Color(0xFFFFFFFF),
-    superficie: Color(0xFFFBF1EC),
-    positivo: Color(0xFF2D7A4B),
-    fondoPositivo: Color(0xFFEEF6F0),
-    aviso: Color(0xFFE3A21A),
-    borde: Color(0xFFE6DED6),
+    superficie: Color(0xFFF2F7F3),
+    positivo: Color(0xFF15803D),
+    fondoPositivo: Color(0xFFE8F3EC),
+    aviso: Color(0xFFB45309),
+    borde: Color(0xFFD8E2DA),
+    radio: 12,
   );
 
   /// Colores del tema activo (claro u oscuro) en un contexto.
@@ -28,18 +35,19 @@ abstract final class Paleta {
   static ColoresTema de(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? oscuro : claro;
 
-  /// Colores del tema oscuro.
+  /// Colores del tema oscuro «Noche en la cocina».
   static const oscuro = ColoresTema(
-    fondo: Color(0xFF17140F),
-    texto: Color(0xFFF2EDE6),
-    textoSecundario: Color(0xFFB8AFA2),
-    acento: Color(0xFFE8705A),
-    sobreAcento: Color(0xFF17140F),
-    superficie: Color(0xFF2A231E),
-    positivo: Color(0xFF7FD19B),
-    fondoPositivo: Color(0xFF1C2C22),
-    aviso: Color(0xFFE3A21A),
-    borde: Color(0xFF3A332C),
+    fondo: Color(0xFF171310),
+    texto: Color(0xFFF5EFE8),
+    textoSecundario: Color(0xFFC9BBA9),
+    acento: Color(0xFFF59E0B),
+    sobreAcento: Color(0xFF171310),
+    superficie: Color(0xFF241D18),
+    positivo: Color(0xFF86EFAC),
+    fondoPositivo: Color(0xFF1E2B21),
+    aviso: Color(0xFFFBBF24),
+    borde: Color(0xFF3D332A),
+    radio: 24,
   );
 }
 
@@ -58,6 +66,7 @@ class ColoresTema {
     required this.fondoPositivo,
     required this.aviso,
     required this.borde,
+    required this.radio,
   });
 
   /// Fondo de pantalla.
@@ -89,4 +98,7 @@ class ColoresTema {
 
   /// Bordes y separadores.
   final Color borde;
+
+  /// Radio de esquina de tarjetas y botones, en píxeles lógicos.
+  final double radio;
 }

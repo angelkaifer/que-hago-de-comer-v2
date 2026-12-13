@@ -60,6 +60,7 @@ class _AppState extends ConsumerState<App> {
     final preferencia = ref.watch(preferenciaTemaProvider);
     final sencillo = ref.watch(modoSencilloProvider).value ?? false;
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       builder: (context, hijo) {
         if (!sencillo) return hijo!;
         final media = MediaQuery.of(context);

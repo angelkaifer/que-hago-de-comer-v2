@@ -76,13 +76,13 @@ void main() {
       total.firstMatch((tester.widget<Text>(cabecera)).data!)!.group(1)!,
     );
     expect(find.textContaining('Hay alergia a gluten'), findsOneWidget);
-    await tocar(tester, find.text('Siguiente'));
+    await tocar(tester, find.text('Hecho, siguiente paso'));
     await tocar(tester, find.byTooltip('Leer el paso en voz alta'));
     expect(voz.leidos.single, startsWith('Paso 2 de $pasos.'));
 
     // Hasta el primer paso con temporizador.
     while (find.text('Iniciar').evaluate().isEmpty) {
-      await tocar(tester, find.text('Siguiente'));
+      await tocar(tester, find.text('Hecho, siguiente paso'));
     }
     await tocar(tester, find.text('Iniciar'));
     // Se nota que empieza: el reloj en grande hasta que se toca.
@@ -103,7 +103,7 @@ void main() {
     await asentar(tester);
 
     while (find.text('Terminar').evaluate().isEmpty) {
-      await tocar(tester, find.text('Siguiente'));
+      await tocar(tester, find.text('Hecho, siguiente paso'));
     }
     // El consejo de guardar sobras ya no está en el último paso.
     expect(find.textContaining('Si sobra'), findsNothing);
@@ -170,7 +170,7 @@ void main() {
       await tocar(tester, find.text('Empezar a cocinar'));
       await tocar(tester, find.text('Empezar'));
       while (find.text('Terminar').evaluate().isEmpty) {
-        await tocar(tester, find.text('Siguiente'));
+        await tocar(tester, find.text('Hecho, siguiente paso'));
       }
       await tocar(tester, find.text('Terminar'));
     }
@@ -291,7 +291,7 @@ void main() {
     await tocar(tester, find.text('Empezar'));
 
     // Tras el aviso de alergias, cada paso dice de qué plato es.
-    await tocar(tester, find.text('Siguiente'));
+    await tocar(tester, find.text('Hecho, siguiente paso'));
     final platos = <String>{};
     for (var i = 0; i < 30 && find.text('Terminar').evaluate().isEmpty; i++) {
       if (find.text('LENTEJAS ESTOFADAS').evaluate().isNotEmpty) {
@@ -300,7 +300,7 @@ void main() {
       if (find.text('POLLO AL HORNO CON PATATAS').evaluate().isNotEmpty) {
         platos.add('pollo');
       }
-      await tocar(tester, find.text('Siguiente'));
+      await tocar(tester, find.text('Hecho, siguiente paso'));
     }
     expect(platos, {'lentejas', 'pollo'});
     await tocar(tester, find.byTooltip('Leer el paso en voz alta'));

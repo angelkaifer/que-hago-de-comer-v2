@@ -69,7 +69,9 @@ void main() {
     await tocar(tester, find.text('Dame tres ideas'));
     expect(find.text('Para la comida de hoy'), findsOneWidget);
     expect(find.text('Carmen y Lucía'), findsOneWidget);
-    expect(find.text('Hacemos esta'), findsNWidgets(3));
+    // Tres tarjetas con foto: en pantalla cabe la primera y parte de la
+    // segunda; «Otras tres» está tras la tercera.
+    expect(find.text('Hacemos esta'), findsWidgets);
 
     final primera = tester
         .widget<Text>(
@@ -114,13 +116,13 @@ void main() {
       findsOneWidget,
     );
 
-    await tocar(tester, find.text('Despensa'));
+    await irA(tester, 'Despensa');
     expect(find.text('¿Qué hay siempre en tu cocina?'), findsOneWidget);
 
-    await tocar(tester, find.text('Comensales'));
+    await irA(tester, 'Comensales');
     expect(find.text('Lucía'), findsOneWidget);
 
-    await tocar(tester, find.text('Historial'));
+    await irA(tester, 'Historial');
     expect(find.textContaining('Lo que vayáis comiendo'), findsOneWidget);
   });
 

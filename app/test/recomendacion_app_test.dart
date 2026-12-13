@@ -18,7 +18,7 @@ void main() {
     final hoy = Dia(2026, 12, 11);
 
     await tocar(tester, find.text('Dame tres ideas'));
-    expect(find.text('Hoy no'), findsNWidgets(3));
+    expect(find.text('Hoy no'), findsWidgets); // tarjetas con foto
     final mostradas = await tester.runAsync(
       () => senales.mostradas(desde: hoy),
     );
@@ -26,13 +26,13 @@ void main() {
 
     await tocar(tester, find.text('Hoy no').first);
     expect(find.text('Apartada unos días.'), findsOneWidget);
-    expect(find.text('Hacemos esta'), findsNWidgets(2));
+    expect(find.text('Hacemos esta'), findsWidgets);
     final tras = await tester.runAsync(() => senales.senales(desde: hoy));
     expect(tras!.map((s) => s.tipo).toSet(), {TipoSenal.hoyNo});
 
     await tocar(tester, find.text('Sorpréndeme'));
     expect(find.text('Para probar'), findsOneWidget);
-    expect(find.text('Hacemos esta'), findsNWidgets(3));
+    expect(find.text('Hacemos esta'), findsWidgets);
 
     await tocar(tester, find.text('Hacemos esta').first);
     final fin = await tester.runAsync(() => senales.senales(desde: hoy));

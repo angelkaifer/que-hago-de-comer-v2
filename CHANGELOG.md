@@ -11,6 +11,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Añadido
 
+- Sistema «Clara y directa» en claro (blanco, tinta casi negra verdosa, acento verde, esquinas de 12 px) y «Noche en la cocina» en oscuro (fondo oscuro cálido, acento ámbar, esquinas de 24 px), con selector claro/oscuro/igual que el móvil en Ajustes. Cuatro pestañas: Hoy, Recetario, Cocina y Casa, con los ajustes arriba.
+- «Dame tres ideas» con foto del plato de fondo, velo inferior con contraste de sobra, nombre y porqué en una frase llana, contexto arriba con las alergias separadas de los gustos y «Otras tres» sin castigo. Recetario en rejilla de dos columnas con foto grande, tiempo y nota de casa.
+- Modo cocina con foto acorde al paso concreto desde un banco de 40 acciones reutilizables con licencia verificada y crédito visible, elegida por acción e ingrediente; si ninguna encaja, el paso va sin foto. Tu foto de un paso manda sobre la de serie. Botón grande «Hecho, siguiente paso».
 - Arranque en frío: tercer paso de bienvenida con doce tarjetas rápidas por familia («en casa sí / no gusta / ni probarlo») y aviso de primeras ideas de serie muy probadas.
 - Pantalla «Lo que ha aprendido de tu familia»: gustos por plato e ingrediente, visibles y editables.
 - Recordatorio amable de copia si pasa un mes sin exportar la copia completa (familia, recetas, historial y gustos en un fichero).

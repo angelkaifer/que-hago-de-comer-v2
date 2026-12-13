@@ -66,7 +66,7 @@ class PreparacionVista extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
-    const c = Paleta.oscuro;
+    final c = Paleta.de(context);
     final ahora = ref.watch(relojProvider).ahora();
     final momento = ref.watch(peticionProvider).momentoEn(ahora);
     final hora = ref.watch(horaObjetivoProvider(momento)).value;
@@ -356,7 +356,7 @@ class AvisoAlergiasMesa extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const c = Paleta.oscuro;
+    final c = Paleta.de(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: c.aviso.withValues(alpha: 0.12),

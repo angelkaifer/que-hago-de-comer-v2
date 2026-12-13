@@ -72,7 +72,7 @@ void main() {
     tester,
   ) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Comensales'));
+    await irA(tester, 'Comensales');
     await tocar(tester, find.text('Carmen'));
 
     await tocar(tester, find.widgetWithText(SwitchListTile, 'Vegetariana'));
@@ -140,7 +140,7 @@ void main() {
         );
       }
     });
-    await tocar(tester, find.text('Historial'));
+    await irA(tester, 'Historial');
 
     expect(find.text('Ayer, 10 de diciembre'), findsOneWidget);
     expect(find.text('Martes, 1 de diciembre'), findsOneWidget);

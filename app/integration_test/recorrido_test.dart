@@ -238,6 +238,7 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await asentar(tester);
 
+    await tocar(tester, find.text('Cocina'));
     await tocar(tester, find.text('Despensa'));
     await capturar(tester, '05-despensa');
     await tocar(tester, find.text('Lo que siempre hay'));
@@ -276,6 +277,7 @@ void main() {
     // Lector: un ticket inglés se registra en español y sin libras.
     await tester.tap(find.byType(BackButton));
     await asentar(tester);
+    await tocar(tester, find.text('Cocina'));
     await tocar(tester, find.text('Despensa'));
     unawaited(
       GoRouter.of(tester.element(find.byType(Scaffold).first)).push(
@@ -312,7 +314,7 @@ void main() {
     await capturar(tester, 'a2-alergias');
     var n = 2;
     while (find.text('Iniciar').evaluate().isEmpty) {
-      await tocar(tester, find.text('Siguiente'));
+      await tocar(tester, find.text('Hecho, siguiente paso'));
       await capturar(tester, 'a3-paso-${n++}');
     }
     await tocar(tester, find.text('Iniciar'));
@@ -321,7 +323,7 @@ void main() {
     await asentar(tester);
     await capturar(tester, 'a5-reloj-en-marcha');
     while (find.text('Terminar').evaluate().isEmpty) {
-      await tocar(tester, find.text('Siguiente'));
+      await tocar(tester, find.text('Hecho, siguiente paso'));
     }
     await capturar(tester, 'a6-ultimo-paso');
     await tocar(tester, find.text('Terminar'));
@@ -345,11 +347,11 @@ void main() {
     await tocar(tester, find.text('Pollo al horno con patatas'));
     await capturar(tester, 'd2-preparacion-dos-platos');
     await tocar(tester, find.text('Empezar'));
-    await tocar(tester, find.text('Siguiente'));
+    await tocar(tester, find.text('Hecho, siguiente paso'));
     var n = 3;
     while (find.text('Terminar').evaluate().isEmpty && n < 30) {
       await capturar(tester, 'd${n++}-paso');
-      await tocar(tester, find.text('Siguiente'));
+      await tocar(tester, find.text('Hecho, siguiente paso'));
     }
     await capturar(tester, 'd${n++}-ultimo-paso');
     expect(find.text('Terminar'), findsOneWidget);
@@ -413,6 +415,10 @@ void main() {
       );
       await asentar(tester);
       await capturar(tester, '${prefijo}v01-hoy');
+      await tocar(tester, find.text('Dame tres ideas'));
+      await capturar(tester, '${prefijo}v01b-tres-ideas');
+      await tester.tap(find.byType(BackButton));
+      await asentar(tester);
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
       await asentar(tester);
       await capturar(tester, '${prefijo}v02-hoy-abajo');
@@ -430,6 +436,7 @@ void main() {
       await tester.tap(find.byType(BackButton));
       await asentar(tester);
 
+      await tocar(tester, find.text('Casa'));
       await tocar(tester, find.text('Comensales'));
       await capturar(tester, '${prefijo}v07-comensales');
       await tocar(tester, find.text('Lucía'));
@@ -437,12 +444,33 @@ void main() {
       await tester.tap(find.byType(BackButton));
       await asentar(tester);
 
+      await tester.tap(find.byType(BackButton));
+      await asentar(tester);
       await tocar(tester, find.text('Historial'));
       await capturar(tester, '${prefijo}v09-historial');
 
       await tocar(tester, find.text('Hoy'));
       await tocar(tester, find.byTooltip('Ajustes'));
       await capturar(tester, '${prefijo}v10-ajustes');
+      await tester.tap(find.byType(BackButton));
+      await asentar(tester);
+
+      // Modo cocina con foto de acción acorde al paso, si la hay.
+      await tocar(tester, find.text('Recetario'));
+      await tester.enterText(
+        find.byType(TextField).first,
+        'lentejas estofadas',
+      );
+      await asentar(tester);
+      await tocar(tester, find.text('Lentejas estofadas').first);
+      await tocar(tester, find.text('Empezar a cocinar'));
+      await tocar(tester, find.text('Empezar'));
+      for (var i = 0; i < 8; i++) {
+        if (find.byType(Image).evaluate().isNotEmpty) break;
+        if (find.text('Hecho, siguiente paso').evaluate().isEmpty) break;
+        await tocar(tester, find.text('Hecho, siguiente paso'));
+      }
+      await capturar(tester, '${prefijo}v11-modo-cocina');
     });
   }
 }

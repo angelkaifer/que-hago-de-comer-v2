@@ -85,7 +85,7 @@ class _RecuerdaGuardarEstado extends ConsumerState<RecuerdaGuardar> {
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
-    const c = Paleta.oscuro;
+    final c = Paleta.de(context);
     final tipo = conservacionDe(widget.receta);
     final consejos = [
       if (tipo == TipoConservacion.ensalada)
@@ -266,12 +266,16 @@ class _CuestionarioFinalState extends ConsumerState<CuestionarioFinal> {
               padding: const EdgeInsets.only(top: 6),
               child: Row(
                 children: [
-                  Icon(Icons.favorite, size: 16, color: Paleta.oscuro.positivo),
+                  Icon(
+                    Icons.favorite,
+                    size: 16,
+                    color: Paleta.de(context).positivo,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     Textos.of(context).graciasRespuesta,
                     style: tema.textTheme.bodySmall?.copyWith(
-                      color: Paleta.oscuro.positivo,
+                      color: Paleta.de(context).positivo,
                     ),
                   ),
                 ],
@@ -368,7 +372,7 @@ class RelojDestacado extends StatelessWidget {
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
-    const c = Paleta.oscuro;
+    final c = Paleta.de(context);
     final t = temporizador;
     final fin = t?.fin;
     return GestureDetector(

@@ -5,6 +5,29 @@
   "navRecetario": "Recetario",
   "navComensales": "Comensales",
   "navHistorial": "Historial",
+  "navCocina": "Cocina",
+  "navCasa": "Casa",
+  "cocinaDetalle": "Elige un plato y te lo guío paso a paso, con temporizadores y con la voz si quieres.",
+  "cocinaElegir": "Elegir un plato del recetario",
+  "cocinaUltimas": "Lo último que habéis comido",
+  "cocinaDespensaDetalle": "Lo que hay en casa y lo que falta",
+  "casaDetalle": "Tu familia, lo que habéis comido y lo que la app ha aprendido.",
+  "casaComensalesDetalle": "La familia entera, sus alergias y sus gustos",
+  "casaHistorialDetalle": "Lo que habéis comido, día a día",
+  "confianzaIdeas": "Todo queda en tu móvil. Sin cuentas y sin internet.",
+  "hechoSiguiente": "Hecho, siguiente paso",
+  "miFotoPaso": "Mi foto de este paso",
+  "miFotoPasoDetalle": "Tu foto manda: se enseña en este paso en vez de la de serie.",
+  "enCasaGusta": "En casa gusta",
+  "notaDeCasa": "Nota de casa: {nota}",
+  "@notaDeCasa": {
+    "placeholders": {
+      "nota": {
+        "type": "String"
+      }
+    }
+  },
+  "fotoDelPaso": "Foto de lo que dice este paso",
   "momentoComida": "Comida",
   "momentoCena": "Cena",
   "hoyVacio": "Cuando añadas a quienes comen en casa, aquí verás tres ideas para hoy, cada una con su motivo.",
@@ -1519,7 +1542,7 @@
     }
   },
   "anadirALaLista": "Añadir a la lista de la compra",
-  "fotoCredito": "Foto: {autor} · {licencia} · Wikimedia Commons",
+  "fotoCredito": "Foto: {autor} · {licencia}",
   "@fotoCredito": {
     "placeholders": {
       "autor": {

@@ -166,11 +166,25 @@ void main() {
     expect(await tester.runAsync(() => ajustes.leer('bienvenida_hecha')), '1');
   });
 
-  testWidgets('apagar la despensa la quita de la barra y Hoy sigue', (
+  testWidgets('apagar la despensa la quita de Cocina y Hoy sigue', (
     tester,
   ) async {
     await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
+    await tocar(
+      tester,
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Cocina'),
+      ),
+    );
     expect(find.text('Despensa'), findsOneWidget);
+    await tocar(
+      tester,
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Hoy'),
+      ),
+    );
 
     await tocar(tester, find.byTooltip('Ajustes'));
     await buscar(tester, find.text('Y además, si quieres'));
@@ -180,8 +194,15 @@ void main() {
     );
     await tocar(tester, find.byType(BackButton));
 
-    expect(find.text('Despensa'), findsNothing);
     expect(find.text('Dame tres ideas'), findsOneWidget);
+    await tocar(
+      tester,
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Cocina'),
+      ),
+    );
+    expect(find.text('Despensa'), findsNothing);
   });
 
   testWidgets('lo aprendido se ve y se puede quitar', (tester) async {

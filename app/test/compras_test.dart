@@ -12,7 +12,7 @@ import 'ayudantes.dart';
 void main() {
   final hoy = DateTime(2026, 12, 11, 13);
 
-  Future<void> irA(WidgetTester tester, String ruta, {Object? extra}) async {
+  Future<void> irRuta(WidgetTester tester, String ruta, {Object? extra}) async {
     unawaited(
       GoRouter.of(tester.element(find.byType(Scaffold).first))
           .push(ruta, extra: extra),
@@ -22,8 +22,8 @@ void main() {
 
   testWidgets('el ticket se revisa, cuenta el gasto y aprende', (tester) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Despensa'));
-    await irA(
+    await irA(tester, 'Despensa');
+    await irRuta(
       tester,
       '/despensa/ticket',
       extra:
@@ -77,8 +77,8 @@ void main() {
     tester,
   ) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Despensa'));
-    await irA(
+    await irA(tester, 'Despensa');
+    await irRuta(
       tester,
       '/despensa/ticket',
       extra:
@@ -106,8 +106,8 @@ void main() {
     tester,
   ) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Despensa'));
-    await irA(tester, '/despensa/ticket', extra: 'LECHE ENT 1L 0,95');
+    await irA(tester, 'Despensa');
+    await irRuta(tester, '/despensa/ticket', extra: 'LECHE ENT 1L 0,95');
     await tocar(tester, find.text('Guardar compra'));
     await tocar(tester, find.text('leche'));
     await tocar(tester, find.text('Se estropeó'));
@@ -126,7 +126,7 @@ void main() {
     tester,
   ) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Despensa'));
+    await irA(tester, 'Despensa');
     await tocar(tester, find.text('Lista de la compra'));
     expect(find.text('La lista está vacía.'), findsOneWidget);
 
@@ -159,7 +159,7 @@ void main() {
     tester,
   ) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Despensa'));
+    await irA(tester, 'Despensa');
     await tocar(tester, find.text('Lista de la compra'));
     await tester.enterText(
       find.byType(TextField),

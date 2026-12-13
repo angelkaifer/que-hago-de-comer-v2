@@ -12,6 +12,9 @@ import 'package:que_hago_de_comer/arranque.dart';
 import 'package:que_hago_de_comer/comun/reloj.dart';
 import 'package:que_hago_de_comer/recetas/fotos.dart';
 
+/// Marco para capturar la pantalla en pruebas de capturas.
+final marcoCapturas = GlobalKey();
+
 /// Reloj de pruebas con hora fija.
 class RelojFijo implements Reloj {
   const RelojFijo(this._ahora);
@@ -83,20 +86,23 @@ Future<BaseDatos> abrir(
     );
   }))!;
   await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        ...dependencias,
-        if (relojMovil == null)
-          relojProvider.overrideWithValue(RelojFijo(ahora))
-        else
-          // Como el de la app: se renueva al volver a primer plano.
-          relojProvider.overrideWith((ref) {
-            ref.watch(despertaresProvider);
-            return RelojFijo(relojMovil.ahora);
-          }),
-        ...extra,
-      ],
-      child: const App(),
+    RepaintBoundary(
+      key: marcoCapturas,
+      child: ProviderScope(
+        overrides: [
+          ...dependencias,
+          if (relojMovil == null)
+            relojProvider.overrideWithValue(RelojFijo(ahora))
+          else
+            // Como el de la app: se renueva al volver a primer plano.
+            relojProvider.overrideWith((ref) {
+              ref.watch(despertaresProvider);
+              return RelojFijo(relojMovil.ahora);
+            }),
+          ...extra,
+        ],
+        child: const App(),
+      ),
     ),
   );
   await asentar(tester);
@@ -121,6 +127,21 @@ Future<void> tocar(WidgetTester tester, Finder objetivo) async {
   await tester.pumpAndSettle();
   await tester.tap(objetivo);
   await asentar(tester);
+}
+
+/// Va a una sección que vive dentro de Cocina o Casa (Despensa,
+/// Comensales, Historial), volviendo atrás si hace falta.
+Future<void> irA(WidgetTester tester, String seccion) async {
+  final pestana = seccion == 'Despensa' ? 'Cocina' : 'Casa';
+  Finder enBarra() => find.descendant(
+    of: find.byType(NavigationBar),
+    matching: find.text(pestana),
+  );
+  for (var i = 0; i < 6 && enBarra().evaluate().isEmpty; i++) {
+    await tocar(tester, find.byType(BackButton));
+  }
+  await tocar(tester, enBarra());
+  await tocar(tester, find.text(seccion));
 }
 
 /// Dos comensales; Lucía es alérgica al gluten.

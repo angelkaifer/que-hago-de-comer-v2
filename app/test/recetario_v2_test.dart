@@ -120,7 +120,7 @@ void main() {
     tester,
   ) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Despensa'));
+    await irA(tester, 'Despensa');
     expect(find.text('¿Qué hay siempre en tu cocina?'), findsOneWidget);
 
     await tocar(tester, find.text('Lo que siempre hay'));

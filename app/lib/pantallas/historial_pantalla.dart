@@ -56,7 +56,13 @@ class HistorialPantalla extends ConsumerWidget {
     final hoy = Dia.de(ref.watch(relojProvider).ahora());
     final restos = ref.watch(restosProvider).value ?? const <Resto>[];
     return Scaffold(
-      appBar: AppBar(title: Text(textos.historialTitulo)),
+      appBar: AppBar(
+        leading: BackButton(
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/casa'),
+        ),
+        title: Text(textos.historialTitulo),
+      ),
       body: Cargando(
         valor: ref.watch(historialProvider(diasHistorial)),
         datos: (comidas) {

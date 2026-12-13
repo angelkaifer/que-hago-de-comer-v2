@@ -203,7 +203,7 @@ void main() {
         ),
       );
     });
-    await tocar(tester, find.text('Historial'));
+    await irA(tester, 'Historial');
     expect(find.textContaining('Hoy, '), findsOneWidget);
 
     reloj.adelantar(const Duration(hours: 12));

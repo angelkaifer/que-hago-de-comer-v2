@@ -246,6 +246,20 @@ class _Formulario extends ConsumerWidget {
             child: Text(textos.eligeAlguien, textAlign: TextAlign.center),
           ),
         const _Semana(),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => context.push('/historial'),
+            icon: const Icon(Icons.history),
+            label: Text(textos.navHistorial),
+          ),
+        ),
+        Text(
+          textos.confianzaIdeas,
+          style: tema.textTheme.bodySmall?.copyWith(
+            color: tema.colorScheme.onSurfaceVariant,
+          ),
+        ),
       ],
     );
   }

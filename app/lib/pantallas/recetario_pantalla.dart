@@ -10,6 +10,7 @@ import '../datos/consultas.dart';
 import '../l10n/app_localizations.dart';
 import '../recetas/fotos.dart';
 import '../tema/paleta.dart';
+import 'cocina_casa_pantallas.dart' show BotonAjustes;
 
 /// Recetario: buscar por nombre o ingredientes, filtros rápidos pensados
 /// para la familia (aptas, gustan, hace tiempo, rápidas, con lo que hay),
@@ -218,7 +219,10 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
     final conDespensa = ref.watch(despensaProvider).value?.vacia == false;
     final catalogo = ref.watch(ingredientesBaseProvider).value ?? const [];
     return Scaffold(
-      appBar: AppBar(title: Text(textos.navRecetario)),
+      appBar: AppBar(
+        title: Text(textos.navRecetario),
+        actions: const [BotonAjustes()],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         // Las pestañas siguen vivas a la vez: sin héroe para no repetir
         // la etiqueta al abrir otra pantalla.
@@ -405,7 +409,20 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
                   child: Center(child: Text(textos.sinResultados)),
                 )
               else
-                for (final f in visibles) _Tarjeta(ficha: f, hoy: hoy),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 16,
+                    mainAxisExtent: 278,
+                  ),
+                  itemCount: visibles.length,
+                  itemBuilder: (context, i) =>
+                      _Tarjeta(ficha: visibles[i], hoy: hoy),
+                ),
             ],
           );
         },
@@ -414,8 +431,9 @@ class _RecetarioState extends ConsumerState<RecetarioPantalla> {
   }
 }
 
-/// Tarjeta de una receta: foto, cuándo se hizo, a quién gusta, quién no
-/// puede comerla y qué falta en casa.
+/// Tarjeta de una receta en la rejilla: foto grande y, bajo la foto,
+/// nombre, tiempo y nota de casa. Los avisos de alergia se quedan: la
+/// seguridad no se esconde por hacer la rejilla bonita.
 class _Tarjeta extends StatelessWidget {
   const _Tarjeta({required this.ficha, required this.hoy});
 
@@ -437,68 +455,73 @@ class _Tarjeta extends StatelessWidget {
     final secundario = tema.textTheme.bodySmall?.copyWith(
       color: colores.textoSecundario,
     );
+    final nota = r.nota?.split('\n').first.trim();
     return InkWell(
+      borderRadius: BorderRadius.circular(colores.radio),
       onTap: () => context.push('/receta/${r.id}'),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 64,
-              height: 64,
-              child: r.foto == null
-                  ? DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colores.fondo,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(
-                        Icons.restaurant_menu,
-                        color: colores.textoSecundario,
-                      ),
-                    )
-                  : FotoReceta(r.foto, alto: 64, radio: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(colores.radio),
+            child: FotoFondo(r.foto, alto: 150, velo: false),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            r.titulo,
+            style: tema.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(r.titulo, style: tema.textTheme.titleMedium),
-                  Text(
-                    '${r.grupo.etiqueta} · ${textos.minutos(r.minutos)} · $cuando',
-                    style: secundario,
-                  ),
-                  if (ficha.gustan.isNotEmpty)
-                    Text(
-                      '♥ ${textos.gustaA(ficha.gustan.join(', '))}',
-                      style: secundario?.copyWith(color: colores.positivo),
-                    ),
-                  if (ficha.noGustan.isNotEmpty)
-                    Text(
-                      textos.noGustaA(ficha.noGustan.join(', ')),
-                      style: secundario,
-                    ),
-                  for (final MapEntry(key: nombre, value: alergenos)
-                      in ficha.choques.entries)
-                    _Aviso(
-                      textos.noApta(nombre, listaAlergenos(textos, alergenos)),
-                    ),
-                  for (final nombre in ficha.dietasRotas)
-                    _Aviso(textos.noApta(nombre, textos.dietaNoCumple)),
-                  if (ficha.cobertura != null)
-                    Text(
-                      ficha.faltan.isEmpty
-                          ? textos.tienesTodo
-                          : textos.teFalta(ficha.faltan.join(', ')),
-                      style: secundario,
-                    ),
-                ],
-              ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          Text(
+            '${textos.minutos(r.minutos)} · $cuando',
+            style: secundario,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          if (nota != null && nota.isNotEmpty)
+            Text(
+              textos.notaDeCasa(nota),
+              style: secundario?.copyWith(color: colores.positivo),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            )
+          else if (ficha.gustan.isNotEmpty)
+            Text(
+              textos.enCasaGusta,
+              style: secundario?.copyWith(color: colores.positivo),
             ),
-          ],
-        ),
+          if (ficha.gustan.isNotEmpty)
+            Text(
+              '♥ ${textos.gustaA(ficha.gustan.join(', '))}',
+              style: secundario,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          if (ficha.noGustan.isNotEmpty)
+            Text(
+              textos.noGustaA(ficha.noGustan.join(', ')),
+              style: secundario,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          for (final MapEntry(key: nombre, value: alergenos)
+              in ficha.choques.entries)
+            _Aviso(textos.noApta(nombre, listaAlergenos(textos, alergenos))),
+          for (final nombre in ficha.dietasRotas)
+            _Aviso(textos.noApta(nombre, textos.dietaNoCumple)),
+          if (ficha.cobertura != null)
+            Text(
+              ficha.faltan.isEmpty
+                  ? textos.tienesTodo
+                  : textos.teFalta(ficha.faltan.join(', ')),
+              style: secundario,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+        ],
       ),
     );
   }

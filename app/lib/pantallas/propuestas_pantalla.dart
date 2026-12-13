@@ -11,7 +11,9 @@ import '../datos/proveedores.dart';
 import '../hoy/apunte.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
+import '../recetas/fotos.dart';
 import '../recetas/nivel.dart';
+import '../tema/paleta.dart';
 
 /// Tres propuestas explicadas para el momento elegido en Hoy.
 class PropuestasPantalla extends ConsumerStatefulWidget {
@@ -167,6 +169,30 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                   color: tema.colorScheme.onSurfaceVariant,
                 ),
               ),
+              for (final c in _comensales)
+                if (_presentes.contains(c.id) && c.tieneAlergias)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.shield_outlined,
+                          size: 18,
+                          color: Paleta.de(context).aviso,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            textos.alergicoA(
+                              c.nombre,
+                              listaAlergenos(textos, c.alergenos),
+                            ),
+                            style: tema.textTheme.bodyMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               if (_primerasIdeas) ...[
                 const SizedBox(height: 12),
                 Text(
@@ -225,6 +251,16 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
               ),
               if (resultado.descartes.isNotEmpty)
                 _Descartes(descartes: resultado.descartes),
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Text(
+                  textos.confianzaIdeas,
+                  textAlign: TextAlign.center,
+                  style: tema.textTheme.bodySmall?.copyWith(
+                    color: tema.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
             ],
           );
         },
@@ -254,81 +290,121 @@ class _Tarjeta extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
+    final colores = Paleta.de(context);
     final receta = propuesta.receta;
     final catalogo = ref.watch(despensaProvider).value?.catalogo ?? const {};
     final pregunta = preguntar
         .map((b) => (b, catalogo[b]?.nombre))
         .where((p) => p.$2 != null)
         .firstOrNull;
+    // El porqué, en una frase llana: el primer motivo manda; los demás
+    // están en la ficha si se quieren mirar.
+    final porque = propuesta.motivos.isEmpty
+        ? null
+        : textoMotivo(textos, propuesta.motivos.first);
     return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (propuesta.paraProbar)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Tooltip(
-                  message: textos.paraProbarAyuda,
-                  child: Chip(
-                    avatar: const Icon(Icons.auto_awesome_outlined, size: 18),
-                    label: Text(textos.paraProbar),
-                    visualDensity: VisualDensity.compact,
-                  ),
+      margin: const EdgeInsets.only(bottom: 16),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Stack(
+            children: [
+              FotoFondo(receta.foto, alto: 170),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 14,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      receta.titulo,
+                      style: tema.textTheme.headlineSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      [textos.minutos(receta.minutos), ?porque].join(' · '),
+                      style: tema.textTheme.bodyLarge?.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            Row(
+              if (propuesta.paraProbar)
+                Positioned(
+                  top: 12,
+                  left: 12,
+                  child: Tooltip(
+                    message: textos.paraProbarAyuda,
+                    child: Chip(
+                      avatar: const Icon(Icons.auto_awesome_outlined, size: 18),
+                      label: Text(textos.paraProbar),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(receta.titulo, style: tema.textTheme.titleMedium),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    FilledButton(
+                      onPressed: alElegir,
+                      child: Text(textos.hacemosEsta),
+                    ),
+                    OutlinedButton(
+                      onPressed: alVer,
+                      child: Text(textos.verReceta),
+                    ),
+                    TextButton(onPressed: alHoyNo, child: Text(textos.hoyNo)),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                Text(textos.minutos(receta.minutos)),
-              ],
-            ),
-            if (propuesta.motivos.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                propuesta.motivos.map((m) => textoMotivo(textos, m)).join(' '),
-                style: tema.textTheme.bodyMedium?.copyWith(
-                  color: tema.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                FilledButton(
-                  onPressed: alElegir,
-                  child: Text(textos.hacemosEsta),
-                ),
-                TextButton(onPressed: alVer, child: Text(textos.verReceta)),
-                TextButton(onPressed: alHoyNo, child: Text(textos.hoyNo)),
-              ],
-            ),
-            if (pregunta case (final baseId, final nombre?)) ...[
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(child: Text(textos.teQueda(nombre))),
-                  TextButton(
-                    onPressed: () => alResponder(baseId, hay: true),
-                    child: Text(textos.si),
-                  ),
-                  TextButton(
-                    onPressed: () => alResponder(baseId, hay: false),
-                    child: Text(textos.no),
+                if (pregunta case (final baseId, final nombre?)) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(child: Text(textos.teQueda(nombre))),
+                      TextButton(
+                        onPressed: () => alResponder(baseId, hay: true),
+                        child: Text(textos.si),
+                      ),
+                      TextButton(
+                        onPressed: () => alResponder(baseId, hay: false),
+                        child: Text(textos.no),
+                      ),
+                    ],
                   ),
                 ],
-              ),
-            ],
-          ],
-        ),
+                // Crédito de la foto de serie, visible también aquí.
+                if (receta.foto case final foto?)
+                  if (ref.watch(creditosFotosProvider).value?[foto]
+                      case final credito?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        textos.fotoCredito(credito.autor, credito.licencia),
+                        style: tema.textTheme.labelSmall?.copyWith(
+                          color: colores.textoSecundario,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

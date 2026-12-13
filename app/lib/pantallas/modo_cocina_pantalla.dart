@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nucleo/nucleo.dart';
 
@@ -13,6 +14,7 @@ import '../cocina/asistente.dart';
 import '../cocina/escucha.dart';
 import '../cocina/fin_cocina.dart';
 import '../cocina/formato.dart';
+import '../cocina/foto_accion.dart';
 import '../cocina/pantalla_encendida.dart';
 import '../cocina/preparacion_vista.dart';
 import '../cocina/quien_come.dart';
@@ -24,11 +26,11 @@ import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
+import '../recetas/fotos.dart';
 import '../recetas/nivel.dart';
 import '../recetas/paso_guiado_vista.dart';
 import '../restos/restos.dart';
 import '../tema/paleta.dart';
-import '../tema/tema.dart';
 
 /// Datos con los que se abre el modo cocina.
 @immutable
@@ -101,6 +103,9 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
   /// que se toca la pantalla, y lo que dice el paso sobre cuándo está listo.
   ({int id, String? listoCuando})? _destacado;
   final Set<String> _notas = {};
+
+  /// Fotos propias por paso («receta:índice» → referencia), ya leídas.
+  final Map<String, String?> _fotosPropias = {};
   Timer? _tic;
   late final Voz _voz;
   late final Avisos _avisos;
@@ -491,78 +496,126 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
             : null);
   }
 
+  String _claveFotoPropia(int recetaId, int indice) =>
+      'foto_paso_${recetaId}_$indice';
+
+  /// Foto propia de este paso, si la usuaria ya hizo una. Manda sobre la
+  /// del banco de acciones.
+  Future<String?> _fotoPropia(int recetaId, int indice) async {
+    final clave = _claveFotoPropia(recetaId, indice);
+    if (_fotosPropias.containsKey(clave)) return _fotosPropias[clave];
+    final foto = await ref.read(repositorioAjustesProvider).leer(clave);
+    _fotosPropias[clave] = foto;
+    return foto;
+  }
+
+  /// Guarda una foto propia para este paso (cámara o galería).
+  Future<void> _ponerFotoPropia(int recetaId, int indice) async {
+    final textos = Textos.of(context);
+    final fuente = await showModalBottomSheet<ImageSource>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(textos.importarCamara),
+              onTap: () => Navigator.pop(context, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(textos.importarGaleria),
+              onTap: () => Navigator.pop(context, ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (fuente == null) return;
+    final elegida = await ImagePicker().pickImage(
+      source: fuente,
+      maxWidth: 1280,
+      imageQuality: 80,
+    );
+    if (elegida == null || !mounted) return;
+    final foto = await ref.read(almacenFotosProvider).importar(elegida.path);
+    if (foto == null || !mounted) return;
+    final clave = _claveFotoPropia(recetaId, indice);
+    await ref.read(repositorioAjustesProvider).escribir(clave, foto);
+    setState(() => _fotosPropias[clave] = foto);
+  }
+
+  // Sigue el tema elegido: claro «Clara y directa» de día y oscuro
+  // «Noche en la cocina» de noche, sin imponer uno al cocinar.
   @override
-  Widget build(BuildContext context) => Theme(
-    data: temaOscuro,
-    child: Builder(
-      builder: (context) {
-        final textos = Textos.of(context);
-        // Mantiene vivos los temporizadores mientras dura la sesión.
-        ref.watch(temporizadoresProvider);
-        final receta = ref.watch(recetaProvider(widget.id));
-        final r = receta.value;
-        return Scaffold(
-          appBar: AppBar(
-            leading: IconButton(
-              tooltip: textos.salirCocina,
-              icon: const Icon(Icons.close),
-              onPressed: () => context.pop(),
+  Widget build(BuildContext context) {
+    final textos = Textos.of(context);
+    // Mantiene vivos los temporizadores mientras dura la sesión.
+    ref.watch(temporizadoresProvider);
+    final receta = ref.watch(recetaProvider(widget.id));
+    final r = receta.value;
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: textos.salirCocina,
+          icon: const Icon(Icons.close),
+          onPressed: () => context.pop(),
+        ),
+        centerTitle: true,
+        title: Text(
+          [
+            if (_otra case final o?)
+              textos.dosPlatos(r?.titulo ?? '', o.titulo)
+            else
+              r?.titulo ?? '',
+            textos.raciones(widget.datos.raciones),
+          ].join(' · '),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: Paleta.de(context).textoSecundario),
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: [
+          if (r != null && !_terminado)
+            IconButton(
+              tooltip: _escuchando ? textos.escuchando : textos.ordenVoz,
+              isSelected: _escuchando,
+              onPressed: _escuchando ? null : () => _escuchar(r),
+              icon: const Icon(Icons.mic_none),
+              selectedIcon: const Icon(Icons.mic),
             ),
-            centerTitle: true,
-            title: Text(
-              [
-                if (_otra case final o?)
-                  textos.dosPlatos(r?.titulo ?? '', o.titulo)
-                else
-                  r?.titulo ?? '',
-                textos.raciones(widget.datos.raciones),
-              ].join(' · '),
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: Paleta.oscuro.textoSecundario),
-              overflow: TextOverflow.ellipsis,
-            ),
-            actions: [
-              if (r != null && !_terminado)
-                IconButton(
-                  tooltip: _escuchando ? textos.escuchando : textos.ordenVoz,
-                  isSelected: _escuchando,
-                  onPressed: _escuchando ? null : () => _escuchar(r),
-                  icon: const Icon(Icons.mic_none),
-                  selectedIcon: const Icon(Icons.mic),
-                ),
-              Tooltip(
-                message: textos.pantallaEncendida,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Icon(
-                    Icons.light_mode_outlined,
-                    color: Paleta.oscuro.positivo,
-                    semanticLabel: textos.pantallaEncendida,
-                  ),
-                ),
+          Tooltip(
+            message: textos.pantallaEncendida,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Icon(
+                Icons.light_mode_outlined,
+                color: Paleta.de(context).positivo,
+                semanticLabel: textos.pantallaEncendida,
               ),
-            ],
+            ),
           ),
-          body: Stack(
-            children: [
-              Positioned.fill(child: _cuerpo(context, receta)),
-              if (_destacado case final d?)
-                Positioned.fill(
-                  child: RelojDestacado(
-                    temporizador: ref
-                        .watch(temporizadoresProvider)
-                        .where((t) => t.id == d.id)
-                        .firstOrNull,
-                    listoCuando: d.listoCuando,
-                    alTocar: () => setState(() => _destacado = null),
-                  ),
-                ),
-            ],
-          ),
-        );
-      },
-    ),
-  );
+        ],
+      ),
+      body: Stack(
+        children: [
+          Positioned.fill(child: _cuerpo(context, receta)),
+          if (_destacado case final d?)
+            Positioned.fill(
+              child: RelojDestacado(
+                temporizador: ref
+                    .watch(temporizadoresProvider)
+                    .where((t) => t.id == d.id)
+                    .firstOrNull,
+                listoCuando: d.listoCuando,
+                alTocar: () => setState(() => _destacado = null),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 
   Widget _cuerpo(BuildContext context, AsyncValue<Receta?> receta) {
     final textos = Textos.of(context);
@@ -606,7 +659,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
   Widget _pasoActual(BuildContext context, Receta receta) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
-    const c = Paleta.oscuro;
+    final c = Paleta.de(context);
     final plan = _plan(receta);
     final pasos = _pasos(receta, plan);
     final total = pasos.length;
@@ -756,11 +809,38 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                       ),
                     ),
                   ),
+                // Foto acorde al paso concreto: la propia si existe; si
+                // no, la del banco de acciones que encaje con la acción
+                // y el ingrediente; si ninguna encaja, sin foto.
+                FutureBuilder<String?>(
+                  future: _fotoPropia(suya.id, indice),
+                  builder: (context, snap) {
+                    final propia = snap.data;
+                    if (propia != null) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: FotoReceta(propia, alto: 210, radio: c.radio),
+                      );
+                    }
+                    final claveBanco = fotoAccionPara(texto, usa);
+                    return claveBanco == null
+                        ? const SizedBox.shrink()
+                        : FotoDelPaso(claveBanco);
+                  },
+                ),
                 Text(
                   texto,
                   style: tema.textTheme.headlineSmall?.copyWith(height: 1.3),
                 ),
-                DetallesPaso(paso, oscuro: true),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => _ponerFotoPropia(suya.id, indice),
+                    icon: const Icon(Icons.add_a_photo_outlined),
+                    label: Text(textos.miFotoPaso),
+                  ),
+                ),
+                DetallesPaso(paso),
                 if (mientras != null && paso.mientras == null)
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
@@ -898,7 +978,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                 onPressed: ultimo
                     ? () => _terminar(receta, plan)
                     : () => _ir(indice + 1),
-                child: Text(ultimo ? textos.terminar : textos.siguiente),
+                child: Text(ultimo ? textos.terminar : textos.hechoSiguiente),
               ),
             ),
           ],
@@ -947,7 +1027,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
   Widget _fin(BuildContext context, Receta receta) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
-    const c = Paleta.oscuro;
+    final c = Paleta.de(context);
     final momento = ref
         .watch(peticionProvider)
         .momentoEn(ref.watch(relojProvider).ahora());
@@ -1100,7 +1180,7 @@ class _TipoTareaEtiqueta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
-    const c = Paleta.oscuro;
+    final c = Paleta.de(context);
     final (icono, texto, color) = switch (tarea.tipo) {
       TipoTarea.activa => (
         Icons.back_hand_outlined,

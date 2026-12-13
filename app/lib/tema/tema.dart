@@ -4,12 +4,17 @@ import 'paleta.dart';
 
 /// Construye el [ThemeData] de la app a partir de un juego de colores.
 ///
+/// El radio de esquina del sistema (12 px en claro, 24 px en oscuro) se
+/// aplica a tarjetas, botones, campos y pastillas, y los objetivos
+/// táctiles quedan grandes: en la cocina se toca con prisa y a veces con
+/// las manos mojadas.
+///
 /// Args:
 ///   colores: colores del tema claro u oscuro.
 ///   brillo: brillo del tema.
 ///
 /// Returns:
-///   Tema de Material 3 con los colores de la marca.
+///   Tema de Material 3 con los colores y la forma del sistema.
 ThemeData construirTema(ColoresTema colores, Brightness brillo) {
   final esquema = ColorScheme(
     brightness: brillo,
@@ -17,35 +22,101 @@ ThemeData construirTema(ColoresTema colores, Brightness brillo) {
     onPrimary: colores.sobreAcento,
     secondary: colores.positivo,
     onSecondary: colores.fondo,
-    error: colores.acento,
-    onError: colores.sobreAcento,
+    error: colores.aviso,
+    onError: colores.fondo,
     surface: colores.fondo,
     onSurface: colores.texto,
     onSurfaceVariant: colores.textoSecundario,
     surfaceContainerHighest: colores.superficie,
     surfaceContainer: colores.superficie,
+    secondaryContainer: colores.fondoPositivo,
+    onSecondaryContainer: colores.texto,
     outline: colores.borde,
     outlineVariant: colores.borde,
+  );
+  final forma = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(colores.radio),
   );
   return ThemeData(
     useMaterial3: true,
     colorScheme: esquema,
     scaffoldBackgroundColor: colores.fondo,
+    appBarTheme: AppBarTheme(
+      backgroundColor: colores.fondo,
+      foregroundColor: colores.texto,
+      surfaceTintColor: Colors.transparent,
+    ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: colores.fondo,
-      indicatorColor: colores.superficie,
+      indicatorColor: colores.fondoPositivo,
+      labelTextStyle: WidgetStatePropertyAll(
+        TextStyle(color: colores.texto, fontSize: 13),
+      ),
+    ),
+    cardTheme: CardThemeData(
+      color: colores.superficie,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(colores.radio),
+        side: BorderSide(color: colores.borde),
+      ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        minimumSize: const Size(64, 48),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        minimumSize: const Size(64, 52),
+        shape: forma,
       ),
     ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(64, 52),
+        shape: forma,
+        side: BorderSide(color: colores.borde),
+        foregroundColor: colores.texto,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        shape: forma,
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(colores.radio),
+      ),
+      side: BorderSide(color: colores.borde),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(colores.radio),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(colores.radio),
+        borderSide: BorderSide(color: colores.borde),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(colores.radio),
+        borderSide: BorderSide(color: colores.acento, width: 2),
+      ),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: colores.acento,
+      foregroundColor: colores.sobreAcento,
+      shape: forma,
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        minimumSize: const Size(64, 48),
+        shape: forma,
+      ),
+    ),
+    listTileTheme: const ListTileThemeData(minTileHeight: 56),
   );
 }
 
-/// Tema claro de la app.
+/// Tema claro «Clara y directa».
 final temaClaro = construirTema(Paleta.claro, Brightness.light);
 
-/// Tema oscuro de la app.
+/// Tema oscuro «Noche en la cocina».
 final temaOscuro = construirTema(Paleta.oscuro, Brightness.dark);

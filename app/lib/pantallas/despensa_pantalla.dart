@@ -27,7 +27,13 @@ class DespensaPantalla extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textos = Textos.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(textos.navDespensa)),
+      appBar: AppBar(
+        leading: BackButton(
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/cocina'),
+        ),
+        title: Text(textos.navDespensa),
+      ),
       body: Cargando(
         valor: ref.watch(despensaProvider),
         datos: (estado) => _Contenido(estado: estado),

@@ -37,7 +37,13 @@ class ComensalesPantalla extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final textos = Textos.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(textos.navComensales)),
+      appBar: AppBar(
+        leading: BackButton(
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/casa'),
+        ),
+        title: Text(textos.navComensales),
+      ),
       floatingActionButton: FloatingActionButton.extended(
         // Las pestañas siguen vivas a la vez: sin héroe para no repetir
         // la etiqueta al abrir otra pantalla.

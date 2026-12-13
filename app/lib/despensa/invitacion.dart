@@ -79,7 +79,7 @@ class InvitacionDespensa extends ConsumerWidget {
                   child: Text(textos.ahoraNo),
                 ),
                 FilledButton.tonal(
-                  onPressed: () => context.go('/despensa'),
+                  onPressed: () => context.push('/despensa'),
                   child: Text(textos.vamos),
                 ),
               ],

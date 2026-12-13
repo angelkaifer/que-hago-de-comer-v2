@@ -243,26 +243,108 @@ class CreditoFoto {
 }
 
 /// Créditos de las fotos de serie, por referencia `asset:` de la foto.
+///
+/// La misma foto puede venir en JPG o recomprimida a WebP: el crédito es
+/// el mismo y se conserva en los dos casos.
 final creditosFotosProvider = FutureProvider<Map<String, CreditoFoto>>((
   ref,
 ) async {
   final datos = jsonDecode(
     await rootBundle.loadString('assets/recetas/creditos.json'),
   ) as Map<String, Object?>;
+  CreditoFoto? creditoDe(Object? value) => switch (value) {
+    {
+      'autor': final String autor,
+      'licencia': final String licencia,
+      'fuente': final String fuente,
+    } =>
+      CreditoFoto(autor: autor, licencia: licencia, fuente: fuente),
+    _ => null,
+  };
   return {
     for (final MapEntry(:key, :value) in datos.entries)
-      if (value case {
-        'autor': final String autor,
-        'licencia': final String licencia,
-        'fuente': final String fuente,
-      })
-        '${prefijoAsset}assets/recetas/$key.jpg': CreditoFoto(
-          autor: autor,
-          licencia: licencia,
-          fuente: fuente,
-        ),
+      if (creditoDe(value) case final credito?) ...{
+        '${prefijoAsset}assets/recetas/$key.jpg': credito,
+        '${prefijoAsset}assets/recetas/$key.webp': credito,
+      },
   };
 });
+
+/// Opacidad del velo oscuro bajo el texto sobre foto, en su punto más
+/// claro (donde va el texto). Con foto blanca detrás, el blanco del texto
+/// queda por encima de 7:1; el mínimo exigido es 4,5:1.
+const opacidadVeloFoto = 0.82;
+
+/// Foto a todo el ancho con degradado inferior para texto blanco encima.
+///
+/// Sin foto (o si el fichero no está) enseña un fondo sobrio con icono:
+/// nunca una foto de otro plato haciendo de esta.
+class FotoFondo extends ConsumerWidget {
+  /// Crea el fondo.
+  ///
+  /// Args:
+  ///   foto: referencia guardada en la receta, o null.
+  ///   alto: alto del fondo.
+  const FotoFondo(this.foto, {this.alto = 240, this.velo = true, super.key});
+
+  /// Referencia de la foto.
+  final String? foto;
+
+  /// Alto.
+  final double alto;
+
+  /// Degradado inferior para texto blanco encima.
+  final bool velo;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final colores = Theme.of(context).colorScheme;
+    Widget sinFoto() => Container(
+      height: alto,
+      width: double.infinity,
+      color: colores.surfaceContainerHighest,
+      child: Icon(
+        Icons.restaurant_menu,
+        size: 56,
+        color: colores.onSurfaceVariant,
+      ),
+    );
+    final foto = this.foto;
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        if (foto == null)
+          sinFoto()
+        else
+          Image(
+            image: ref.watch(almacenFotosProvider).imagen(foto),
+            height: alto,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+            errorBuilder: (_, _, _) => sinFoto(),
+          ),
+        if (velo)
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0.35, 0.72, 1],
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.45),
+                    Colors.black.withValues(alpha: opacidadVeloFoto),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
 
 /// Almacén de fotos de la app; se resuelve la carpeta al arrancar.
 final almacenFotosProvider = Provider<AlmacenFotos>(

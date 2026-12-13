@@ -106,7 +106,7 @@ void main() {
 
   testWidgets('una dieta se programa con fecha de inicio', (tester) async {
     final db = await abrir(tester, hoy, comensales: familia);
-    await tocar(tester, find.text('Comensales'));
+    await irA(tester, 'Comensales');
     await tocar(tester, find.text('Carmen'));
     await tocar(tester, find.widgetWithText(SwitchListTile, 'Vegana'));
     await tocar(tester, find.text('Programar fechas'));
@@ -133,7 +133,7 @@ void main() {
       'Lentejas estofadas',
       {1},
     );
-    await tocar(tester, find.text('Historial'));
+    await irA(tester, 'Historial');
     await tocar(tester, find.byTooltip('Borrar del historial'));
     expect(find.text('Lentejas estofadas'), findsNothing);
 

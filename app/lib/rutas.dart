@@ -5,6 +5,7 @@ import 'hoy/apunte.dart';
 import 'pantallas/ajustes_pantalla.dart';
 import 'pantallas/aprendido_pantalla.dart';
 import 'pantallas/bienvenida_pantalla.dart';
+import 'pantallas/cocina_casa_pantallas.dart';
 import 'pantallas/comensal_formulario_pantalla.dart';
 import 'pantallas/comensales_pantalla.dart';
 import 'pantallas/despensa_pantalla.dart';
@@ -26,8 +27,9 @@ import 'restos/restos_vistas.dart';
 
 /// Crea el enrutador de la app.
 ///
-/// Las cuatro secciones de la barra inferior conservan su propia pila de
-/// navegación; Ajustes, la bienvenida y las recetas se abren encima.
+/// Las cuatro pestañas (Hoy, Recetario, Cocina y Casa) conservan su propia
+/// pila de navegación; despensa, comensales, historial, ajustes, la
+/// bienvenida y las recetas se abren encima.
 ///
 /// Returns:
 ///   Enrutador listo para `MaterialApp.router`.
@@ -73,66 +75,69 @@ GoRouter crearRutas() => GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/despensa',
-              builder: (context, state) => const DespensaPantalla(),
-              routes: [
-                GoRoute(
-                  path: 'siempre',
-                  builder: (context, state) => const DespensaSiemprePantalla(),
-                ),
-                GoRoute(
-                  path: 'ticket',
-                  builder: (context, state) => switch (state.extra) {
-                    (final String texto, final String? foto) => TicketPantalla(
-                      texto: texto,
-                      foto: foto,
-                    ),
-                    final String texto => TicketPantalla(texto: texto),
-                    _ => const TicketPantalla(texto: ''),
-                  },
-                ),
-                GoRoute(
-                  path: 'lista',
-                  builder: (context, state) => const ListaCompraPantalla(),
-                ),
-                GoRoute(
-                  path: 'gasto',
-                  builder: (context, state) => const GastoPantalla(),
-                ),
-              ],
+              path: '/cocina',
+              builder: (context, state) => const CocinaPantalla(),
             ),
           ],
         ),
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: '/comensales',
-              builder: (context, state) => const ComensalesPantalla(),
-              routes: [
-                GoRoute(
-                  path: 'nuevo',
-                  builder: (context, state) =>
-                      const ComensalFormularioPantalla(),
-                ),
-                GoRoute(
-                  path: ':id',
-                  builder: (context, state) => ComensalFormularioPantalla(
-                    id: int.parse(state.pathParameters['id']!),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/historial',
-              builder: (context, state) => const HistorialPantalla(),
+              path: '/casa',
+              builder: (context, state) => const CasaPantalla(),
             ),
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: '/despensa',
+      builder: (context, state) => const DespensaPantalla(),
+      routes: [
+        GoRoute(
+          path: 'siempre',
+          builder: (context, state) => const DespensaSiemprePantalla(),
+        ),
+        GoRoute(
+          path: 'ticket',
+          builder: (context, state) => switch (state.extra) {
+            (final String texto, final String? foto) => TicketPantalla(
+              texto: texto,
+              foto: foto,
+            ),
+            final String texto => TicketPantalla(texto: texto),
+            _ => const TicketPantalla(texto: ''),
+          },
+        ),
+        GoRoute(
+          path: 'lista',
+          builder: (context, state) => const ListaCompraPantalla(),
+        ),
+        GoRoute(
+          path: 'gasto',
+          builder: (context, state) => const GastoPantalla(),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/comensales',
+      builder: (context, state) => const ComensalesPantalla(),
+      routes: [
+        GoRoute(
+          path: 'nuevo',
+          builder: (context, state) => const ComensalFormularioPantalla(),
+        ),
+        GoRoute(
+          path: ':id',
+          builder: (context, state) => ComensalFormularioPantalla(
+            id: int.parse(state.pathParameters['id']!),
+          ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/historial',
+      builder: (context, state) => const HistorialPantalla(),
     ),
     GoRoute(
       path: '/ajustes',

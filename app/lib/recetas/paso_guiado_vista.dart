@@ -29,19 +29,16 @@ List<String> cantidadesDe(PasoVisible p, List<String> lineas, double factor) =>
 /// qué hacer mientras, técnica, higiene y avisos de seguridad.
 class DetallesPaso extends StatelessWidget {
   /// Crea el detalle.
-  const DetallesPaso(this.paso, {super.key, this.oscuro = false});
+  const DetallesPaso(this.paso, {super.key});
 
   /// Paso a detallar.
   final PasoVisible paso;
-
-  /// Usa la paleta oscura del modo cocina.
-  final bool oscuro;
 
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
-    final c = oscuro ? Paleta.oscuro : Paleta.de(context);
+    final c = Paleta.de(context);
     Widget linea(String etiqueta, String texto, Color color, IconData icono) =>
         Padding(
           padding: const EdgeInsets.only(top: 6),
