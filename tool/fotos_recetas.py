@@ -39,8 +39,8 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -75,25 +75,25 @@ def bajar(clave: str, datos: dict, destino: Path) -> tuple[str, int]:
     salida = destino / f"{clave}.webp"
     if salida.exists() and salida.stat().st_size > 0:
         return clave, salida.stat().st_size
-    ultimo = None
-    for intento in range(3):
-        try:
-            req = urllib.request.Request(
-                datos["url"], headers={"User-Agent": AGENTE}
-            )
-            crudo = urllib.request.urlopen(req, timeout=60).read()
-            imagen = Image.open(io.BytesIO(crudo)).convert("RGB")
-            if imagen.width > ANCHO:
-                alto = round(imagen.height * ANCHO / imagen.width)
-                imagen = imagen.resize((ANCHO, alto), Image.LANCZOS)
-            temporal = destino / f".{clave}.tmp.webp"
-            imagen.save(temporal, "WEBP", quality=75)
-            temporal.replace(salida)
-            return clave, salida.stat().st_size
-        except Exception as error:  # se reintenta; al final se declara
-            ultimo = error
-            time.sleep(2 * (intento + 1))
-    raise RuntimeError(f"{clave}: {ultimo}")
+    # Una sola petición por foto: ante un 429 se para todo (regla de
+    # Angel), no se reintenta en bucle contra la fuente.
+    req = urllib.request.Request(datos["url"], headers={"User-Agent": AGENTE})
+    try:
+        crudo = urllib.request.urlopen(req, timeout=60).read()
+    except urllib.error.HTTPError as error:
+        if error.code == 429:
+            raise
+        raise RuntimeError(f"{clave}: HTTP {error.code}") from error
+    except Exception as error:
+        raise RuntimeError(f"{clave}: {error}") from error
+    imagen = Image.open(io.BytesIO(crudo)).convert("RGB")
+    if imagen.width > ANCHO:
+        alto = round(imagen.height * ANCHO / imagen.width)
+        imagen = imagen.resize((ANCHO, alto), Image.LANCZOS)
+    temporal = destino / f".{clave}.tmp.webp"
+    imagen.save(temporal, "WEBP", quality=75)
+    temporal.replace(salida)
+    return clave, salida.stat().st_size
 
 
 def escribir_creditos(fijadas: dict, destino: Path) -> None:
@@ -180,19 +180,29 @@ def main() -> int:
 
     destino = args.destino
     destino.mkdir(parents=True, exist_ok=True)
+    # Tandas razonables con espera entre peticiones para no saturar la
+    # fuente ni provocar un 429 (regla de Angel): una foto cada vez,
+    # pausa entre tandas y parada inmediata si la fuente dice 429.
     fallos: list[str] = []
     total_bytes = 0
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        futuros = {
-            pool.submit(bajar, clave, datos, destino): clave
-            for clave, datos in fijadas.items()
-        }
-        for futuro in as_completed(futuros):
-            try:
-                _, n = futuro.result()
-                total_bytes += n
-            except RuntimeError as error:
-                fallos.append(str(error))
+    claves = sorted(fijadas)
+    for indice, clave in enumerate(claves):
+        if indice and indice % 50 == 0:
+            print(f"tanda {indice // 50} hecha; pausa de 15 s")
+            time.sleep(15)
+        try:
+            _, n = bajar(clave, fijadas[clave], destino)
+            total_bytes += n
+        except urllib.error.HTTPError:
+            print(
+                f"429 de la fuente en {clave} tras {indice} fotos: "
+                "se para y se espera; relanzar el trabajo más tarde "
+                "reanudará por las que faltan si ya están en el repo"
+            )
+            return 2
+        except RuntimeError as error:
+            fallos.append(str(error))
+        time.sleep(0.8)
     if fallos:
         print(f"{len(fallos)} fotos no bajaron; no se toca el código:")
         for fallo in sorted(fallos):
