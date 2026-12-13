@@ -121,7 +121,17 @@ Future<void> asentar(WidgetTester tester) async {
 }
 
 /// Hace visible un elemento, lo pulsa y espera a la base.
+///
+/// Espera a que el elemento exista antes de buscarlo: con la suite entera
+/// en paralelo la pantalla puede tardar en pintar el paso siguiente, y
+/// tocar sin esperar fallaba en CI aunque el elemento acababa saliendo.
 Future<void> tocar(WidgetTester tester, Finder objetivo) async {
+  for (var i = 0; i < 100 && objetivo.evaluate().isEmpty; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump(const Duration(milliseconds: 20));
+  }
   await buscar(tester, objetivo);
   await tester.ensureVisible(objetivo);
   await tester.pumpAndSettle();

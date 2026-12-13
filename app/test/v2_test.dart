@@ -291,12 +291,14 @@ void main() {
 
     // 6. Compras: sin despensa y sin preguntar el presupuesto.
     await buscar(tester, find.text('Despensa y lista de la compra'));
+    // En el perfil el módulo es una tarjeta con interruptor (no un
+    // SwitchListTile como en Ajustes): se busca el interruptor de su tarjeta.
     await tocar(
       tester,
       find.descendant(
         of: find.ancestor(
           of: find.text('Despensa y lista de la compra'),
-          matching: find.byType(SwitchListTile),
+          matching: find.byType(Card),
         ),
         matching: find.byType(Switch),
       ),
