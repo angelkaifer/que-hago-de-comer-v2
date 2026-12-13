@@ -1,0 +1,52 @@
+# Para activarlo: copiar este fichero a .github/workflows/fotos-recetas.yml
+# y subirlo a main. Se ejecutara solo al aparecer (push) y tambien se
+# puede lanzar a mano desde la pestana Actions (workflow_dispatch).
+
+name: Fotos recetas (rellenar huecos)
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fotos-recetas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotos-recetas
+  cancel-in-progress: false
+
+jobs:
+  rellenar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Instalar Pillow
+        run: python3 -m pip install --quiet pillow
+
+      - name: Rellenar fotos de recetas que falten
+        env:
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python3 tool/fetch_pexels_photos.py
+
+      - name: Guardar en el repo si hay fotos nuevas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/recipes
+          if git diff --cached --quiet; then
+            echo "Sin fotos nuevas."
+            exit 0
+          fi
+          git commit -m "Fotos de recetas: rellenar huecos desde Pexels"
+          for intento in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Reintentando ($intento)..."
+            sleep 10
+          done
+          exit 1
