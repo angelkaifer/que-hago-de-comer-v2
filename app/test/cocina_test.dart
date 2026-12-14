@@ -1,3 +1,4 @@
+@Tags(['diag'])
 import 'package:datos/datos.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';

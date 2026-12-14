@@ -1,3 +1,4 @@
+@Tags(['diag'])
 import 'dart:io';
 import 'dart:ui' as ui;
 
