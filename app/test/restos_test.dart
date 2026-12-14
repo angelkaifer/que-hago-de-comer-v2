@@ -216,7 +216,7 @@ void main() {
     expect(restos.single.lugar, LugarResto.congelador);
     // No cuenta dos veces para ajustar raciones.
     expect(sobras, isEmpty);
-  }, skip: true);
+  });
 
   testWidgets('«¿Qué tal?» no sale antes de probarlo', (tester) async {
     await abrirCon(tester, (db, recetas) async {
@@ -225,7 +225,7 @@ void main() {
           .escribir('que_tal', '{"r":$id,"d":"2026-12-11T13:30:00.000"}');
     });
     expect(find.text('¿Qué tal Lentejas estofadas?'), findsNothing);
-  }, skip: true);
+  });
 
   testWidgets('«Ahora no» olvida la pregunta', (tester) async {
     final db = await abrirCon(tester, (db, recetas) async {
@@ -251,7 +251,7 @@ void main() {
       await tester.runAsync(() => RepositorioAjustesSql(db).leer('que_tal')),
       '[]',
     );
-  }, skip: true);
+  });
 
   testWidgets('si suele sobrar, la ficha propone una ración menos', (
     tester,
@@ -266,12 +266,12 @@ void main() {
     await tocar(tester, find.text('Recetario'));
     await escribir(tester, find.byType(TextField), 'lentejas estofadas');
     await tocar(tester, find.text('Lentejas estofadas'));
-    // Sin nadie marcado, las raciones son las de la receta (4).
+    // Las raciones son por quienes comen el plato: Carmen y Lucía.
     await tocar(tester, find.text('Carmen'));
     await tocar(tester, find.text('Lucía'));
-    await buscar(tester, find.text('Últimamente sobra. ¿Cocinar para 3?'));
-    await tocar(tester, find.text('Para 3'));
-    expect(find.text('3 raciones'), findsOneWidget);
+    await buscar(tester, find.text('Últimamente sobra. ¿Cocinar para 1?'));
+    await tocar(tester, find.text('Para 1'));
+    expect(find.text('1 ración'), findsOneWidget);
   });
 
   testWidgets('si queda algo, cuenta lo comido y el resto sigue', (
