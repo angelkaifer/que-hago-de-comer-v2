@@ -1,4 +1,5 @@
 @Tags(['diag'])
+library;
 import 'dart:async';
 
 import 'package:datos/datos.dart';

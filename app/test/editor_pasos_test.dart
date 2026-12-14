@@ -1,4 +1,5 @@
 @Tags(['diag'])
+library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:que_hago_de_comer/l10n/app_localizations.dart';
