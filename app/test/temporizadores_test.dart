@@ -1,6 +1,3 @@
-@Tags(['diag'])
-library;
-
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
