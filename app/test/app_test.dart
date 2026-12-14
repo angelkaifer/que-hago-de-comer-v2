@@ -7,11 +7,6 @@ import 'package:que_hago_de_comer/ajustes/preferencia_tema.dart';
 
 import 'ayudantes.dart';
 
-Momento _momentoSeleccionado(WidgetTester tester) => tester
-    .widget<SegmentedButton<Momento>>(find.byType(SegmentedButton<Momento>))
-    .selected
-    .single;
-
 void main() {
   testWidgets(
     'Hoy muestra la fecha en español y la comida antes de las 17:00',
@@ -20,14 +15,18 @@ void main() {
 
       expect(find.text('Viernes, 11 de diciembre'), findsOneWidget);
       expect(find.text('¿Qué hago de comer?'), findsOneWidget);
-      expect(_momentoSeleccionado(tester), Momento.comida);
+      await buscar(tester, find.text('Para la comida de hoy'));
+      expect(find.text('Para la comida de hoy'), findsOneWidget);
+      expect(find.byType(SegmentedButton<Momento>), findsNothing);
     },
   );
 
   testWidgets('desde las 17:00 propone la cena', (tester) async {
     await abrir(tester, DateTime(2026, 12, 11, 20, 0), comensales: familia);
 
-    expect(_momentoSeleccionado(tester), Momento.cena);
+    await buscar(tester, find.text('Para la cena de hoy'));
+    expect(find.text('Para la cena de hoy'), findsOneWidget);
+    expect(find.byType(SegmentedButton<Momento>), findsNothing);
   });
 
   testWidgets('sin comensales el perfil se abre solo y los crea', (

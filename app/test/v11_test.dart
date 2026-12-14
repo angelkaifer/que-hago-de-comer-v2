@@ -34,9 +34,11 @@ void main() {
     await abrir(tester, hoy, comensales: familia);
     await buscar(tester, find.text('Dame tres ideas'));
     await tocar(tester, find.text('Dame tres ideas'));
-    // Las tres ideas de hoy las puede comer Lucía (gluten): no hace
-    // falta plato aparte y cada tarjeta ofrece cocinarla.
+    // Las tres ideas de hoy las puede comer Lucía (gluten): junto a
+    // la común se dice que puede comerla, sin apartado aparte.
     expect(find.text('Hacemos esta'), findsWidgets);
+    await buscar(tester, find.text('Para Lucía'));
+    expect(find.text('Para Lucía'), findsOneWidget);
     expect(find.textContaining('un plato aparte'), findsNothing);
   });
 
