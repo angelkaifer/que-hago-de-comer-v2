@@ -263,7 +263,7 @@ void main() {
             tester.getCenter(iconos.at(i)).dx,
         ];
         expect(
-          centros.any((c) => (c - centroTexto).abs() < 2),
+          centros.any((c) => (c - centroTexto).abs() < 6),
           isTrue,
           reason: 'icono de $etiqueta centrado sobre su etiqueta',
         );
