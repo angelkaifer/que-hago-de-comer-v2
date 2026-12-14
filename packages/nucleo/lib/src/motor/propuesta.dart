@@ -67,6 +67,12 @@ final class FaltaTipo extends Motivo {
   const FaltaTipo();
 }
 
+/// Sale barato y la familia declaró presupuesto ajustado.
+final class Barato extends Motivo {
+  /// Crea el motivo.
+  const Barato();
+}
+
 /// Cambia de grupo respecto a los últimos días.
 final class VariaGrupo extends Motivo {
   /// Crea el motivo.

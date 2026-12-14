@@ -251,6 +251,48 @@ Future<int> anadirFaltaReceta(WidgetRef ref, Receta receta) async {
   return anadirALista(ref, faltan, origen: OrigenLista.receta);
 }
 
+/// Añade a la lista lo que probablemente falta para todo el menú.
+///
+/// Sin datos de despensa se añaden los ingredientes reconocidos de
+/// los platos no saltados; con despensa, solo lo que probablemente
+/// falta. Lo repetido entre platos entra una sola vez en la lista:
+/// las cantidades las decide la familia en la tienda, no la app.
+///
+/// Args:
+///   ref: acceso a los proveedores.
+///   menu: menú propuesto o fijado.
+///   recetas: recetas por id.
+///
+/// Returns:
+///   Cuántos artículos se añadieron.
+Future<int> anadirFaltaMenu(
+  WidgetRef ref,
+  MenuPropuesto menu,
+  Map<int, Receta> recetas,
+) async {
+  final estado = await ref.read(despensaProvider.future);
+  final faltan = <String>{};
+  for (final hueco in menu.huecos) {
+    if (hueco.saltado || hueco.recetaId == null) continue;
+    final receta = recetas[hueco.recetaId];
+    if (receta == null) continue;
+    if (estado.vacia) {
+      for (final l in receta.ingredientes) {
+        if (l.baseId != null) {
+          final nombre = estado.catalogo[l.baseId]?.nombre;
+          if (nombre != null) faltan.add(nombre);
+        }
+      }
+    } else {
+      for (final id in estado.probable.faltan(receta)) {
+        final nombre = estado.catalogo[id]?.nombre;
+        if (nombre != null) faltan.add(nombre);
+      }
+    }
+  }
+  return anadirALista(ref, faltan, origen: OrigenLista.receta);
+}
+
 /// Marca o desmarca un artículo como metido en el carro.
 ///
 /// Args:

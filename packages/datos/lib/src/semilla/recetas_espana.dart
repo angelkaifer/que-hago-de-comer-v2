@@ -1421,7 +1421,7 @@ const recetasEspana = <SemillaReceta>[
     'otro',
     20,
     'cc',
-    ['huevo'],
+    ['gluten', 'huevo'],
     '',
     ['4 huevos', '2 patatas', '4 panecillos', '2 tomates', 'Aceite y sal'],
     [

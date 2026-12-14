@@ -6,6 +6,7 @@ import '../dominio/comensal.dart';
 import '../dominio/comida.dart';
 import '../dominio/dia.dart';
 import '../dominio/dieta.dart';
+import '../dominio/facetas.dart';
 import '../dominio/guion.dart';
 import '../dominio/gusto.dart';
 import '../dominio/ingrediente.dart';
@@ -55,6 +56,8 @@ class EntradaMotor {
     this.nivelCocinero,
     this.dietasPropias = const [],
     this.dietasExigidas = const {},
+    this.presupuesto = PresupuestoCompra.normal,
+    this.sinHorno = false,
   });
 
   /// Lo aprendido de la familia.
@@ -75,6 +78,12 @@ class EntradaMotor {
   /// Decisiones exigidas por la dieta (patrón) que sigue algún
   /// comensal presente, p. ej. vegana si sigue la dieta vegana.
   final Set<TipoDieta> dietasExigidas;
+
+  /// Presupuesto orientativo de la compra; ordena, no descarta.
+  final PresupuestoCompra presupuesto;
+
+  /// La cocina no tiene horno: los platos de horno no se proponen.
+  final bool sinHorno;
 
   /// Día de la propuesta.
   final Dia dia;
@@ -290,6 +299,9 @@ Filtro? _primerFiltro(Receta receta, EntradaMotor e, Set<int> comidasHoy) {
   if (e.minutosMaximos != null && receta.minutos > e.minutosMaximos!) {
     return Filtro.tiempo;
   }
+  if (e.sinHorno && receta.tecnica == Tecnica.horno) {
+    return Filtro.tiempo;
+  }
   if (comidasHoy.contains(receta.id)) return Filtro.yaComidaHoy;
   if (e.conResto.contains(receta.id)) return Filtro.conResto;
   if (e.yaMostradas.contains(receta.id)) return Filtro.yaMostrada;
@@ -402,6 +414,7 @@ Propuesta _puntuar(
   final temporada = Temporada.delMes(e.dia.mes);
   if (receta.temporada == temporada) {
     puntos += pesos.temporadaSi;
+    motivos.add((pesos.temporadaSi + 0.0, const DeTemporada()));
   } else if (receta.temporada != Temporada.todoElAno) {
     puntos += pesos.temporadaNo;
   }
@@ -439,6 +452,14 @@ Propuesta _puntuar(
       )
       .length;
   puntos += relajadasIncumplidas * pesos.dietaRelajadaIncumplida;
+
+  // El gasto en comida que declaró la familia ordena las ideas:
+  // con presupuesto ajustado, lo barato sube y lo caro baja.
+  puntos += e.presupuesto.ajuste(receta.coste);
+  if (e.presupuesto == PresupuestoCompra.ajustado &&
+      receta.coste == Coste.barato) {
+    motivos.add((3, const Barato()));
+  }
 
   motivos.sort((a, b) => b.$1.compareTo(a.$1));
   return Propuesta(

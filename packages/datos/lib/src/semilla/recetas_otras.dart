@@ -1193,7 +1193,7 @@ const recetasOtras = <SemillaReceta>[
     'otro',
     12,
     'cc',
-    [],
+    ['gluten', 'sesamo'],
     '',
     [
       '4 panecillos',
@@ -1732,7 +1732,7 @@ const recetasOtras = <SemillaReceta>[
     'otro',
     60,
     'n',
-    ['lacteos'],
+    ['gluten', 'lacteos'],
     '',
     [
       '400 g de masa de pizza',
@@ -2060,7 +2060,7 @@ const recetasOtras = <SemillaReceta>[
     'huevo',
     25,
     'n',
-    ['huevo', 'lacteos'],
+    ['gluten', 'huevo', 'lacteos'],
     'cerdo',
     [
       '4 huevos',

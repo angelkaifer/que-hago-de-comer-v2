@@ -36,6 +36,13 @@ const _vidaUtil = <int, List<String>>{
     'acelga',
     'champiñon',
     'perejil',
+    'cilantro',
+    'menta',
+    'aguacate',
+    'platano',
+    'fresa',
+    'mango',
+    'papaya',
     'nata',
   ],
   8: [
@@ -77,10 +84,12 @@ const _vidaUtil = <int, List<String>>{
 ///   Días hasta que la probabilidad de tenerlo baja a la mitad: los
 ///   básicos y la despensa seca duran un año.
 int vidaUtilDias(IngredienteBase base) {
-  if (base.basico) return 365;
+  // Lo fresco manda sobre lo básico: el perejil y el ajo son básicos
+  // de la casa, pero no duran un año en la nevera.
   for (final MapEntry(key: dias, value: nombres) in _vidaUtil.entries) {
     if (nombres.contains(base.nombre)) return dias;
   }
+  if (base.basico) return 365;
   return 180;
 }
 

@@ -1546,6 +1546,9 @@ class TextosEs extends Textos {
   String get motivoFaltaTipo => 'Últimamente coméis poco de esto.';
 
   @override
+  String get motivoBarato => 'Sale barato, como pedisteis.';
+
+  @override
   String get filtroConResto => 'Tenéis un resto en la nevera';
 
   @override

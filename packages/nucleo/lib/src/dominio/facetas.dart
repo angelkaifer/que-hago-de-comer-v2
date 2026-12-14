@@ -183,6 +183,37 @@ enum Coste {
   final String etiqueta;
 }
 
+/// Presupuesto orientativo de la compra que declara la familia.
+///
+/// Es opcional y sin cifras: solo ordena las ideas. Con presupuesto
+/// ajustado suben los platos de coste bajo y bajan los de coste alto;
+/// nunca se descarta un plato solo por su coste, porque un día puede
+/// apetecer y la familia decide.
+enum PresupuestoCompra {
+  /// Conviene mirar el gasto: ideas más baratas primero.
+  ajustado,
+
+  /// De diario: el coste alto baja un poco.
+  normal,
+
+  /// Sin mirar el gasto al proponer.
+  holgado;
+
+  /// Ajuste de puntuación de un plato según su coste aproximado.
+  ///
+  /// Args:
+  ///   coste: coste del plato, o null si no se sabe.
+  ///
+  /// Returns:
+  ///   Puntos a sumar: positivo si encaja con el presupuesto.
+  double ajuste(Coste? coste) => switch ((this, coste)) {
+    (PresupuestoCompra.ajustado, Coste.barato) => 3,
+    (PresupuestoCompra.ajustado, Coste.caro) => -6,
+    (PresupuestoCompra.normal, Coste.caro) => -1.5,
+    _ => 0,
+  };
+}
+
 /// Las tres facetas de un plato.
 typedef Facetas = ({Estilo? estilo, Tecnica? tecnica, Formato? formato});
 

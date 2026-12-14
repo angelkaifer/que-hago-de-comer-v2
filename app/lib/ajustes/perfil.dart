@@ -109,6 +109,14 @@ enum Presupuesto {
     'holgado' => Presupuesto.holgado,
     _ => Presupuesto.normal,
   };
+
+  /// Presupuesto del núcleo, para que el motor y el menú ordenen las
+  /// ideas según el gasto declarado.
+  PresupuestoCompra get paraPropuestas => switch (this) {
+    Presupuesto.ajustado => PresupuestoCompra.ajustado,
+    Presupuesto.holgado => PresupuestoCompra.holgado,
+    _ => PresupuestoCompra.normal,
+  };
 }
 
 /// Perfil de la persona que suele cocinar: con quien habla la app.

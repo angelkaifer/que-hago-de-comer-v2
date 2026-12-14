@@ -6,13 +6,17 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nucleo/nucleo.dart';
 
+import '../ajustes/modulos_opcionales.dart';
+import '../ajustes/perfil.dart';
 import '../comun/reloj.dart';
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
+import '../despensa/compras.dart';
 import '../hoy/anadir_plato.dart';
 import '../hoy/dietas_guardadas.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
+import '../restos/restos.dart';
 
 /// Clave del menú guardado (JSON de [MenuPropuesto]).
 const claveMenu = 'menu_propuesto';
@@ -141,6 +145,7 @@ class MenuControlador extends AsyncNotifier<EstadoMenu> {
     final ultimaVez = await ref
         .read(repositorioComidasProvider)
         .ultimaVezPorReceta();
+    final perfil = await ref.read(perfilProvider.future);
     // El menú se programa según lo aprendido de la familia (gustos y
     // rotación) y respeta la dieta de cada comensal: su patrón, sus
     // decisiones y su dieta propia si la creó.
@@ -155,6 +160,12 @@ class MenuControlador extends AsyncNotifier<EstadoMenu> {
       dietasPropias: await ref.read(dietasPropiasProvider.future),
       patronesPorComensal: await ref.read(dietaPorComensalProvider.future),
       gustos: await ref.read(gustosRecetaProvider.future),
+      presupuesto: perfil.presupuesto.paraPropuestas,
+      sinHorno: !perfil.horno,
+      conResto: {
+        for (final r in await ref.read(restosProvider.future))
+          if (r.estado == EstadoResto.pendiente) r.recetaId,
+      },
     );
     await _guardar(estado.copiar(menu: menu));
   }
@@ -340,6 +351,34 @@ class MenuPantalla extends ConsumerWidget {
                           : 'Fijar este menú',
                     ),
                   ),
+                if (estado.menu != null &&
+                    moduloActivo(ref, ModuloOpcional.despensa)) ...[
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      final n = await anadirFaltaMenu(
+                        ref,
+                        estado.menu!,
+                        recetas,
+                      );
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            n == 0
+                                ? 'Ya estaba todo en la lista o en casa.'
+                                : 'Añadidos $n artículos a la lista de '
+                                      'la compra.',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.shopping_basket_outlined),
+                    label: const Text(
+                      'Añadir a la lista lo que falta para este menú',
+                    ),
+                  ),
+                ],
                 if (estado.fijado)
                   const Padding(
                     padding: EdgeInsets.only(top: 8),

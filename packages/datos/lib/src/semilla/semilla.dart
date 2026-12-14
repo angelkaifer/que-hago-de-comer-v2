@@ -10,7 +10,7 @@ import 'ingredientes.dart';
 import 'recetas.dart';
 
 /// Versión del recetario inicial; súbela al cambiar la semilla.
-const versionSemilla = 9;
+const versionSemilla = 10;
 
 const _claveVersion = 'version_semilla';
 
@@ -215,10 +215,20 @@ Receta recetaDeSemilla(
     alergenos: alergenos,
     dietasQueCumple: {...dietasDeducidas(alergenos, s.carne)}
       ..removeWhere(
-        // La miel no es alérgeno, pero rompe la dieta vegana.
+        // La miel y la gelatina no son alérgenos, pero rompen la dieta
+        // vegana; un caldo de pollo, carne o pescado rompe también la
+        // vegetariana aunque la receta se declare sin carne. Se busca
+        // por palabra entera: «Miel para servir» al principio de la
+        // línea también cuenta.
         (d) =>
-            d == TipoDieta.vegana &&
-            lineas.any((l) => normalizar(l).contains(' miel')),
+            (d == TipoDieta.vegana &&
+                _algunaPalabra(lineas, const ['miel', 'gelatina'])) ||
+            ((d == TipoDieta.vegana || d == TipoDieta.vegetariana) &&
+                _algunaPalabra(lineas, const [
+                  'caldo de pollo',
+                  'caldo de carne',
+                  'caldo de pescado',
+                ])),
       ),
     ingredientes: [
       for (final texto in lineas)
@@ -275,6 +285,18 @@ Set<TipoDieta> dietasDeducidas(Set<Alergeno> alergenos, String carne) {
   };
 }
 
+/// Indica si alguna línea contiene alguna de las palabras, enteras.
+bool _algunaPalabra(List<String> lineas, List<String> palabras) {
+  final textos = [for (final l in lineas) normalizar(l)];
+  return palabras.any(
+    (p) => textos.any(
+      (t) =>
+          RegExp('(^|[^a-zñ])${RegExp.escape(normalizar(p))}s?(\$|[^a-zñ])')
+              .hasMatch(t),
+    ),
+  );
+}
+
 /// Cultura de las recetas de serie anteriores a la ampliación, cuando no
 /// es la española por defecto.
 const _culturaAnterior = <String, String>{
@@ -305,7 +327,10 @@ const _culturaAnterior = <String, String>{
 };
 
 /// Coste de las recetas de serie anteriores a la ampliación, cuando no
-/// es el medio por defecto.
+/// es el medio por defecto: despensa, verdura, huevo y pasta salen
+/// baratos; pescado, marisco y ternera, caros. Sin esto todo era
+/// «medio» y el presupuesto ajustado castigaba la cocina española de
+/// diario frente a la ampliación.
 const _costeAnterior = <String, String>{
   'Lentejas estofadas': 'barato',
   'Garbanzos con espinacas': 'barato',
@@ -326,6 +351,31 @@ const _costeAnterior = <String, String>{
   'Arroz con verduras y huevo': 'barato',
   'Ensalada de arroz': 'barato',
   'Huevos rellenos': 'barato',
+  'Boniato asado con verduras': 'barato',
+  'Escalivada': 'barato',
+  'Crema de calabacín': 'barato',
+  'Crema de calabaza': 'barato',
+  'Crema de puerros': 'barato',
+  'Crema de zanahoria y jengibre': 'barato',
+  'Espinacas a la catalana': 'barato',
+  'Tortilla de calabacín': 'barato',
+  'Tortilla de espinacas': 'barato',
+  'Champiñones al ajillo': 'barato',
+  'Gazpacho andaluz': 'barato',
+  'Salmorejo': 'barato',
+  'Pisto con huevo': 'barato',
+  'Menestra de verduras': 'barato',
+  'Ensalada de patata': 'barato',
+  'Ensalada mixta': 'barato',
+  'Arroz a la cubana': 'barato',
+  'Cuscús con verduras': 'barato',
+  'Sopa de fideos con pollo': 'barato',
+  'Caldo de pollo con fideos': 'barato',
+  'Espaguetis carbonara': 'barato',
+  'Macarrones con chorizo': 'barato',
+  'Lentejas con chorizo': 'barato',
+  'Pollo al ajillo': 'barato',
+  'Huevos rotos con jamón': 'barato',
   'Cordero asado': 'caro',
   'Pulpo a la gallega': 'caro',
   'Rape en salsa marinera': 'caro',
@@ -337,4 +387,16 @@ const _costeAnterior = <String, String>{
   'Carrillada en salsa': 'caro',
   'Cocido madrileño': 'caro',
   'Fabada asturiana': 'caro',
+  'Lasaña de carne': 'caro',
+  'Fideuá': 'caro',
+  'Sopa de pescado': 'caro',
+  'Ternera guisada con patatas': 'caro',
+  'Estofado de ternera con guisantes': 'caro',
+  'Calamares en su tinta': 'caro',
+  'Trucha a la navarra': 'caro',
+  'Sepia con guisantes': 'caro',
+  'Arroz negro': 'caro',
+  'Pechugas de pollo rellenas': 'caro',
+  'Espaguetis con almejas': 'caro',
+  'Atún encebollado': 'caro',
 };

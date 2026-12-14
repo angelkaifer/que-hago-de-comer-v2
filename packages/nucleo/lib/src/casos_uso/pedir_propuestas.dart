@@ -6,6 +6,7 @@ import '../dominio/comida.dart';
 import '../dominio/dia.dart';
 import '../dominio/dieta.dart';
 import '../dominio/error_dominio.dart';
+import '../dominio/facetas.dart';
 import '../dominio/guion.dart';
 import '../dominio/momento.dart';
 import '../dominio/patron.dart';
@@ -89,6 +90,8 @@ class PedirPropuestas {
     bool sorprendeme = false,
     List<DietaPropia> dietasPropias = const [],
     Map<int, PatronAlimentario> patronesPorComensal = const {},
+    PresupuestoCompra presupuesto = PresupuestoCompra.normal,
+    bool sinHorno = false,
   }) async {
     exigir(presentes.isNotEmpty, 'Indica quién come.');
     final ahora = reloj.ahora();
@@ -170,6 +173,8 @@ class PedirPropuestas {
             ),
       nivelCocinero: nivelCocinero,
       dietasPropias: dietasPropias,
+      presupuesto: presupuesto,
+      sinHorno: sinHorno,
       dietasExigidas: {
         for (final c in presentesMotor) ?patronesPorComensal[c.id]?.dieta,
       },

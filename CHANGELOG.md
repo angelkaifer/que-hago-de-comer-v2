@@ -4,6 +4,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (auditoría por familias, año simulado)
+
+- Cuatro recetas con pan o masa no declaraban gluten según sus ingredientes apuntados (bocadillo de tortilla, bocadillo de hummus —también sésamo—, pizza margarita y huevos benedict): declarados y semilla 10 para que las bases ya creadas reciban los alérgenos. Test guardarraíl de la semilla.
+- «Gasto en comida» ahora ordena de verdad las ideas y el menú: con presupuesto ajustado suben los platos de coste bajo y bajan los de coste alto, sin descartar ninguno.
+- Menú con balance de grupos, temporada y restos: la semana ya no es solo los grupos frecuentes del patrón ni repite siempre los mismos platos; lo que espera en la nevera no se vuelve a proponer. Botón para añadir a la lista lo que falta para el menú, si el módulo despensa está activo.
+- Sin horno en el perfil: los platos de horno no se proponen en ideas ni en menú.
+- Dieta propia: evitar «cebolla» evita también cebolleta y chalota según lo apuntado; miel o gelatina rompen la dieta vegana deducida y un caldo de pollo, carne o pescado rompe la vegetariana.
+- Despensa probable: el perejil, el ajo y demás frescos básicos ya no duran un año en el cálculo.
+
 ### Corregido (tercer testeo)
 
 - Ingredientes por comensales del plato: el común escala por quienes lo comen y el aparte solo por quien lo tiene, en ficha, preparación y modo cocina con dos platos.

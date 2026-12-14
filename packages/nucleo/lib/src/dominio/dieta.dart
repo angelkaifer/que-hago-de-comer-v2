@@ -103,10 +103,13 @@ class DietaPropia {
     for (final evitado in evitar) {
       final termino = normalizar(evitado);
       if (termino.isEmpty) continue;
-      final patron = RegExp(
-        '(^|[^a-zñ])${RegExp.escape(termino)}s?(\$|[^a-zñ])',
-      );
-      if (lineas.any(patron.hasMatch)) return false;
+      // Sinónimos de cocina que la familia no tiene por qué escribir:
+      // evitar «cebolla» también evita cebolleta y chalota según lo
+      // apuntado en la receta.
+      for (final t in [termino, ...?_sinonimosEvitar[termino]]) {
+        final patron = RegExp('(^|[^a-zñ])${RegExp.escape(t)}s?(\$|[^a-zñ])');
+        if (lineas.any(patron.hasMatch)) return false;
+      }
     }
     return true;
   }
@@ -152,6 +155,19 @@ class DietaPropia {
   int get hashCode =>
       Object.hash(comensalId, nombre, Object.hashAll(evitar), exige.length);
 }
+
+/// Sinónimos que se evitan junto al término escrito en una dieta propia.
+const _sinonimosEvitar = <String, List<String>>{
+  'cebolla': ['cebolleta', 'chalota', 'cebolla larga'],
+  'ajo': ['ajete', 'ajo tierno'],
+  'pimiento': ['pimiento verde', 'pimiento rojo', 'morron'],
+  'tomate': ['tomate triturado', 'tomate frito', 'cherry'],
+  'queso': ['mozzarella', 'parmesano', 'feta', 'burrata'],
+  'leche': ['nata', 'yogur', 'mantequilla'],
+  'cerdo': ['jamon', 'chorizo', 'panceta', 'bacon', 'morcilla'],
+  'pescado': ['atun', 'bacalao', 'merluza', 'salmon', 'anchoa'],
+  'azucar': ['miel', 'sirope', 'panela'],
+};
 
 /// Cómo de estricta es una dieta.
 enum Flexibilidad {

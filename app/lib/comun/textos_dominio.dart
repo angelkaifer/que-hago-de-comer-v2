@@ -35,6 +35,7 @@ String textoMotivo(Textos textos, Motivo motivo) => switch (motivo) {
   DeTemporada() => textos.motivoTemporada,
   Facil() => textos.motivoFacil,
   FaltaTipo() => textos.motivoFaltaTipo,
+  Barato() => textos.motivoBarato,
 };
 
 /// Lista de alérgenos en minúsculas y orden fijo.

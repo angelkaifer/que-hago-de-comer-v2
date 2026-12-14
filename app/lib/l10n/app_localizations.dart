@@ -2604,6 +2604,12 @@ abstract class Textos {
   /// **'Últimamente coméis poco de esto.'**
   String get motivoFaltaTipo;
 
+  /// No description provided for @motivoBarato.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale barato, como pedisteis.'**
+  String get motivoBarato;
+
   /// No description provided for @filtroConResto.
   ///
   /// In es, this message translates to:

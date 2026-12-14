@@ -3,6 +3,8 @@ import 'package:meta/meta.dart';
 import '../dominio/comensal.dart';
 import '../dominio/dia.dart';
 import '../dominio/dieta.dart';
+import '../dominio/facetas.dart';
+import '../dominio/grupo_plato.dart';
 import '../dominio/gusto.dart';
 import '../dominio/momento.dart';
 import '../dominio/patron.dart';
@@ -351,13 +353,26 @@ MenuPropuesto generarMenu({
   List<DietaPropia> dietasPropias = const [],
   Map<int, PatronAlimentario> patronesPorComensal = const {},
   Map<(int, int), GustoReceta> gustos = const {},
+  PresupuestoCompra presupuesto = PresupuestoCompra.normal,
+  Set<int> conResto = const {},
+  bool sinHorno = false,
 }) {
   final conservados = <(Dia, Momento), HuecoMenu>{
     if (conservar != null && conservar.patron == patron)
       for (final h in conservar.huecos) (h.dia, h.momento): h,
   };
   final usadas = <int>{for (final h in conservados.values) ?h.recetaId};
-  final gruposRecientes = <Object>[];
+  final porId = {for (final r in recetas) r.id: r};
+  final gruposRecientes = <Object>[
+    for (final h in conservados.values) ?porId[h.recetaId]?.grupo,
+  ];
+  // Cuántas veces va cada grupo en este menú: sin balance, el patrón
+  // dejaba fuera pasta, arroz, huevo y carne durante todo un año
+  // simulado y repetía los mismos platos frecuentes.
+  final conteoGrupos = <Object, int>{};
+  for (final g in gruposRecientes) {
+    conteoGrupos[g] = (conteoGrupos[g] ?? 0) + 1;
+  }
   final huecos = <HuecoMenu>[];
   for (var i = 0; i < dias; i++) {
     final dia = desde.sumar(i);
@@ -373,6 +388,8 @@ MenuPropuesto generarMenu({
         if (receta.archivada ||
             !receta.sirvePara(momento) ||
             usadas.contains(receta.id) ||
+            conResto.contains(receta.id) ||
+            (sinHorno && receta.tecnica == Tecnica.horno) ||
             !patron.admite(receta) ||
             patronesPorComensal.values.any((p) => !p.admite(receta)) ||
             !esSeguraPara(
@@ -383,7 +400,7 @@ MenuPropuesto generarMenu({
             )) {
           continue;
         }
-        var puntos = patron.ajuste(receta) * 3;
+        var puntos = patron.ajuste(receta) * 2;
         // La dieta de cada comensal también ordena, y lo aprendido de
         // los gustos de la familia manda sobre el patrón.
         for (final p in patronesPorComensal.values) {
@@ -401,14 +418,36 @@ MenuPropuesto generarMenu({
           puntos -= 4;
         }
         if (recientes.contains(receta.grupo)) puntos -= 1.5;
+        // Balance del tramo: cada grupo ya puesto baja un poco, para
+        // que la semana no sea solo los grupos frecuentes del patrón.
+        // La legumbre baja la mitad: el aviso del patrón pide legumbres
+        // al menos 4 veces por semana y el balance la dejaba en unas 3.
+        final pesoBalance =
+            receta.grupo == GrupoPlato.legumbre &&
+                patron.frecuentes.contains(GrupoPlato.legumbre)
+            ? 0.75
+            : 1.5;
+        puntos -= pesoBalance * (conteoGrupos[receta.grupo] ?? 0);
         // Rotación: cuanto más hace que no se come, más sube.
         final ultima = ultimaVez[receta.id];
+        // Nunca cocinada sube más que una olvidada: si no, el menú
+        // repetía siempre los mismos platos conocidos.
         puntos += ultima == null
-            ? 2
+            ? 3.5
             : (dia.diasDesde(ultima) / 14).clamp(0, 3).toDouble();
         // La cena, sin platos largos; la comida admite más tiempo.
         if (momento == Momento.cena && receta.minutos > 45) puntos -= 2;
         if (receta.minutos <= 30) puntos += 0.5;
+        // Temporada: un caldo en agosto baja, un gazpacho en enero
+        // también; como en el motor, ordena sin prohibir.
+        final temporada = Temporada.delMes(dia.mes);
+        if (receta.temporada == temporada) {
+          puntos += 1;
+        } else if (receta.temporada != Temporada.todoElAno) {
+          puntos -= 2;
+        }
+        // Presupuesto de la compra: ordena el menú, no lo recorta.
+        puntos += presupuesto.ajuste(receta.coste);
         // Desempate estable: mismo menú con los mismos datos.
         puntos -= receta.id / 100000;
         if (puntos > mejorPuntos) {
@@ -419,6 +458,7 @@ MenuPropuesto generarMenu({
       if (mejor != null) {
         usadas.add(mejor.id);
         gruposRecientes.add(mejor.grupo);
+        conteoGrupos[mejor.grupo] = (conteoGrupos[mejor.grupo] ?? 0) + 1;
       }
       huecos.add(HuecoMenu(dia: dia, momento: momento, recetaId: mejor?.id));
     }

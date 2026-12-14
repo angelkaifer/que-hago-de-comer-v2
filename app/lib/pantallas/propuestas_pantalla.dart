@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nucleo/nucleo.dart';
 
+import '../ajustes/perfil.dart';
 import '../ajustes/variedad.dart';
 import '../comun/reloj.dart';
 import '../comun/textos_dominio.dart';
@@ -63,6 +64,7 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
       _primerasIdeas = historial.isEmpty;
       _preparado = true;
     }
+    final perfil = await ref.read(perfilProvider.future);
     return ref
         .read(pedirPropuestasProvider)
         .call(
@@ -78,6 +80,8 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
           patronesPorComensal: _patrones = await ref.read(
             dietaPorComensalProvider.future,
           ),
+          presupuesto: perfil.presupuesto.paraPropuestas,
+          sinHorno: !perfil.horno,
         );
   }
 
