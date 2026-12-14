@@ -186,6 +186,24 @@ class PlatoAparte {
   Propuesta get propuesta => propuestas.first;
 }
 
+/// Quien encaja en la común sin necesitar plato aparte.
+///
+/// Una persona con alergia o decisión estricta para la que alguna de
+/// las ideas principales sí vale: se le dice junto a la común, por su
+/// nombre, qué puede comer, para que no parezca olvidada ni se le
+/// duplique un apartado que no necesita.
+@immutable
+class EncajaEnComun {
+  /// Crea el encaje.
+  const EncajaEnComun({required this.nombre, required this.titulos});
+
+  /// Nombre del comensal, tal cual lo escribió la familia.
+  final String nombre;
+
+  /// Ideas principales que sí puede comer, en orden.
+  final List<String> titulos;
+}
+
 /// Resultado del motor: propuestas y por qué se descartó el resto.
 @immutable
 class ResultadoPropuestas {
@@ -194,6 +212,7 @@ class ResultadoPropuestas {
     required this.propuestas,
     required this.descartes,
     this.apartes = const [],
+    this.encajanEnComun = const [],
     this.destacadaParaTodosId,
   });
 
@@ -205,6 +224,9 @@ class ResultadoPropuestas {
 
   /// Apartados de plato aparte para quien no encaja en las principales.
   final List<PlatoAparte> apartes;
+
+  /// Quienes, con alergia o decisión, sí encajan en alguna principal.
+  final List<EncajaEnComun> encajanEnComun;
 
   /// Plato principal que gusta y podrían comer todos, si lo hay: va el
   /// primero y se destaca con borde dorado.

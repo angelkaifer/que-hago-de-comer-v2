@@ -235,6 +235,26 @@ class PedirPropuestas {
           ],
           descartes: principales.descartes,
           apartes: apartes,
+          // Quien encaja en la común se nombra junto a ella: «Para
+          // Celiaca: puede comer …», sin apartado duplicado.
+          encajanEnComun: [
+            for (final c in restringidos)
+              if (!excluidos.contains(c))
+                EncajaEnComun(
+                  nombre: c.nombre,
+                  titulos: [
+                    for (final p in principales.propuestas)
+                      if (esSeguraPara(
+                        p.receta,
+                        [c],
+                        hoy,
+                        dietasPropias: dietasPropias,
+                        patronesPorComensal: patronesPorComensal,
+                      ))
+                        p.receta.titulo,
+                  ],
+                ),
+          ],
           destacadaParaTodosId: destacada?.receta.id,
         );
       }

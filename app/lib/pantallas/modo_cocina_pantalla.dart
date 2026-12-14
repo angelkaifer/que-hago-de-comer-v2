@@ -47,10 +47,19 @@ class DatosCocina {
     this.yaApuntada = false,
     this.nivel = NivelCocina.normal,
     this.otro,
+    this.racionesOtro,
   });
 
   /// Segundo plato que se cocina a la vez, si lo hay.
   final int? otro;
+
+  /// Raciones del segundo plato: cuántos comen ese plato, que puede
+  /// ser solo quien tiene el aparte. Null usa las del primero.
+  final int? racionesOtro;
+
+  /// Raciones de un plato de la sesión: 0 el primero, 1 el segundo.
+  int racionesDe(int plato) =>
+      plato == 0 ? raciones : (racionesOtro ?? raciones);
 
   /// Nivel de detalle de los pasos.
   final NivelCocina nivel;
@@ -509,7 +518,10 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
         final lineas = [
           for (final r in [receta, ?_otra])
             for (final l in r.ingredientes)
-              escalarIngrediente(l.texto, widget.datos.raciones / r.raciones),
+              escalarIngrediente(
+                l.texto,
+                widget.datos.racionesDe(r.id == receta.id ? 0 : 1) / r.raciones,
+              ),
         ];
         decir(
           lineaDeCantidad(ingrediente, lineas) ?? textos.noLoVeo(ingrediente),
@@ -736,6 +748,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                     ? PreparacionVista(
                         receta: receta,
                         raciones: widget.datos.raciones,
+                        racionesOtra: widget.datos.racionesOtro,
                         plan: _plan(receta),
                         seguridad: [
                           ...seguridadDe(receta),
@@ -766,7 +779,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     final texto = paso.texto;
     final suya = _recetaDe(plato, receta);
     final planSuyo = _planDe(plato, receta);
-    final factor = widget.datos.raciones / suya.raciones;
+    final factor = widget.datos.racionesDe(plato) / suya.raciones;
     final lineas = [for (final l in suya.ingredientes) l.texto];
     final usa = cantidadesDe(paso, lineas, factor);
     final duracion = duracionDe(paso);

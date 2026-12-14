@@ -17,6 +17,8 @@ import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../despensa/compras.dart';
 import '../hoy/apunte.dart';
+import '../hoy/dietas_guardadas.dart';
+import '../hoy/eleccion.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
 import '../recetas/fotos.dart';
@@ -118,7 +120,20 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
     if (!await _hayQuien()) return;
     try {
       final apunte = await apuntarHoy(ref, widget.id);
-      final comen = ref.read(presentesProvider).length;
+      final presentesIds = ref.read(presentesProvider);
+      final todos = ref.read(comensalesTodosProvider).value ?? const [];
+      final comen = comensalesDelPlato(
+        receta,
+        presentes: [
+          for (final c in todos)
+            if (presentesIds.contains(c.id)) c,
+        ],
+        eleccion: ref.read(eleccionProvider).value,
+        dia: Dia.de(ref.read(relojProvider).ahora()),
+        dietasPropias: ref.read(dietasPropiasProvider).value ?? const [],
+        patronesPorComensal:
+            ref.read(dietaPorComensalProvider).value ?? const {},
+      );
       await ref
           .read(queTalProvider.notifier)
           .programar(receta, previstas: racionesDeMas(raciones, comen));
@@ -157,6 +172,21 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
       ),
     );
     if (otro == null || !mounted) return;
+    final recetaOtro = recetas.firstWhere((r) => r.id == otro);
+    final presentesIds = ref.read(presentesProvider);
+    final todos = ref.read(comensalesTodosProvider).value ?? const [];
+    final racionesOtro = comensalesDelPlato(
+      recetaOtro,
+      presentes: [
+        for (final c in todos)
+          if (presentesIds.contains(c.id)) c,
+      ],
+      eleccion: ref.read(eleccionProvider).value,
+      dia: Dia.de(ref.read(relojProvider).ahora()),
+      dietasPropias: await ref.read(dietasPropiasProvider.future),
+      patronesPorComensal: await ref.read(dietaPorComensalProvider.future),
+    );
+    if (!mounted) return;
     final apunte = await context.push<Apunte>(
       '/receta/${widget.id}/cocinar',
       extra: DatosCocina(
@@ -164,6 +194,7 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
         yaApuntada: _apunte != null,
         nivel: nivel,
         otro: otro,
+        racionesOtro: racionesOtro,
       ),
     );
     if (apunte != null && mounted) setState(() => _apunte = apunte);
@@ -188,7 +219,24 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
     final textos = Textos.of(context);
     final colores = Paleta.de(context);
     final receta = ref.watch(recetaProvider(widget.id)).value;
-    final comen = ref.watch(presentesProvider).length;
+    // Ingredientes por comensales del plato: el común para quienes lo
+    // comen y el aparte solo para quien lo tiene, no por toda la casa.
+    final presentesIds = ref.watch(presentesProvider);
+    final todos = ref.watch(comensalesTodosProvider).value ?? const [];
+    final comen = receta == null
+        ? presentesIds.length
+        : comensalesDelPlato(
+            receta,
+            presentes: [
+              for (final c in todos)
+                if (presentesIds.contains(c.id)) c,
+            ],
+            eleccion: ref.watch(eleccionProvider).value,
+            dia: Dia.de(ref.watch(relojProvider).ahora()),
+            dietasPropias: ref.watch(dietasPropiasProvider).value ?? const [],
+            patronesPorComensal:
+                ref.watch(dietaPorComensalProvider).value ?? const {},
+          );
     if (_faltaQuien && comen > 0) _faltaQuien = false;
     final raciones =
         _raciones ??

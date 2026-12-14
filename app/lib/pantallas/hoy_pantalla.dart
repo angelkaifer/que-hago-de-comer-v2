@@ -82,7 +82,7 @@ class _HoyState extends ConsumerState<HoyPantalla> {
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     child: Column(
@@ -193,16 +193,22 @@ class _Formulario extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 16),
-        SegmentedButton<Momento>(
-          segments: [
-            ButtonSegment(
-              value: Momento.comida,
-              label: Text(textos.momentoComida),
+        // Sin selector comida/cena: manda el tramo fijo del día
+        // (comida antes de las 17:00, cena desde esa hora).
+        Center(
+          child: Chip(
+            avatar: Icon(
+              peticion.momentoEn(ahora) == Momento.comida
+                  ? Icons.wb_sunny_outlined
+                  : Icons.nightlight_outlined,
+              size: 18,
             ),
-            ButtonSegment(value: Momento.cena, label: Text(textos.momentoCena)),
-          ],
-          selected: {peticion.momentoEn(ahora)},
-          onSelectionChanged: (s) => control.elegirMomento(s.single),
+            label: Text(
+              peticion.momentoEn(ahora) == Momento.comida
+                  ? textos.paraLaComidaDeHoy
+                  : textos.paraLaCenaDeHoy,
+            ),
+          ),
         ),
         // Quién come se elige solo en «¿Para quién?» de cada receta; aquí
         // se recuerda para quién son las ideas.

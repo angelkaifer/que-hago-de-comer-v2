@@ -371,6 +371,20 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                     alHoyNo: () => _hoyNo(p.receta),
                     alResponder: _responder,
                   ),
+              // Quien encaja en la común se nombra junto a ella, sin
+              // apartado duplicado: «Para Celiaca: puede comer …».
+              for (final encaje in resultado.encajanEnComun)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 16),
+                  child: ListTile(
+                    leading: const Icon(Icons.check_circle_outline),
+                    title: Text('Para ${encaje.nombre}'),
+                    subtitle: Text(
+                      'Puede comer ${encaje.titulos.join(' o ')} de las '
+                      'ideas de arriba; no necesita plato aparte.',
+                    ),
+                  ),
+                ),
               // Apartado grande por cada grupo que no encaja en ninguna
               // de las tres ideas: sus tres opciones, con fotos igual
               // que las principales, para que nadie quede olvidado.

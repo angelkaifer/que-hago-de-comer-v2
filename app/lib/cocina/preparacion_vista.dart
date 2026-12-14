@@ -25,6 +25,7 @@ class PreparacionVista extends ConsumerWidget {
   const PreparacionVista({
     required this.receta,
     required this.raciones,
+    this.racionesOtra,
     required this.plan,
     required this.seguridad,
     required this.alEmpezar,
@@ -39,8 +40,11 @@ class PreparacionVista extends ConsumerWidget {
   /// Receta a cocinar.
   final Receta receta;
 
-  /// Raciones elegidas.
+  /// Raciones elegidas del primer plato.
   final int raciones;
+
+  /// Raciones del segundo plato, si lo hay: cuántos comen ese plato.
+  final int? racionesOtra;
 
   /// Plan de tiempos.
   final PlanCocina? plan;
@@ -310,13 +314,17 @@ class PreparacionVista extends ConsumerWidget {
                   if (otra != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 6, bottom: 2),
-                      child: Text(r.titulo, style: tema.textTheme.titleSmall),
+                      child: Text(
+                        '${r.titulo} · '
+                        '${textos.raciones(r.id == receta.id ? raciones : (racionesOtra ?? raciones))}',
+                        style: tema.textTheme.titleSmall,
+                      ),
                     ),
                   for (final l in r.ingredientes)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 2),
                       child: Text(
-                        '· ${escalarIngrediente(l.texto, raciones / r.raciones)}',
+                        '· ${escalarIngrediente(l.texto, (r.id == receta.id ? raciones : (racionesOtra ?? raciones)) / r.raciones)}',
                         style: tema.textTheme.bodyLarge,
                       ),
                     ),

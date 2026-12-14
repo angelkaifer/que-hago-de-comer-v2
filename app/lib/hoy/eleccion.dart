@@ -280,6 +280,49 @@ Future<ConfirmacionApunte?> confirmarApunte(
   return (pueden: pueden, anadirOtro: anadirOtro);
 }
 
+/// Cuántos comen un plato concreto, para escalar sus ingredientes.
+///
+/// El común es para quienes pueden comerlo y el aparte solo para quien
+/// lo tiene: las cantidades no se escalan por toda la familia si el
+/// plato es de una persona. Si el plato ya está en la elección, manda
+/// para quién se guardó; si no, cuentan los presentes que pueden
+/// comerlo según lo apuntado.
+///
+/// Args:
+///   receta: plato a cocinar.
+///   presentes: quienes comen hoy en ese momento.
+///   eleccion: elección guardada de hoy, si la hay.
+///   dia: día de la comida.
+///   dietasPropias: dietas creadas por la familia.
+///   patronesPorComensal: dieta que sigue cada comensal.
+///
+/// Returns:
+///   Número de comensales del plato, al menos uno.
+int comensalesDelPlato(
+  Receta receta, {
+  required List<Comensal> presentes,
+  EleccionPlatos? eleccion,
+  required Dia dia,
+  List<DietaPropia> dietasPropias = const [],
+  Map<int, PatronAlimentario> patronesPorComensal = const {},
+}) {
+  final elegido = eleccion?.platos
+      .where((p) => p.recetaId == receta.id)
+      .firstOrNull;
+  if (elegido != null && elegido.paraIds.isNotEmpty) {
+    return elegido.paraIds.length;
+  }
+  final fuera = quienesNoPuedenComer(
+    receta,
+    presentes,
+    dia,
+    dietasPropias: dietasPropias,
+    patronesPorComensal: patronesPorComensal,
+  );
+  final pueden = presentes.length - fuera.length;
+  return pueden > 0 ? pueden : 1;
+}
+
 /// Tarjeta con la elección de hoy: el común y los especiales, para
 /// cocinar varios platos sabiendo cuál es de quién.
 class TarjetaEleccion extends ConsumerWidget {
@@ -346,6 +389,16 @@ class TarjetaEleccion extends ConsumerWidget {
                                           eleccion.platos[i].recetaId,
                                     )
                                     .recetaId
+                              : null,
+                          racionesOtro: eleccion.platos.length > 1
+                              ? eleccion.platos
+                                    .firstWhere(
+                                      (p) =>
+                                          p.recetaId !=
+                                          eleccion.platos[i].recetaId,
+                                    )
+                                    .paraIds
+                                    .length
                               : null,
                         ),
                       ),

@@ -49,6 +49,9 @@ ThemeData construirTema(ColoresTema colores, Brightness brillo) {
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: colores.fondo,
       indicatorColor: colores.fondoPositivo,
+      // Icono centrado sobre su etiqueta en cada pestaña.
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+      iconTheme: const WidgetStatePropertyAll(IconThemeData(size: 24)),
       labelTextStyle: WidgetStatePropertyAll(
         TextStyle(color: colores.texto, fontSize: 13),
       ),
@@ -63,12 +66,14 @@ ThemeData construirTema(ColoresTema colores, Brightness brillo) {
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        alignment: Alignment.center,
         minimumSize: const Size(64, 52),
         shape: forma,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
+        alignment: Alignment.center,
         minimumSize: const Size(64, 52),
         shape: forma,
         side: BorderSide(color: colores.borde),
@@ -77,6 +82,7 @@ ThemeData construirTema(ColoresTema colores, Brightness brillo) {
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
+        alignment: Alignment.center,
         minimumSize: const Size(48, 48),
         shape: forma,
       ),
@@ -107,11 +113,21 @@ ThemeData construirTema(ColoresTema colores, Brightness brillo) {
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: SegmentedButton.styleFrom(
+        alignment: Alignment.center,
         minimumSize: const Size(64, 48),
         shape: forma,
       ),
     ),
-    listTileTheme: const ListTileThemeData(minTileHeight: 56),
+    listTileTheme: const ListTileThemeData(
+      minTileHeight: 56,
+      // Icono delantero centrado en su hueco y en vertical.
+      minLeadingWidth: 40,
+      horizontalTitleGap: 12,
+      contentPadding: EdgeInsets.symmetric(horizontal: 16),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(alignment: Alignment.center),
+    ),
   );
 }
 

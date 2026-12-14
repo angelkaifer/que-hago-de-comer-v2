@@ -4,6 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Corregido (tercer testeo)
+
+- Ingredientes por comensales del plato: el común escala por quienes lo comen y el aparte solo por quien lo tiene, en ficha, preparación y modo cocina con dos platos.
+- Iconos centrados: pestañas sobre su etiqueta, botones, listas y el icono de plato sin foto.
+- Aparte sin gluten para la comensal celíaca con sus 3 opciones; si alguna idea común sí le vale, se dice junto a la común («Para Celiaca: puede comer…») sin apartado duplicado.
+- Sin selector comida/cena: manda el tramo fijo del día y «¿qué comisteis?» pregunta por el tramo ya pasado según las horas fijadas.
+
 ### Corregido (segundo testeo con la app en la mano)
 
 - Nombre obligatorio en el perfil: «Siguiente» se puede pulsar, pero sin nombre salta «Nombre es un campo obligatorio» remarcando el cuadro y no avanza.

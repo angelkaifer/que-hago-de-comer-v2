@@ -71,6 +71,35 @@ const clavePerfilCreadoEl = 'perfil_creado_el';
   return null;
 }
 
+/// Hueco del tramo fijo ya pasado por el que preguntar qué se comió.
+///
+/// Sin selector comida/cena: si ya pasó la hora fijada de la cena se
+/// pregunta por la cena de hoy; si solo pasó la de la comida, por la
+/// comida de hoy; si no pasó ninguna, por la cena de ayer.
+///
+/// Args:
+///   ahora: hora actual.
+///   horaComida: hora fijada de la comida.
+///   horaCena: hora fijada de la cena.
+///
+/// Returns:
+///   El hueco que toca preguntar.
+(Dia, Momento) huecoTramoFijo({
+  required DateTime ahora,
+  required HoraDia horaComida,
+  required HoraDia horaCena,
+}) {
+  final hoy = Dia.de(ahora);
+  final minutos = ahora.hour * 60 + ahora.minute;
+  if (minutos >= horaCena.hora * 60 + horaCena.minuto) {
+    return (hoy, Momento.cena);
+  }
+  if (minutos >= horaComida.hora * 60 + horaComida.minuto) {
+    return (hoy, Momento.comida);
+  }
+  return (hoy.sumar(-1), Momento.cena);
+}
+
 /// Hueco por el que toca preguntar qué se comió, o null.
 final huecoQuePreguntarProvider = FutureProvider<(Dia, Momento)?>((ref) async {
   final ahora = ref.watch(relojProvider).ahora();
@@ -148,7 +177,8 @@ class AlimentarModeloPantalla extends StatelessWidget {
 /// de casa). Apuntar una receta pasada no deja señal de gusto.
 ///
 /// Con [forzada] se enseña siempre (pantalla de alimentar el modelo),
-/// preguntando por la cena de ayer.
+/// preguntando por el tramo fijo ya pasado que toca, sin selector
+/// comida/cena.
 class TarjetaQueComisteis extends ConsumerStatefulWidget {
   /// Crea la tarjeta.
   const TarjetaQueComisteis({super.key, this.forzada = false});
@@ -284,9 +314,15 @@ class _TarjetaQueComisteisState extends ConsumerState<TarjetaQueComisteis> {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
     if (_respondida) return const SizedBox.shrink();
-    final hoy = Dia.de(ref.watch(relojProvider).ahora());
+    final ahora = ref.watch(relojProvider).ahora();
+    final hoy = Dia.de(ahora);
+    final plan = ref.watch(planAvisosProvider).value;
     final hueco = widget.forzada
-        ? (hoy.sumar(-1), Momento.cena)
+        ? huecoTramoFijo(
+            ahora: ahora,
+            horaComida: plan?.comida ?? HoraDia(14, 0),
+            horaCena: plan?.cena ?? HoraDia(21, 0),
+          )
         : ref.watch(huecoQuePreguntarProvider).value;
     if (hueco == null) return const SizedBox.shrink();
     final esAyerCena = hueco.$1 == hoy.sumar(-1) && hueco.$2 == Momento.cena;

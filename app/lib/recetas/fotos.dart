@@ -303,6 +303,9 @@ class FotoFondo extends ConsumerWidget {
       height: alto,
       width: double.infinity,
       color: colores.surfaceContainerHighest,
+      // Icono centrado en horizontal y en el tercio superior, para
+      // que el título de abajo no lo tape.
+      alignment: const Alignment(0, -0.45),
       child: Icon(
         Icons.restaurant_menu,
         size: 56,
