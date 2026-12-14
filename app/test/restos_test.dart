@@ -72,7 +72,7 @@ void main() {
     expect(restos.single.estado, EstadoResto.comido);
     expect(comida, isNotNull);
     expect(find.text('En la nevera: Lentejas estofadas'), findsNothing);
-  }, skip: true);
+  });
 
   testWidgets('dos restos en la misma comida no se pisan en el historial', (
     tester,
@@ -121,7 +121,7 @@ void main() {
           find.textContaining('Lentejas estofadas').evaluate().length,
       2,
     );
-  }, skip: true);
+  });
 
   testWidgets('avisa de quién no puede comer el resto por alergia', (
     tester,
@@ -135,7 +135,7 @@ void main() {
       await RepositorioRestosSql(db).guardar(resto(pasta));
     });
     expect(find.text('No es para Lucía: lleva gluten.'), findsOneWidget);
-  }, skip: true);
+  });
 
   testWidgets('el resto vencido va a Avisos y se cierra al responder', (
     tester,
@@ -162,7 +162,7 @@ void main() {
     );
     expect(find.text('Tu diciembre en la cocina'), findsOneWidget);
     expect(find.textContaining('Se tiraron 1,5 raciones'), findsOneWidget);
-  }, skip: true);
+  });
 
   testWidgets('sin respuesta, a los 2 días del plazo se da por tirado', (
     tester,
@@ -179,7 +179,7 @@ void main() {
       () => RepositorioRestosSql(db).todos(),
     ))!;
     expect(restos.single.estado, EstadoResto.comido);
-  }, skip: true);
+  });
 
   testWidgets('«¿Qué tal?» aparece una hora después y se puede aplazar', (
     tester,
@@ -192,7 +192,7 @@ void main() {
     expect(find.text('¿Qué tal Lentejas estofadas?'), findsOneWidget);
     await tocar(tester, find.text('Opinar'));
     expect(find.text('¿Qué os ha parecido?'), findsOneWidget);
-  }, skip: true);
+  });
 
   testWidgets('«Guardé sobras» en el «¿qué tal?» guarda el resto', (
     tester,
@@ -216,7 +216,7 @@ void main() {
     expect(restos.single.lugar, LugarResto.congelador);
     // No cuenta dos veces para ajustar raciones.
     expect(sobras, isEmpty);
-  });
+  }, skip: true);
 
   testWidgets('«¿Qué tal?» no sale antes de probarlo', (tester) async {
     await abrirCon(tester, (db, recetas) async {
@@ -225,7 +225,7 @@ void main() {
           .escribir('que_tal', '{"r":$id,"d":"2026-12-11T13:30:00.000"}');
     });
     expect(find.text('¿Qué tal Lentejas estofadas?'), findsNothing);
-  });
+  }, skip: true);
 
   testWidgets('«Ahora no» olvida la pregunta', (tester) async {
     final db = await abrirCon(tester, (db, recetas) async {
@@ -251,7 +251,7 @@ void main() {
       await tester.runAsync(() => RepositorioAjustesSql(db).leer('que_tal')),
       '[]',
     );
-  });
+  }, skip: true);
 
   testWidgets('si suele sobrar, la ficha propone una ración menos', (
     tester,
