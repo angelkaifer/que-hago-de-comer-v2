@@ -223,8 +223,10 @@ const bloquesAprender = <BloqueAprender>[
       ),
       PreguntaAprender(
         id: 'platos_casa',
-        titulo: '¿Qué entra más en casa?',
-        ayuda: 'Elige uno: así ordenamos las ideas a vuestro gusto.',
+        titulo: '¿Cuál te gusta más?',
+        ayuda:
+            'De estos dos, toca el que más os gusta. Si no os va '
+            'ninguno, dilo con «Ninguno de los dos».',
         tipo: TipoPregunta.estoOEsto,
         opciones: [
           OpcionAprender(
@@ -363,6 +365,28 @@ const bloquesAprender = <BloqueAprender>[
         ],
       ),
       PreguntaAprender(
+        id: 'platos_no',
+        titulo: '¿Cuál no os gusta?',
+        ayuda:
+            'De estos dos, toca el que menos os gusta. Si os van los '
+            'dos, dilo con «Ninguno de los dos».',
+        tipo: TipoPregunta.estoOEsto,
+        opciones: [
+          OpcionAprender(
+            'sopas',
+            'Sopas y caldos',
+            Icons.soup_kitchen_outlined,
+            foto: 'sopa',
+          ),
+          OpcionAprender(
+            'fritos',
+            'Fritos',
+            Icons.fastfood_outlined,
+            foto: 'frito',
+          ),
+        ],
+      ),
+      PreguntaAprender(
         id: 'picante',
         titulo: '¿Y el picante?',
         ayuda: 'Mueve el deslizador hasta donde os guste.',
@@ -404,13 +428,19 @@ const bloquesAprender = <BloqueAprender>[
         id: 'ninos',
         titulo: '¿Comen peques en casa?',
         ayuda:
-            'Con peques bajamos el picante y buscamos platos que entren bien.',
+            'Si comen peques, la app propone platos sin picante, '
+            'únicos y rápidos de hacer, para que coman lo mismo que '
+            'el resto sin apartarles otro plato ni esperar mucho.',
         tipo: TipoPregunta.una,
         opciones: [
-          OpcionAprender('peques', 'Sí, peques', Icons.child_care_outlined),
+          OpcionAprender(
+            'peques',
+            'Sí, peques (hasta 6 años)',
+            Icons.child_care_outlined,
+          ),
           OpcionAprender(
             'mayores',
-            'Niños ya mayores',
+            'Niños ya mayores (de 7 a 12 años)',
             Icons.family_restroom_outlined,
           ),
           OpcionAprender('sin_ninos', 'Sin niños', Icons.person_outlined),
@@ -643,7 +673,7 @@ const bloquesAprender = <BloqueAprender>[
   ),
   BloqueAprender(
     'Forma de comer',
-    'Platos de siempre, casa o fuera, y el gasto, al final.',
+    'Platos de siempre y qué os apetece cocinar en casa.',
     [
       PreguntaAprender(
         id: 'infancia',
@@ -691,20 +721,21 @@ const bloquesAprender = <BloqueAprender>[
       ),
       PreguntaAprender(
         id: 'casa_fuera',
-        titulo: '¿Comida de casa o como fuera?',
+        titulo: '¿Qué os apetece más cuando cocináis en casa?',
         ayuda:
-            'De casa, de cuchara; como fuera, algo distinto de vez en cuando.',
+            'No es dónde coméis: es qué tipo de plato queréis que os '
+            'proponga la app para hacer en casa.',
         tipo: TipoPregunta.estoOEsto,
         opciones: [
           OpcionAprender(
             'casa',
-            'De casa, de siempre',
+            'Lo de siempre, como en casa',
             Icons.home_outlined,
             foto: 'cocido',
           ),
           OpcionAprender(
             'fuera',
-            'Como fuera, distinto',
+            'Algo distinto, como cuando salís a comer fuera',
             Icons.restaurant_menu_outlined,
             foto: 'curry',
           ),
@@ -723,19 +754,6 @@ const bloquesAprender = <BloqueAprender>[
           'Algunos fines de semana',
           'A menudo',
           'Muy a menudo',
-        ],
-      ),
-      PreguntaAprender(
-        id: 'presupuesto',
-        titulo: 'Gasto en comida',
-        ayuda:
-            'Sin cifras: solo si prefieres ideas más baratas o si caben '
-            'ingredientes más caros. Se guarda en tu perfil.',
-        tipo: TipoPregunta.una,
-        opciones: [
-          OpcionAprender('ajustado', 'Ajustado', Icons.savings_outlined),
-          OpcionAprender('normal', 'Normal', Icons.shopping_basket_outlined),
-          OpcionAprender('holgado', 'Holgado', Icons.shopping_cart_outlined),
         ],
       ),
     ],
@@ -927,6 +945,14 @@ Map<int, (double, String)> calcularAjustesContados(
             receta.tecnica == Tecnica.guisado)) {
       sumar(receta, 2, 'Porque en casa entra la cuchara.');
     }
+    if (textoRespuesta(respuestas, 'platos_no') == 'sopas' &&
+        receta.grupo == GrupoPlato.sopa) {
+      sumar(receta, -3, 'Es de los platos que no os gustan.');
+    }
+    if (textoRespuesta(respuestas, 'platos_no') == 'fritos' &&
+        receta.tecnica == Tecnica.frito) {
+      sumar(receta, -3, 'Es de los platos que no os gustan.');
+    }
     if (textoRespuesta(respuestas, 'platos_casa') == 'fresco' &&
         (titulo.contains('ensalada') || receta.tecnica == Tecnica.crudo)) {
       sumar(receta, 2, 'Porque en casa van los platos frescos.');
@@ -1098,10 +1124,6 @@ Map<int, (double, String)> calcularAjustesContados(
         sumar(receta, 1, 'Con calma en casa, que no coméis fuera.');
       }
     }
-    if (textoRespuesta(respuestas, 'presupuesto') == 'ajustado' &&
-        receta.coste == Coste.barato) {
-      sumar(receta, 2, 'Barato, como pediste para la compra.');
-    }
   }
   ajustes.removeWhere((_, ajuste) => ajuste.$1 == 0);
   return ajustes;
@@ -1217,15 +1239,16 @@ List<(String, String)> chipsAprendido(RespuestasAprender respuestas) {
     );
   }
   anadir(
-    'casa_fuera',
-    textoRespuesta(respuestas, 'casa_fuera') == 'casa'
-        ? 'Comida de casa, de siempre'
-        : 'Como fuera, algo distinto',
+    'platos_no',
+    textoRespuesta(respuestas, 'platos_no') == 'ninguno'
+        ? 'Sopas y fritos: os van los dos'
+        : 'No os gusta: ${textoRespuesta(respuestas, 'platos_no')}',
   );
-  anadir(
-    'presupuesto',
-    'Gasto en comida: ${textoRespuesta(respuestas, 'presupuesto')}',
-  );
+  anadir('casa_fuera', switch (textoRespuesta(respuestas, 'casa_fuera')) {
+    'casa' => 'En casa, lo de siempre',
+    'fuera' => 'En casa, algo distinto, como fuera',
+    _ => 'En casa, de todo un poco',
+  });
   return chips;
 }
 
@@ -1254,9 +1277,6 @@ Future<void> aplicarRespuestaAprender(
             : clavePerfilTiempoFinde,
         '$minutos',
       );
-      ref.invalidate(perfilProvider);
-    case 'presupuesto':
-      await ajustes.escribir(clavePerfilPresupuesto, '$valor');
       ref.invalidate(perfilProvider);
     case 'equipamiento':
       final lista = [for (final v in valor as List<Object?>) '$v'];
@@ -1327,7 +1347,6 @@ String efectoRespuesta(String id, Object valor) => switch (id) {
   'picante' => 'Guardado: el picante de las ideas ya es el vuestro.',
   'tiempo_semana' ||
   'tiempo_finde' => 'Guardado en tu perfil: las ideas caben en ese tiempo.',
-  'presupuesto' => 'Guardado en tu perfil: el gasto manda en las ideas.',
   'equipamiento' => 'Guardado: nada de pedir lo que no tienes.',
   'variedad' => 'Guardado: así repetiremos o variaremos.',
   'quien_cocina' => 'Guardado: le hablamos a quien cocina.',
@@ -1559,8 +1578,14 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
   /// Saltadas en esta sesión: no reaparecen hasta otro día.
   final Set<String> _saltadas = {};
 
-  /// Alcance de los gustos: null es para todos.
-  int? _alcance;
+  /// Comensales activos para los gustos: null es todos marcados.
+  /// Se pueden activar y desactivar uno a uno, marcar todos o
+  /// desmarcar todos, sin salir de la pantalla de las tarjetas.
+  Set<int>? _alcance;
+
+  /// Tarjetas ya vistas o resueltas por pregunta: al pulsar una
+  /// desaparece y entra otra, hasta que la usuaria dé a Siguiente.
+  final Map<String, Set<String>> _vistas = {};
   String? _efecto;
   String? _ultimaRespondida;
 
@@ -1601,11 +1626,37 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
       valor,
       alcanceIds: _alcance == null
           ? [for (final c in comensales) c.id]
-          : [_alcance!],
+          : _alcance!.toList(),
     );
     if (mounted) {
       setState(() {
         _efecto = efectoRespuesta(pregunta.id, valor);
+        _ultimaRespondida = pregunta.id;
+      });
+    }
+  }
+
+  /// Guarda una tarjeta renovable aplicando solo esa al alcance
+  /// activo: cambiar los comensales entre tarjetas no re-siembra
+  /// las anteriores a quien no estaba activo entonces.
+  Future<void> _responderTarjeta(
+    PreguntaAprender pregunta,
+    String valor,
+    List<String> elegidas,
+  ) async {
+    await ref.read(aprenderProvider.notifier).responder(pregunta.id, elegidas);
+    final comensales = ref.read(comensalesProvider).value ?? const [];
+    await aplicarRespuestaAprender(
+      ref,
+      pregunta.id,
+      [valor],
+      alcanceIds: _alcance == null
+          ? [for (final c in comensales) c.id]
+          : _alcance!.toList(),
+    );
+    if (mounted) {
+      setState(() {
+        _efecto = efectoRespuesta(pregunta.id, elegidas);
         _ultimaRespondida = pregunta.id;
       });
     }
@@ -1662,11 +1713,17 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
                 style: TextButton.styleFrom(
                   minimumSize: const Size.fromHeight(56),
                 ),
-                onPressed: () {
-                  _saltadas.add(pregunta.id);
-                  _siguiente();
-                },
-                child: const Text('Saltar y lo hacemos otro día'),
+                onPressed: _indice + 1 >= _bloque.preguntas.length
+                    ? () => Navigator.of(context).pop()
+                    : () {
+                        _saltadas.add(pregunta.id);
+                        _siguiente();
+                      },
+                child: Text(
+                  _indice + 1 >= _bloque.preguntas.length
+                      ? 'Guardar y seguir otro día'
+                      : 'Saltar y lo hacemos otro día',
+                ),
               ),
             ],
           ),
@@ -1702,25 +1759,40 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
             if (pregunta.id == 'favoritos_ing' ||
                 pregunta.id == 'odiados_ing') ...[
               const SizedBox(height: 16),
-              const Text('¿Para quién?'),
+              const Text('¿Para quién? Activa o desactiva a cada uno:'),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  ChoiceChip(
-                    label: const Text('Para todos'),
-                    selected: _alcance == null,
-                    onSelected: (_) => setState(() => _alcance = null),
-                  ),
                   for (final c in comensales)
-                    ChoiceChip(
-                      label: Text('Solo para ${c.nombre}'),
-                      selected: _alcance == c.id,
-                      onSelected: (_) => setState(() => _alcance = c.id),
+                    FilterChip(
+                      label: Text(c.nombre),
+                      selected: _alcance == null || _alcance!.contains(c.id),
+                      onSelected: (activo) => setState(() {
+                        final actuales =
+                            _alcance ?? {for (final x in comensales) x.id};
+                        activo ? actuales.add(c.id) : actuales.remove(c.id);
+                        _alcance = actuales;
+                      }),
                     ),
+                  ActionChip(
+                    label: const Text('Marcar todos'),
+                    onPressed: () => setState(() => _alcance = null),
+                  ),
+                  ActionChip(
+                    label: const Text('Desmarcar todos'),
+                    onPressed: () => setState(() => _alcance = {}),
+                  ),
                 ],
               ),
+              if (_alcance != null && _alcance!.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.only(top: 8),
+                  child: Text(
+                    'Nadie activo: marca a alguien para guardar gustos.',
+                  ),
+                ),
             ],
             const SizedBox(height: 20),
             _cuerpoPregunta(pregunta, respuestas, comensales),
@@ -1766,7 +1838,14 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(64),
           ),
-          onPressed: () => context.push(pregunta.rutaEnlace!),
+          onPressed: () async {
+            // Causa raíz del bloque 2 que nunca se completaba: esta
+            // pregunta de enlace no guardaba respuesta, así que el
+            // bloque contaba siempre una pregunta sin hacer. Al
+            // abrirla queda contada como revisada.
+            await _responder(pregunta, 'revisado');
+            if (mounted) await context.push(pregunta.rutaEnlace!);
+          },
           icon: const Icon(Icons.health_and_safety_outlined),
           label: Text(pregunta.textoEnlace ?? 'Abrir'),
         );
@@ -1774,9 +1853,57 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
         final valor =
             numeroRespuesta(respuestas, pregunta.id) ??
             (pregunta.minimo + pregunta.maximo) ~/ 2;
+        final caritas = switch (pregunta.id) {
+          'picante' => ['😐', '🙂', '😋', '🥵', '🔥'],
+          'invitados' => ['🏠', '👋', '🧑‍🤝‍🧑', '🎉', '🥳'],
+          'ganas' => ['😩', '😐', '🙂', '😄', '🤩'],
+          'variedad' => ['🔁', '🔂', '⚖️', '🔀', '🎲'],
+          'comer_fuera' => ['🏠', '🙂', '😋', '🎉', '🥳'],
+          _ => const <String>[],
+        };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (caritas.length == pregunta.maximo - pregunta.minimo + 1) ...[
+              Row(
+                children: [
+                  for (var i = 0; i < caritas.length; i++)
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: valor == pregunta.minimo + i,
+                        label: pregunta.etiquetasDeslizador[i],
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () =>
+                              _responder(pregunta, pregunta.minimo + i),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              color: valor == pregunta.minimo + i
+                                  ? tema.colorScheme.secondaryContainer
+                                  : null,
+                              border: Border.all(
+                                color: valor == pregunta.minimo + i
+                                    ? tema.colorScheme.primary
+                                    : tema.colorScheme.outlineVariant,
+                                width: valor == pregunta.minimo + i ? 2 : 1,
+                              ),
+                            ),
+                            child: Text(
+                              caritas[i],
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
             Semantics(
               label:
                   '${pregunta.titulo} ${pregunta.etiquetasDeslizador[valor.clamp(pregunta.minimo, pregunta.maximo) - pregunta.minimo]}',
@@ -1794,18 +1921,10 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
                 onChanged: (v) => _responder(pregunta, v.round()),
               ),
             ),
-            Row(
-              children: [
-                Expanded(child: Text(pregunta.etiquetaMinimo)),
-                Expanded(
-                  child: Text(
-                    pregunta.etiquetaMaximo,
-                    textAlign: TextAlign.end,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
+            // Sin textos pegados a los extremos: el de la derecha se
+            // leía como la penúltima posición. La palabra de la
+            // posición elegida va centrada, bajo su carita.
+            const SizedBox(height: 4),
             Text(
               pregunta.etiquetasDeslizador[valor.clamp(
                     pregunta.minimo,
@@ -1819,20 +1938,36 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
         );
       case TipoPregunta.estoOEsto:
         final elegida = textoRespuesta(respuestas, pregunta.id);
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final opcion in pregunta.opciones)
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: _TarjetaOpcion(
-                    opcion: opcion,
-                    elegida: elegida == opcion.valor,
-                    alTocar: () => _responder(pregunta, opcion.valor),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final opcion in pregunta.opciones)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: _TarjetaOpcion(
+                        opcion: opcion,
+                        elegida: elegida == opcion.valor,
+                        alTocar: () => _responder(pregunta, opcion.valor),
+                      ),
+                    ),
                   ),
-                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+                backgroundColor: elegida == 'ninguno'
+                    ? tema.colorScheme.secondaryContainer
+                    : null,
               ),
+              onPressed: () => _responder(pregunta, 'ninguno'),
+              child: const Text('Ninguno de los dos'),
+            ),
           ],
         );
       case TipoPregunta.una:
@@ -1872,26 +2007,101 @@ class _BloqueAprenderState extends ConsumerState<BloqueAprenderPantalla> {
         );
       case TipoPregunta.multiple:
         final elegidas = listaRespuesta(respuestas, pregunta.id).toSet();
-        return GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1.0,
+        const renovables = {
+          'favoritos_ing',
+          'texturas',
+          'sabores',
+          'odiados_ing',
+          'vetos_platos',
+          'infancia',
+        };
+        if (!renovables.contains(pregunta.id)) {
+          return GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 1.0,
+            children: [
+              for (final opcion in pregunta.opciones)
+                _TarjetaOpcion(
+                  opcion: opcion,
+                  elegida: elegidas.contains(opcion.valor),
+                  alTocar: () {
+                    final nuevas = {...elegidas};
+                    if (!nuevas.remove(opcion.valor)) {
+                      nuevas.add(opcion.valor);
+                    }
+                    _responder(pregunta, nuevas.toList());
+                  },
+                ),
+            ],
+          );
+        }
+        // Cuatro tarjetas visibles junto a los comensales: al pulsar
+        // una se guarda, desaparece y entra otra, hasta Siguiente.
+        final vistas = _vistas.putIfAbsent(pregunta.id, () => {});
+        final visibles = [
+          for (final opcion in pregunta.opciones)
+            if (!vistas.contains(opcion.valor) &&
+                !elegidas.contains(opcion.valor))
+              opcion,
+        ].take(4).toList();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final opcion in pregunta.opciones)
-              _TarjetaOpcion(
-                opcion: opcion,
-                elegida: elegidas.contains(opcion.valor),
-                alTocar: () {
-                  final nuevas = {...elegidas};
-                  if (!nuevas.remove(opcion.valor)) {
-                    nuevas.add(opcion.valor);
-                  }
-                  _responder(pregunta, nuevas.toList());
-                },
+            if (elegidas.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  'Ya has elegido: '
+                  '${[for (final o in pregunta.opciones)
+                    if (elegidas.contains(o.valor)) o.etiqueta].join(', ')}',
+                  style: tema.textTheme.bodyLarge,
+                ),
               ),
+            if (visibles.isEmpty)
+              const Text(
+                'Ya no quedan tarjetas en esta pregunta. '
+                'Pulsa Siguiente cuando quieras.',
+              )
+            else
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.15,
+                children: [
+                  for (final opcion in visibles)
+                    _TarjetaOpcion(
+                      opcion: opcion,
+                      elegida: false,
+                      alTocar: () {
+                        setState(() => vistas.add(opcion.valor));
+                        _responderTarjeta(
+                          pregunta,
+                          opcion.valor,
+                          {...elegidas, opcion.valor}.toList(),
+                        );
+                      },
+                    ),
+                ],
+              ),
+            const SizedBox(height: 12),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(56),
+              ),
+              onPressed: visibles.isEmpty
+                  ? null
+                  : () => setState(
+                      () => vistas.addAll(visibles.map((o) => o.valor)),
+                    ),
+              child: const Text('Ninguna de estas, trae otras'),
+            ),
           ],
         );
     }
@@ -1952,7 +2162,7 @@ class _TarjetaOpcion extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (foto != null)
-                FotoReceta(foto, alto: 64, radio: 12)
+                FotoReceta(foto, alto: 48, radio: 12)
               else
                 Icon(opcion.icono, size: 40),
               const SizedBox(height: 8),
@@ -2095,30 +2305,32 @@ class _CierreBloque extends ConsumerWidget {
                 },
               ),
             const SizedBox(height: 16),
-            FilledButton(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(64),
-              ),
-              onPressed: () => context.go('/hoy'),
-              child: const Text('Ver mis ideas de hoy'),
-            ),
-            if (alSeguir != null) ...[
-              const SizedBox(height: 8),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(
+            if (alSeguir != null)
+              FilledButton(
+                style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(64),
                 ),
                 onPressed: alSeguir,
-                child: const Text('Seguir contando cosas (otro bloque)'),
+                child: Text(
+                  'Seguir contando cosas '
+                  '(bloque ${bloque + 2} de ${bloquesAprender.length})',
+                ),
               ),
-            ],
+            const SizedBox(height: 8),
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(64),
+              ),
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Parar por hoy, seguimos otro día'),
+            ),
             const SizedBox(height: 8),
             TextButton(
               style: TextButton.styleFrom(
                 minimumSize: const Size.fromHeight(56),
               ),
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Parar por hoy, seguimos otro día'),
+              onPressed: () => context.go('/hoy'),
+              child: const Text('Ver mis ideas de hoy'),
             ),
             const SizedBox(height: 8),
             const Text(

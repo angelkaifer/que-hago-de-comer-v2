@@ -464,6 +464,7 @@ class RepositorioComidasSql implements RepositorioComidas {
               ..orderBy([
                 (c) => OrderingTerm(expression: c.fecha),
                 (c) => OrderingTerm(expression: c.momento),
+                (c) => OrderingTerm(expression: c.id),
               ]))
             .get();
     return _completar(filas);
@@ -494,30 +495,49 @@ class RepositorioComidasSql implements RepositorioComidas {
   }
 
   @override
-  Future<void> guardar(Comida comida) => _db.transaction(() async {
-    await (_db.delete(_db.comidas)..where(
-          (c) =>
-              c.fecha.equals(comida.dia.iso) &
-              c.momento.equalsValue(comida.momento),
-        ))
-        .go();
-    final id = await _db
-        .into(_db.comidas)
-        .insert(
-          ComidasCompanion.insert(
-            fecha: comida.dia.iso,
-            momento: comida.momento,
-            recetaId: comida.recetaId,
-            registradaEn: _marca(),
-          ),
+  Future<void> guardar(Comida comida) => _guardar(comida, sustituirHueco: true);
+
+  @override
+  Future<void> anadir(Comida comida) => _guardar(comida, sustituirHueco: false);
+
+  Future<void> _guardar(Comida comida, {required bool sustituirHueco}) =>
+      _db.transaction(() async {
+        await (_db.delete(_db.comidas)..where(
+              (c) =>
+                  c.fecha.equals(comida.dia.iso) &
+                  c.momento.equalsValue(comida.momento) &
+                  (sustituirHueco
+                      ? const Constant(true)
+                      : c.recetaId.equals(comida.recetaId)),
+            ))
+            .go();
+        final id = await _db
+            .into(_db.comidas)
+            .insert(
+              ComidasCompanion.insert(
+                fecha: comida.dia.iso,
+                momento: comida.momento,
+                recetaId: comida.recetaId,
+                registradaEn: _marca(),
+              ),
+            );
+        await _db.batch(
+          (b) => b.insertAll(_db.comidaComensales, [
+            for (final c in comida.comensales)
+              ComidaComensalesCompanion.insert(comidaId: id, comensalId: c),
+          ]),
         );
-    await _db.batch(
-      (b) => b.insertAll(_db.comidaComensales, [
-        for (final c in comida.comensales)
-          ComidaComensalesCompanion.insert(comidaId: id, comensalId: c),
-      ]),
-    );
-  });
+      });
+
+  @override
+  Future<void> borrarPlato(Dia dia, Momento momento, int recetaId) =>
+      (_db.delete(_db.comidas)..where(
+            (c) =>
+                c.fecha.equals(dia.iso) &
+                c.momento.equalsValue(momento) &
+                c.recetaId.equals(recetaId),
+          ))
+          .go();
 
   @override
   Future<void> borrar(Dia dia, Momento momento) =>
@@ -827,6 +847,16 @@ class RepositorioSenalesSql implements RepositorioSenales {
   RepositorioSenalesSql(this._db);
 
   final BaseDatos _db;
+
+  @override
+  Future<void> borrarHoyNo(int recetaId, Dia dia) =>
+      (_db.delete(_db.senales)..where(
+            (s) =>
+                s.recetaId.equals(recetaId) &
+                s.fecha.equals(dia.toString()) &
+                s.tipo.equalsValue(TipoSenal.hoyNo),
+          ))
+          .go();
 
   @override
   Future<List<Senal>> senales({required Dia desde}) async => [

@@ -28,6 +28,8 @@ class HuecoMenu {
     this.saltado = false,
     this.primeroId,
     this.postreId,
+    this.aparteId,
+    this.apartePara = const [],
   });
 
   /// Fecha.
@@ -48,6 +50,14 @@ class HuecoMenu {
   /// Postre, si la familia programa con postre.
   final int? postreId;
 
+  /// Plato aparte propuesto ya en el menú para quien no puede comer
+  /// el común por alergia o decisión: se muestra, no es sorpresa, y
+  /// la restricción de uno no se propaga a toda la casa.
+  final int? aparteId;
+
+  /// Nombres de quienes comen el plato aparte.
+  final List<String> apartePara;
+
   /// Copia con cambios.
   ///
   /// Args:
@@ -61,6 +71,8 @@ class HuecoMenu {
     bool? saltado,
     int? primeroId,
     int? postreId,
+    int? aparteId,
+    List<String>? apartePara,
   }) => HuecoMenu(
     dia: dia,
     momento: momento,
@@ -68,6 +80,8 @@ class HuecoMenu {
     saltado: saltado ?? this.saltado,
     primeroId: primeroId ?? this.primeroId,
     postreId: postreId ?? this.postreId,
+    aparteId: aparteId ?? this.aparteId,
+    apartePara: apartePara ?? this.apartePara,
   );
 
   /// Lee un hueco guardado.
@@ -86,6 +100,11 @@ class HuecoMenu {
         saltado: datos['saltado'] == true,
         primeroId: datos['primero'] as int?,
         postreId: datos['postre'] as int?,
+        aparteId: datos['aparte'] as int?,
+        apartePara: [
+          for (final n in datos['aparte_para'] as List<Object?>? ?? const [])
+            '$n',
+        ],
       );
     } on Object {
       return null;
@@ -103,6 +122,8 @@ class HuecoMenu {
     'saltado': saltado,
     'primero': primeroId,
     'postre': postreId,
+    'aparte': aparteId,
+    'aparte_para': apartePara,
   };
 }
 
@@ -525,17 +546,40 @@ MenuPropuesto generarMenu({
             (!personalizacion.aprovecharRestos &&
                 conResto.contains(receta.id)) ||
             (sinHorno && receta.tecnica == Tecnica.horno) ||
-            !patron.admite(receta) ||
-            patronesPorComensal.values.any((p) => !p.admite(receta)) ||
-            !esSeguraPara(
-              receta,
-              comensales,
-              dia,
-              dietasPropias: dietasPropias,
+            !patron.admite(receta)) {
+          continue;
+        }
+        // El común es el normal de la casa: la alergia o decisión de
+        // uno no se propaga a todos. Quien quede fuera tendrá su
+        // plato aparte propuesto en el mismo hueco; si nadie puede
+        // comerlo o no hay aparte posible, no vale como común.
+        final fuera = quienesNoPuedenComer(
+          receta,
+          comensales,
+          dia,
+          dietasPropias: dietasPropias,
+          patronesPorComensal: patronesPorComensal,
+        );
+        if (comensales.isNotEmpty && fuera.length >= comensales.length) {
+          continue;
+        }
+        if (fuera.isNotEmpty &&
+            !recetas.any(
+              (r) =>
+                  r.id != receta.id &&
+                  !r.archivada &&
+                  r.sirvePara(momento) &&
+                  esSeguraPara(
+                    r,
+                    [for (final f in fuera) f.$1],
+                    dia,
+                    dietasPropias: dietasPropias,
+                    patronesPorComensal: patronesPorComensal,
+                  ),
             )) {
           continue;
         }
-        var puntos = patron.ajuste(receta) * 2;
+        var puntos = patron.ajuste(receta) * 2 - fuera.length * 6;
         // La dieta de cada comensal también ordena, y lo aprendido de
         // los gustos de la familia manda sobre el patrón.
         for (final p in patronesPorComensal.values) {
@@ -612,7 +656,34 @@ MenuPropuesto generarMenu({
       }
       int? primeroId;
       int? postreId;
+      int? aparteId;
+      var apartePara = const <String>[];
       if (mejor != null) {
+        final fueraMejor = quienesNoPuedenComer(
+          mejor,
+          comensales,
+          dia,
+          dietasPropias: dietasPropias,
+          patronesPorComensal: patronesPorComensal,
+        );
+        if (fueraMejor.isNotEmpty) {
+          final candidatos = [
+            for (final r in recetas)
+              if (r.id != mejor.id &&
+                  !r.archivada &&
+                  r.sirvePara(momento) &&
+                  esSeguraPara(
+                    r,
+                    [for (final f in fueraMejor) f.$1],
+                    dia,
+                    dietasPropias: dietasPropias,
+                    patronesPorComensal: patronesPorComensal,
+                  ))
+                r,
+          ]..sort((a, b) => a.minutos.compareTo(b.minutos));
+          aparteId = candidatos.firstOrNull?.id;
+          apartePara = [for (final f in fueraMejor) f.$1.nombre];
+        }
         usadas.add(mejor.id);
         gruposRecientes.add(mejor.grupo);
         conteoGrupos[mejor.grupo] = (conteoGrupos[mejor.grupo] ?? 0) + 1;
@@ -680,6 +751,8 @@ MenuPropuesto generarMenu({
           recetaId: mejor?.id,
           primeroId: primeroId,
           postreId: postreId,
+          aparteId: aparteId,
+          apartePara: apartePara,
         ),
       );
     }

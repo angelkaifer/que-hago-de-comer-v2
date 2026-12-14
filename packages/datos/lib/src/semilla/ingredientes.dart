@@ -120,7 +120,7 @@ const ingredientesSemilla = <(String, List<String>, bool)>[
   ('higo', ['higos'], false),
   ('canela', [], true),
   ('menta', [], true),
-  ('ras el hanout', [], true),
+  ('ras el hanout', [], false),
   ('curcuma', ['cúrcuma'], true),
   ('cardamomo', [], true),
   ('semola', ['sémola'], false),

@@ -10,22 +10,23 @@ import 'ayudantes.dart';
 Future<void> confirmarSinAlergia(WidgetTester tester, int personas) async {
   await tocar(tester, find.text('Siguiente'));
   for (var i = 0; i < personas; i++) {
+    await esperarA(tester, find.text('Ninguna'));
     expect(find.text('Ninguna'), findsOneWidget);
     await tocar(tester, find.text('Ninguna'));
   }
+  await esperarA(tester, find.text('Y de gustos, ¿qué tal?'));
 }
 
 void main() {
-  testWidgets('Hoy enseña la promesa de una frase', (tester) async {
+  testWidgets('Hoy sin texto promesa que ocupe', (tester) async {
     await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
 
     expect(
-      find.text(
-        'Qué cocino hoy para que les guste a todos y nadie coma lo que '
-        'no puede.',
-      ),
-      findsOneWidget,
+      find.textContaining('Qué cocino hoy para que les guste'),
+      findsNothing,
     );
+    await buscar(tester, find.text('Dame tres ideas'));
+    expect(find.text('Dame tres ideas'), findsOneWidget);
   });
 
   testWidgets('las tarjetas rápidas siembran gustos por familia', (
@@ -67,21 +68,14 @@ void main() {
     expect(find.text('Alergias: esto es seguridad'), findsOneWidget);
     await confirmarSinAlergia(tester, 1);
     expect(find.text('Y de gustos, ¿qué tal?'), findsOneWidget);
-    // Pollo gusta, gamba ni probarlo.
+    // Pollo gusta, zanahoria ni probarlo.
     await tocar(tester, find.text('En casa gusta').first);
-    await buscar(tester, find.text('Gamba'));
-    // La tarjeta de la gamba es la primera «Ni probarlo» bajo su título
-    // (la etiqueta larga hace las tarjetas altas y los índices varían).
-    final gambaY = tester.getTopLeft(find.text('Gamba')).dy;
-    final niProbarlo = find.text('Ni probarlo: fuera de las ideas');
-    var indice = 0;
-    for (var i = 0; i < niProbarlo.evaluate().length; i++) {
-      if (tester.getTopLeft(niProbarlo.at(i)).dy > gambaY) {
-        indice = i;
-        break;
-      }
-    }
-    await tocar(tester, niProbarlo.at(indice));
+    await buscar(tester, find.text('Zanahoria'));
+    // Zanahoria es la última tarjeta: su «Ni probarlo» es el último
+    // construido tras desplazar hasta el final de la lista.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+    await asentar(tester);
+    await tocar(tester, find.text('Ni probarlo: fuera de las ideas').last);
     await tocar(tester, find.text('Siguiente'));
     await tocar(tester, find.text('Siguiente'));
     await tocar(tester, find.text('Siguiente'));
@@ -278,9 +272,12 @@ void main() {
     await confirmarSinAlergia(tester, 2);
     expect(find.text('Y de gustos, ¿qué tal?'), findsOneWidget);
     await tocar(tester, find.text('En casa gusta').first);
-    await tocar(tester, find.text('Siguiente'));
+    await tester.tap(find.text('Siguiente'));
+    await asentar(tester);
 
     // 5. Tu cocina y tus horarios: 2 fuegos, sin horno, 20 min.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 800));
+    await asentar(tester);
     expect(find.text('Tu cocina y tus horarios'), findsWidgets);
     // Visibles sin desplazar: tocar directo, buscar pasaría de largo.
     await tester.tap(find.text('2'));
@@ -309,11 +306,10 @@ void main() {
     expect(find.text('Gasto en comida'), findsNothing);
     await tocar(tester, find.text('Siguiente'));
 
-    // 7. Resumen editable, con presupuesto Normal por defecto visible.
+    // 7. Resumen editable, sin gasto: solo vive en Ajustes.
     expect(find.text('Así te conoce la app'), findsOneWidget);
     expect(find.textContaining('Angel'), findsWidgets);
-    await buscar(tester, find.textContaining('Gasto en comida'));
-    expect(find.textContaining('Normal'), findsWidgets);
+    expect(find.textContaining('Gasto en comida'), findsNothing);
     await tocar(tester, find.text('Guardar mi perfil'));
 
     final ajustes = RepositorioAjustesSql(db);
@@ -324,7 +320,7 @@ void main() {
     expect(await leer('perfil_fuegos'), '2');
     expect(await leer('perfil_horno'), '0');
     expect(await leer('perfil_tiempo_semana'), '20');
-    expect(await leer('perfil_presupuesto'), 'normal');
+    expect(await leer('perfil_presupuesto'), isNot('normal'));
     expect(await leer('modulo_despensa'), '0');
     expect(await leer('cocina'), '2,0');
     final comensales = await tester.runAsync(

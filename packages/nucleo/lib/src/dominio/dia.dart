@@ -16,6 +16,20 @@ class Dia implements Comparable<Dia> {
   factory Dia.de(DateTime momento) =>
       Dia(momento.year, momento.month, momento.day);
 
+  /// Día al que pertenece el momento de una hora: la cena va de 18:30
+  /// a 04:00, así que de madrugada sigue siendo la cena del día
+  /// anterior, no una cena nueva.
+  ///
+  /// Args:
+  ///   ahora: fecha y hora local.
+  ///
+  /// Returns:
+  ///   El día de la comida o la cena en curso.
+  factory Dia.delMomento(DateTime ahora) {
+    final dia = Dia.de(ahora);
+    return ahora.hour * 60 + ahora.minute < 4 * 60 ? dia.sumar(-1) : dia;
+  }
+
   /// Lee un día en formato `YYYY-MM-DD`.
   ///
   /// Args:

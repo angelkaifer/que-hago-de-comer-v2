@@ -226,7 +226,7 @@ void main() {
     await tocar(tester, find.byTooltip('Más raciones'));
     await tocar(tester, find.byTooltip('Más raciones'));
     expect(find.textContaining('Harás 2 raciones de más'), findsOneWidget);
-    await tocar(tester, find.text('Apuntar como comida de hoy'));
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     await tocar(tester, find.byType(BackButton));
     await asentar(tester);
 

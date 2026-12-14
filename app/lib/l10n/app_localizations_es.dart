@@ -434,7 +434,7 @@ class TextosEs extends Textos {
   }
 
   @override
-  String get enEstePaso => 'En este paso';
+  String get enEstePaso => 'Ingredientes en este paso:';
 
   @override
   String get iniciar => 'Iniciar';

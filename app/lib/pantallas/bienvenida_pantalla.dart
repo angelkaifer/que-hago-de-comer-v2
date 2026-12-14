@@ -6,6 +6,7 @@ import 'package:nucleo/nucleo.dart';
 import '../ajustes/bienvenida.dart';
 import '../ajustes/modulos_opcionales.dart';
 import '../ajustes/perfil.dart';
+import '../ajustes/servicios.dart';
 import '../ajustes/tu_cocina.dart'
     show ayudaCocinaHorarios, tituloCocinaHorarios;
 import '../cocina/asistente.dart' show horaObjetivoProvider;
@@ -61,8 +62,12 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   /// Personas confirmadas sin ninguna alergia en este paso.
   final Set<String> _sinAlergiaConfirmado = {};
 
-  /// Respuesta por ingrediente base de las tarjetas rápidas.
-  final Map<String, GustoIngrediente> _tarjetas = {};
+  /// Respuesta por persona e ingrediente de las tarjetas rápidas: el
+  /// gusto de uno no se siembra igual a toda la familia.
+  final Map<String, Map<String, GustoIngrediente>> _tarjetas = {};
+
+  /// Persona cuyas tarjetas se están respondiendo.
+  String? _personaTarjetas;
   int _paso = 1;
 
   /// Salida ya decidida (guardar, saltar o confirmar): no se vuelve a
@@ -81,7 +86,9 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   int _tiempoFinde = 60;
   (int, int) _horaComida = (14, 0);
   (int, int) _horaCena = (21, 0);
-  Presupuesto _presupuesto = Presupuesto.normal;
+  // El gasto no se pregunta en el perfil: vive solo en Ajustes y no
+  // se guarda como elección si nadie lo ha elegido allí.
+  Presupuesto _presupuesto = Presupuesto.sinFijar;
   bool _despensa = true;
   bool _restos = true;
 
@@ -175,19 +182,25 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
   };
 
   /// Ingredientes de las tarjetas rápidas, por su nombre de catálogo.
+  ///
+  /// No son aleatorios: son los que más aparecen como protagonistas en
+  /// el recetario (cobertura recalculada sobre las recetas de serie:
+  /// patata, ternera, pimiento y zanahoria entran; gamba, espinaca,
+  /// champiñón y cerdo salen de las 12 porque representan mucho menos
+  /// y agruparlos engañaría al modelo desde el primer minuto).
   static const _ingredientesTarjeta = [
     'pollo',
-    'cerdo',
+    'ternera',
     'huevo',
     'queso',
-    'gamba',
     'lenteja',
     'garbanzo',
     'pasta',
     'arroz',
+    'patata',
     'tomate',
-    'champiñon',
-    'espinaca',
+    'pimiento',
+    'zanahoria',
   ];
 
   /// Guarda perfil, comensales, alergias, tarjetas y módulos sin
@@ -233,7 +246,8 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
       final porNombre = {for (final b in bases) b.nombre: b.id};
       final valorar = ref.read(valorarProvider);
       for (final comensal in guardados) {
-        for (final MapEntry(key: nombre, value: gusto) in _tarjetas.entries) {
+        final suyas = _tarjetas[comensal.nombre] ?? const {};
+        for (final MapEntry(key: nombre, value: gusto) in suyas.entries) {
           final baseId = porNombre[nombre];
           if (baseId != null) {
             await valorar.ingrediente(comensal.id, baseId, gusto);
@@ -349,14 +363,6 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
     Trato.cercano => textos.tratoCercano,
     Trato.conHumor => textos.tratoHumor,
   };
-
-  String _etiquetaPresupuesto(Textos textos, Presupuesto presupuesto) =>
-      switch (presupuesto) {
-        Presupuesto.sinFijar => textos.presupuestoSinFijar,
-        Presupuesto.ajustado => textos.presupuestoAjustado,
-        Presupuesto.normal => textos.presupuestoNormal,
-        Presupuesto.holgado => textos.presupuestoHolgado,
-      };
 
   String _etiquetaTiempo(Textos textos, int minutos) =>
       minutos == 0 ? textos.sinLimite : textos.minutos(minutos);
@@ -645,12 +651,41 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
 
   List<Widget> _pasoTarjetas(Textos textos) {
     final tema = Theme.of(context);
+    final persona =
+        _personaTarjetas ?? (_nombres.isEmpty ? null : _nombres.first);
+    final suyas = persona == null
+        ? const <String, GustoIngrediente>{}
+        : (_tarjetas[persona] ?? const <String, GustoIngrediente>{});
     return [
       Text(textos.gustosTarjetasTitulo, style: tema.textTheme.headlineSmall),
       const SizedBox(height: 8),
       Text(textos.gustosTarjetasDetalle),
       const SizedBox(height: 8),
       Text(textos.bienvenidaTarjetasDetalle),
+      const SizedBox(height: 8),
+      const Text(
+        'Estos 12 son los ingredientes que más protagonizan las '
+        'recetas de la app: con ellos las primeras ideas ya tienen '
+        'sentido. Responde por persona, que no a todos os gusta lo '
+        'mismo; lo que no marques, no se supone.',
+      ),
+      if (_nombres.length > 1) ...[
+        const SizedBox(height: 16),
+        const Text('¿De quién son estos gustos?'),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final n in _nombres)
+              ChoiceChip(
+                label: Text(n),
+                selected: persona == n,
+                onSelected: (_) => setState(() => _personaTarjetas = n),
+              ),
+          ],
+        ),
+      ],
       for (final nombre in _ingredientesTarjeta) ...[
         const SizedBox(height: 16),
         Text(
@@ -669,14 +704,17 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
             ])
               ChoiceChip(
                 label: Text(etiqueta),
-                selected: _tarjetas[nombre] == gusto,
-                onSelected: (marcado) => setState(() {
-                  if (marcado) {
-                    _tarjetas[nombre] = gusto;
-                  } else {
-                    _tarjetas.remove(nombre);
-                  }
-                }),
+                selected: suyas[nombre] == gusto,
+                onSelected: persona == null
+                    ? null
+                    : (marcado) => setState(() {
+                        final mapa = _tarjetas.putIfAbsent(persona, () => {});
+                        if (marcado) {
+                          mapa[nombre] = gusto;
+                        } else {
+                          mapa.remove(nombre);
+                        }
+                      }),
               ),
           ],
         ),
@@ -908,7 +946,13 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
         1,
       ),
       fila(textos.quienMasCome, _nombres.join(', '), 2),
-      fila(textos.gustosTitulo, textos.tarjetasMarcadas(_tarjetas.length), 4),
+      fila(
+        textos.gustosTitulo,
+        textos.tarjetasMarcadas(
+          _tarjetas.values.fold(0, (a, m) => a + m.length),
+        ),
+        4,
+      ),
       fila(
         tituloCocinaHorarios,
         '${textos.tuCocinaDetalle(_fuegos, _horno ? 'si' : 'no')} · '
@@ -925,10 +969,38 @@ class _BienvenidaState extends ConsumerState<BienvenidaPantalla> {
       fila(
         textos.comprasTitulo,
         '${textos.moduloDespensa}: ${_despensa ? textos.si : textos.no} · '
-        '${textos.moduloRestos}: ${_restos ? textos.si : textos.no} · '
-        '$tituloGastoComida: '
-        '${_etiquetaPresupuesto(textos, _presupuesto)}',
+        '${textos.moduloRestos}: ${_restos ? textos.si : textos.no}',
         6,
+      ),
+      const SizedBox(height: 20),
+      Text('Avisos en el móvil', style: tema.textTheme.titleMedium),
+      const SizedBox(height: 8),
+      const Text(
+        'Si activas los avisos, la app te puede avisar a la hora de '
+        'cocinar y preguntarte después de comer qué tal ha salido el '
+        'plato. Sin activarlos, todo sigue funcionando dentro de la '
+        'app y no te pediremos el permiso al terminar de cocinar. '
+        'Se cambia cuando quieras en Ajustes.',
+      ),
+      const SizedBox(height: 12),
+      OutlinedButton.icon(
+        onPressed: () async {
+          final dado = await ref.read(avisosProvider).pedirPermiso();
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  dado
+                      ? 'Avisos activados. Gracias.'
+                      : 'Sin avisos: no pasa nada, se activa en Ajustes '
+                            'cuando quieras.',
+                ),
+              ),
+            );
+          }
+        },
+        icon: const Icon(Icons.notifications_outlined),
+        label: const Text('Activar avisos'),
       ),
     ];
   }

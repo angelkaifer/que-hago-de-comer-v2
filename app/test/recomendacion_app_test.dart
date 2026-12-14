@@ -35,7 +35,10 @@ void main() {
     expect(find.text('Hacemos esta'), findsWidgets);
 
     await tocar(tester, find.text('Hacemos esta').first);
-    // Si la idea deja a Lucía fuera, avisa por nombre antes de apuntar.
+    // Elegir no supone elección: la señal llega al apuntar la comida.
+    final sinApuntar = await tester.runAsync(() => senales.senales(desde: hoy));
+    expect(sinApuntar!.map((s) => s.tipo), isNot(contains(TipoSenal.elegida)));
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     if (find.text('Apuntarlo así').evaluate().isNotEmpty) {
       await tocar(tester, find.text('Apuntarlo así'));
     }

@@ -72,6 +72,14 @@ abstract interface class RepositorioComidas {
   /// Apunta la comida; sustituye la que hubiera en ese día y momento.
   Future<void> guardar(Comida comida);
 
+  /// Añade otro plato al mismo día y momento sin borrar los demás:
+  /// el común y el aparte de quien no podía comerlo conviven en el
+  /// historial. Si ese plato ya estaba en el hueco, lo sustituye.
+  Future<void> anadir(Comida comida);
+
+  /// Borra un plato concreto de un hueco, sin tocar los demás.
+  Future<void> borrarPlato(Dia dia, Momento momento, int recetaId);
+
   /// Borra la comida apuntada en un hueco, si la hay.
   ///
   /// Args:
@@ -198,6 +206,9 @@ abstract interface class RepositorioSenales {
   /// Args:
   ///   desde: primer día.
   Future<List<Senal>> senales({required Dia desde});
+
+  /// Borra el «hoy no» de una receta ese día (deshacer el gesto).
+  Future<void> borrarHoyNo(int recetaId, Dia dia);
 
   /// Guarda señales nuevas.
   ///

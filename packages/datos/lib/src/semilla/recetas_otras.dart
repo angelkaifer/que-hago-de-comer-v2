@@ -805,7 +805,7 @@ const recetasOtras = <SemillaReceta>[
     ],
     [
       'Cuece las patatas con piel 25 minutos, pélalas y machácalas calientes; mezcla con la harina de arroz, el huevo y la sal.',
-      'Forma rollitos, corta los ñoquis y márcalos con un tenedor.',
+      'Forma rollitos con la masa, corta los ñoquis y márcalos con un tenedor.',
       'Cuece los ñoquis en agua hirviendo con sal 2 minutos, hasta que floten, escúrrelos y sírvelos con la salsa de tomate y albahaca.',
     ],
     cultura: 'italia',

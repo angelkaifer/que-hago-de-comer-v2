@@ -43,7 +43,7 @@ class BaseDatos extends _$BaseDatos {
   BaseDatos(super.e);
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -121,6 +121,11 @@ class BaseDatos extends _$BaseDatos {
       if (desde < 10) {
         // Alias locales: otros nombres del plato para el buscador.
         await m.addColumn(recetas, recetas.alias);
+      }
+      if (desde < 11) {
+        // Historial con dos platos por hueco (común + aparte): la
+        // unicidad pasa de (fecha, momento) a (fecha, momento, plato).
+        await m.alterTable(TableMigration(comidas));
       }
     },
     beforeOpen: (detalles) async {

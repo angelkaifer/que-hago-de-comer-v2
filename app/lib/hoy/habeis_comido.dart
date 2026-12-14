@@ -258,13 +258,11 @@ class TarjetaHabeisComido extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ahora = ref.watch(relojProvider).ahora();
-    final cola = [
-      for (final comida
-          in ref.watch(habeisComidoProvider).value ??
-              const <ComidaPorValorar>[])
-        if (comida.tocaPreguntar(ahora)) comida,
-    ];
+    // La tarjeta del plato cocinado se ve desde que se cocina; el
+    // «¿os ha gustado?» solo cuando ya toca preguntar, nunca antes
+    // de comer.
+    final cola =
+        ref.watch(habeisComidoProvider).value ?? const <ComidaPorValorar>[];
     if (cola.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -341,149 +339,157 @@ class _TarjetaComidaState extends ConsumerState<_TarjetaComida> {
               ),
             ),
             const SizedBox(height: 4),
-            Text('¿Os ha gustado?', style: tema.textTheme.titleSmall),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
+            if (!comida.tocaPreguntar(ref.watch(relojProvider).ahora()))
+              const Text(
+                'Cuando hayáis comido, aquí podréis contar si os ha '
+                'gustado, cada uno lo suyo.',
+              )
+            else
+              Text('¿Os ha gustado?', style: tema.textTheme.titleSmall),
+            if (comida.tocaPreguntar(ref.watch(relojProvider).ahora())) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(88, 56),
+                    ),
+                    onPressed: () async {
+                      await ref
+                          .read(habeisComidoProvider.notifier)
+                          .responder(
+                            efectiva,
+                            noGustaron: const {},
+                            comieron: comieron,
+                          );
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Guardado: os gustó a todos. La app lo '
+                              'tendrá en cuenta.',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    child: const Text('Sí'),
+                  ),
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(88, 56),
+                    ),
+                    onPressed: () => setState(() => _eligiendo = !_eligiendo),
+                    child: const Text('A algunos no'),
+                  ),
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(88, 56),
+                    ),
+                    onPressed: () async {
+                      await ref
+                          .read(habeisComidoProvider.notifier)
+                          .responder(
+                            efectiva,
+                            noGustaron: comieron,
+                            comieron: comieron,
+                          );
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              'Guardado: no os gustó. La app lo '
+                              'tendrá en cuenta.',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+                    child: const Text('No'),
+                  ),
+                ],
+              ),
+              if (_eligiendo) ...[
+                const SizedBox(height: 12),
+                const Text(
+                  '¿A quién no le ha gustado? Al resto le guardamos '
+                  'que sí le gustó, como «creo que»: pesa menos que '
+                  'un sí dicho y se corrige en «Lo que ha aprendido».',
+                ),
+                for (final (id, nombre) in quienes)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text('A $nombre no le gustó'),
+                    value: _noGustaron.contains(id),
+                    onChanged: (si) => setState(() {
+                      if (si ?? false) {
+                        _noGustaron.add(id);
+                      } else {
+                        _noGustaron.remove(id);
+                      }
+                    }),
+                  ),
+                const SizedBox(height: 8),
+                const Text('¿Comieron todos? Desmarca a quien no comió:'),
+                for (final (id, nombre) in quienes)
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text('$nombre comió'),
+                    value: !_noComieron.contains(id),
+                    onChanged: (si) => setState(() {
+                      if (si ?? false) {
+                        _noComieron.remove(id);
+                      } else {
+                        _noComieron.add(id);
+                        _noGustaron.remove(id);
+                      }
+                    }),
+                  ),
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size(88, 56),
+                    minimumSize: const Size.fromHeight(56),
                   ),
-                  onPressed: () async {
-                    await ref
-                        .read(habeisComidoProvider.notifier)
-                        .responder(
-                          efectiva,
-                          noGustaron: const {},
-                          comieron: comieron,
-                        );
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Guardado: os gustó a todos. La app lo '
-                            'tendrá en cuenta.',
-                          ),
-                        ),
-                      );
-                    }
-                  },
-                  child: const Text('Sí'),
-                ),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(88, 56),
-                  ),
-                  onPressed: () => setState(() => _eligiendo = !_eligiendo),
-                  child: const Text('A algunos no'),
-                ),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(88, 56),
-                  ),
-                  onPressed: () async {
-                    await ref
-                        .read(habeisComidoProvider.notifier)
-                        .responder(
-                          efectiva,
-                          noGustaron: comieron,
-                          comieron: comieron,
-                        );
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Guardado: no os gustó. La app lo '
-                            'tendrá en cuenta.',
-                          ),
-                        ),
-                      );
-                    }
-                  },
-                  child: const Text('No'),
+                  onPressed: _noGustaron.isEmpty
+                      ? null
+                      : () async {
+                          await ref
+                              .read(habeisComidoProvider.notifier)
+                              .responder(
+                                efectiva,
+                                noGustaron: _noGustaron,
+                                comieron: comieron,
+                                inferirResto: true,
+                              );
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  'Guardado: a '
+                                  '${unirLista([for (final q in quienes)
+                                    if (_noGustaron.contains(q.$1)) q.$2], textos.y)} '
+                                  'no le gustó y al resto sí.',
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                  child: const Text('Guardar'),
                 ),
               ],
-            ),
-            if (_eligiendo) ...[
-              const SizedBox(height: 12),
-              const Text(
-                '¿A quién no le ha gustado? Al resto le guardamos '
-                'que sí le gustó, como «creo que»: pesa menos que '
-                'un sí dicho y se corrige en «Lo que ha aprendido».',
-              ),
-              for (final (id, nombre) in quienes)
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: Text('A $nombre no le gustó'),
-                  value: _noGustaron.contains(id),
-                  onChanged: (si) => setState(() {
-                    if (si ?? false) {
-                      _noGustaron.add(id);
-                    } else {
-                      _noGustaron.remove(id);
-                    }
-                  }),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => ref
+                      .read(habeisComidoProvider.notifier)
+                      .posponer(comida, ref.read(relojProvider).ahora()),
+                  child: Text(textos.ahoraNo),
                 ),
-              const SizedBox(height: 8),
-              const Text('¿Comieron todos? Desmarca a quien no comió:'),
-              for (final (id, nombre) in quienes)
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: Text('$nombre comió'),
-                  value: !_noComieron.contains(id),
-                  onChanged: (si) => setState(() {
-                    if (si ?? false) {
-                      _noComieron.remove(id);
-                    } else {
-                      _noComieron.add(id);
-                      _noGustaron.remove(id);
-                    }
-                  }),
-                ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                ),
-                onPressed: _noGustaron.isEmpty
-                    ? null
-                    : () async {
-                        await ref
-                            .read(habeisComidoProvider.notifier)
-                            .responder(
-                              efectiva,
-                              noGustaron: _noGustaron,
-                              comieron: comieron,
-                              inferirResto: true,
-                            );
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Guardado: a '
-                                '${unirLista([for (final q in quienes)
-                                  if (_noGustaron.contains(q.$1)) q.$2], textos.y)} '
-                                'no le gustó y al resto sí.',
-                              ),
-                            ),
-                          );
-                        }
-                      },
-                child: const Text('Guardar'),
               ),
             ],
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                onPressed: () => ref
-                    .read(habeisComidoProvider.notifier)
-                    .posponer(comida, ref.read(relojProvider).ahora()),
-                child: Text(textos.ahoraNo),
-              ),
-            ),
           ],
         ),
       ),
@@ -502,9 +508,23 @@ Future<void> registrarCocinados(
   List<({Receta receta, List<int> paraIds, List<String> paraNombres})> platos,
 ) async {
   final ahora = ref.read(relojProvider).ahora();
-  final dia = Dia.de(ahora);
+  final dia = Dia.delMomento(ahora);
   final momento = ref.read(peticionProvider).momentoEn(ahora);
   for (final plato in platos) {
+    // Historial: cada plato cocinado queda registrado, también el
+    // segundo; añadir no borra el otro plato del mismo hueco.
+    if (plato.paraIds.isNotEmpty) {
+      await ref
+          .read(repositorioComidasProvider)
+          .anadir(
+            Comida(
+              dia: dia,
+              momento: momento,
+              recetaId: plato.receta.id,
+              comensales: plato.paraIds.toSet(),
+            ),
+          );
+    }
     // Ya cocinado: sale de «A cocinar hoy» y entra en «Habéis comido».
     await ref.read(eleccionProvider.notifier).quitar(plato.receta.id);
     await ref
@@ -523,4 +543,5 @@ Future<void> registrarCocinados(
           ),
         );
   }
+  ref.invalidate(historialProvider);
 }

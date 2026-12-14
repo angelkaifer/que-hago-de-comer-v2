@@ -70,7 +70,7 @@ class PedirPropuestas {
   ///
   /// Args:
   ///   presentes: ids de quienes comen; al menos uno.
-  ///   momento: comida o cena; por defecto, según la hora (corte 17:00).
+  ///   momento: comida o cena; por defecto, según la hora (franjas 04:00-18:30 comida, 18:30-04:00 cena).
   ///   minutosMaximos: tiempo disponible, o null sin límite.
   ///   yaMostradas: recetas ya enseñadas («otras tres»).
   ///   nivelCocinero: nivel de quien cocina, si se sabe.

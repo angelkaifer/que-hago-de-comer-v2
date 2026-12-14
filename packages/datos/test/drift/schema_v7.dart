@@ -91,7 +91,7 @@ class ComensalAlergenos extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES comensales(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES comensales(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> alergeno = GeneratedColumn<String>(
     'alergeno',
@@ -122,7 +122,7 @@ class ComensalAlergenos extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(comensal_id, alergeno)',
+    'PRIMARY KEY (comensal_id, alergeno)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -148,7 +148,7 @@ class Dietas extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES comensales(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES comensales(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> tipo = GeneratedColumn<String>(
     'tipo',
@@ -224,7 +224,7 @@ class Dietas extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['UNIQUE(comensal_id, tipo)'];
+  List<String> get customConstraints => const ['UNIQUE (comensal_id, tipo)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -291,7 +291,7 @@ class DiasEspeciales extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['UNIQUE(fecha, momento)'];
+  List<String> get customConstraints => const ['UNIQUE (fecha, momento)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -422,7 +422,7 @@ class Recetas extends Table with TableInfo {
     true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    $customConstraints: 'NULL REFERENCES recetas(id)ON DELETE SET NULL',
+    $customConstraints: 'NULL REFERENCES recetas(id) ON DELETE SET NULL',
   );
   late final GeneratedColumn<String> estilo = GeneratedColumn<String>(
     'estilo',
@@ -515,9 +515,9 @@ class Recetas extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'CHECK(apta_comida OR apta_cena)',
-    'CHECK(minutos > 0)',
-    'CHECK(raciones > 0)',
+    'CHECK (apta_comida OR apta_cena)',
+    'CHECK (minutos > 0)',
+    'CHECK (raciones > 0)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -534,7 +534,7 @@ class RecetaAlergenos extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> alergeno = GeneratedColumn<String>(
     'alergeno',
@@ -565,7 +565,7 @@ class RecetaAlergenos extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(receta_id, alergeno)',
+    'PRIMARY KEY (receta_id, alergeno)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -582,7 +582,7 @@ class RecetaDietas extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> tipo = GeneratedColumn<String>(
     'tipo',
@@ -612,7 +612,7 @@ class RecetaDietas extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(receta_id, tipo)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (receta_id, tipo)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -700,7 +700,7 @@ class Ingredientes extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> orden = GeneratedColumn<int>(
     'orden',
@@ -725,7 +725,7 @@ class Ingredientes extends Table with TableInfo {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     $customConstraints:
-        'NULL REFERENCES ingredientes_base(id)ON DELETE SET NULL',
+        'NULL REFERENCES ingredientes_base(id) ON DELETE SET NULL',
   );
   @override
   List<GeneratedColumn> get $columns => [id, recetaId, orden, texto, baseId];
@@ -761,7 +761,7 @@ class Pasos extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> orden = GeneratedColumn<int>(
     'orden',
@@ -799,7 +799,9 @@ class Pasos extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(receta_id, orden)'];
+  List<String> get customConstraints => const [
+    'PRIMARY KEY (receta_id, orden)',
+  ];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -815,7 +817,7 @@ class GustosReceta extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES comensales(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES comensales(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> recetaId = GeneratedColumn<int>(
     'receta_id',
@@ -823,7 +825,7 @@ class GustosReceta extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> valor = GeneratedColumn<String>(
     'valor',
@@ -854,7 +856,7 @@ class GustosReceta extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(comensal_id, receta_id)',
+    'PRIMARY KEY (comensal_id, receta_id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -871,7 +873,7 @@ class GustosIngrediente extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES comensales(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES comensales(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> baseId = GeneratedColumn<int>(
     'base_id',
@@ -880,7 +882,7 @@ class GustosIngrediente extends Table with TableInfo {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
     $customConstraints:
-        'NOT NULL REFERENCES ingredientes_base(id)ON DELETE CASCADE',
+        'NOT NULL REFERENCES ingredientes_base(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> valor = GeneratedColumn<String>(
     'valor',
@@ -911,7 +913,7 @@ class GustosIngrediente extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(comensal_id, base_id)',
+    'PRIMARY KEY (comensal_id, base_id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -937,7 +939,7 @@ class Restos extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<double> raciones = GeneratedColumn<double>(
     'raciones',
@@ -1049,7 +1051,7 @@ class Sobras extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> dia = GeneratedColumn<String>(
     'dia',
@@ -1160,7 +1162,7 @@ class Gastos extends Table with TableInfo {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     $customConstraints:
-        'NULL REFERENCES ingredientes_base(id)ON DELETE SET NULL',
+        'NULL REFERENCES ingredientes_base(id) ON DELETE SET NULL',
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -1242,7 +1244,7 @@ class TicketAprendido extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(clave)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (clave)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -1301,7 +1303,7 @@ class ListaCompra extends Table with TableInfo {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     $customConstraints:
-        'NULL REFERENCES ingredientes_base(id)ON DELETE SET NULL',
+        'NULL REFERENCES ingredientes_base(id) ON DELETE SET NULL',
   );
   @override
   List<GeneratedColumn> get $columns => [
@@ -1369,7 +1371,7 @@ class Comidas extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE RESTRICT',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<String> registradaEn = GeneratedColumn<String>(
     'registrada_en',
@@ -1409,7 +1411,7 @@ class Comidas extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['UNIQUE(fecha, momento)'];
+  List<String> get customConstraints => const ['UNIQUE (fecha, momento)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -1425,7 +1427,7 @@ class ComidaComensales extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES comidas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES comidas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> comensalId = GeneratedColumn<int>(
     'comensal_id',
@@ -1433,7 +1435,7 @@ class ComidaComensales extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES comensales(id)ON DELETE RESTRICT',
+    $customConstraints: 'NOT NULL REFERENCES comensales(id) ON DELETE RESTRICT',
   );
   @override
   List<GeneratedColumn> get $columns => [comidaId, comensalId];
@@ -1456,7 +1458,7 @@ class ComidaComensales extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(comida_id, comensal_id)',
+    'PRIMARY KEY (comida_id, comensal_id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -1503,7 +1505,7 @@ class Ajustes extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(clave)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (clave)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -1564,7 +1566,7 @@ class RecetaEtiquetas extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> etiquetaId = GeneratedColumn<int>(
     'etiqueta_id',
@@ -1572,7 +1574,7 @@ class RecetaEtiquetas extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES etiquetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES etiquetas(id) ON DELETE CASCADE',
   );
   @override
   List<GeneratedColumn> get $columns => [recetaId, etiquetaId];
@@ -1595,7 +1597,7 @@ class RecetaEtiquetas extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(receta_id, etiqueta_id)',
+    'PRIMARY KEY (receta_id, etiqueta_id)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -1613,7 +1615,7 @@ class Despensa extends Table with TableInfo {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     $customConstraints:
-        'NOT NULL REFERENCES ingredientes_base(id)ON DELETE CASCADE',
+        'NOT NULL REFERENCES ingredientes_base(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> estado = GeneratedColumn<String>(
     'estado',
@@ -1674,8 +1676,8 @@ class Despensa extends Table with TableInfo {
 
   @override
   List<String> get customConstraints => const [
-    'PRIMARY KEY(base_id)',
-    'CHECK(confianza >= 0 AND confianza <= 1)',
+    'PRIMARY KEY (base_id)',
+    'CHECK (confianza >= 0 AND confianza <= 1)',
   ];
   @override
   bool get dontWriteConstraints => true;
@@ -1701,7 +1703,7 @@ class Senales extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES comensales(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES comensales(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> recetaId = GeneratedColumn<int>(
     'receta_id',
@@ -1709,7 +1711,7 @@ class Senales extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<String> tipo = GeneratedColumn<String>(
     'tipo',
@@ -1786,7 +1788,7 @@ class PropuestasMostradas extends Table with TableInfo {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES recetas(id)ON DELETE CASCADE',
+    $customConstraints: 'NOT NULL REFERENCES recetas(id) ON DELETE CASCADE',
   );
   late final GeneratedColumn<int> posicion = GeneratedColumn<int>(
     'posicion',

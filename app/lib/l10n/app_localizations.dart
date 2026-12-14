@@ -795,7 +795,7 @@ abstract class Textos {
   /// No description provided for @enEstePaso.
   ///
   /// In es, this message translates to:
-  /// **'En este paso'**
+  /// **'Ingredientes en este paso:'**
   String get enEstePaso;
 
   /// No description provided for @iniciar.

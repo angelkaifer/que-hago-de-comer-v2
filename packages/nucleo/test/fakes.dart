@@ -109,6 +109,24 @@ class MemoriaComidas implements RepositorioComidas {
   }
 
   @override
+  Future<void> anadir(Comida comida) async {
+    datos
+      ..removeWhere(
+        (c) =>
+            c.dia == comida.dia &&
+            c.momento == comida.momento &&
+            c.recetaId == comida.recetaId,
+      )
+      ..add(comida);
+  }
+
+  @override
+  Future<void> borrarPlato(Dia dia, Momento momento, int recetaId) async =>
+      datos.removeWhere(
+        (c) => c.dia == dia && c.momento == momento && c.recetaId == recetaId,
+      );
+
+  @override
   Future<void> borrar(Dia dia, Momento momento) async =>
       datos.removeWhere((c) => c.dia == dia && c.momento == momento);
 
@@ -181,6 +199,12 @@ class MemoriaDespensa implements RepositorioDespensa {
 }
 
 class MemoriaSenales implements RepositorioSenales {
+  @override
+  Future<void> borrarHoyNo(int recetaId, Dia dia) async => datos.removeWhere(
+    (s) =>
+        s.recetaId == recetaId && s.fecha == dia && s.tipo == TipoSenal.hoyNo,
+  );
+
   final List<Senal> datos = [];
   final List<PropuestaMostrada> vistas = [];
 

@@ -8,20 +8,18 @@ import 'package:que_hago_de_comer/ajustes/preferencia_tema.dart';
 import 'ayudantes.dart';
 
 void main() {
-  testWidgets(
-    'Hoy muestra la fecha en español y la comida antes de las 17:00',
-    (tester) async {
-      await abrir(tester, DateTime(2026, 12, 11, 13, 30), comensales: familia);
+  testWidgets('Hoy sin textos de cabecera y comida en su franja', (
+    tester,
+  ) async {
+    await abrir(tester, DateTime(2026, 12, 11, 13, 30), comensales: familia);
 
-      expect(find.text('Viernes, 11 de diciembre'), findsOneWidget);
-      expect(find.text('¿Qué hago de comer?'), findsOneWidget);
-      await buscar(tester, find.text('Para la comida de hoy'));
-      expect(find.text('Para la comida de hoy'), findsOneWidget);
-      expect(find.byType(SegmentedButton<Momento>), findsNothing);
-    },
-  );
+    expect(find.text('Viernes, 11 de diciembre'), findsNothing);
+    await buscar(tester, find.text('Para la comida de hoy'));
+    expect(find.text('Para la comida de hoy'), findsOneWidget);
+    expect(find.byType(SegmentedButton<Momento>), findsNothing);
+  });
 
-  testWidgets('desde las 17:00 propone la cena', (tester) async {
+  testWidgets('desde las 18:30 propone la cena', (tester) async {
     await abrir(tester, DateTime(2026, 12, 11, 20, 0), comensales: familia);
 
     await buscar(tester, find.text('Para la cena de hoy'));
@@ -68,7 +66,7 @@ void main() {
     await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
 
     await tocar(tester, find.text('Dame tres ideas'));
-    expect(find.text('Para la comida de hoy'), findsOneWidget);
+    expect(find.text('Hoy en la mesa'), findsOneWidget);
     expect(find.text('Carmen y Lucía'), findsOneWidget);
     // Tres tarjetas con foto: en pantalla cabe la primera y parte de la
     // segunda; «Otras tres» está tras la tercera.
@@ -88,9 +86,10 @@ void main() {
     expect(find.text(primera), findsNothing);
 
     await tocar(tester, find.text('Hacemos esta').first);
-    // Si la idea deja a Lucía fuera, avisa por nombre antes de apuntar.
+    // Directo a la receta sin suponer elección; se apunta desde ahí.
+    expect(find.text('Apuntada como comida de hoy'), findsNothing);
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     if (find.text('Apuntarlo así').evaluate().isNotEmpty) {
-      expect(find.textContaining('Lucía no podría comerlo'), findsWidgets);
       await tocar(tester, find.text('Apuntarlo así'));
     }
     expect(find.text('Apuntada como comida de hoy'), findsOneWidget);
@@ -98,22 +97,29 @@ void main() {
     expect(find.text('Ingredientes'), findsOneWidget);
 
     await tocar(tester, find.text('Deshacer'));
+    expect(find.textContaining('Apuntar como comida de hoy'), findsOneWidget);
+    await tocar(tester, find.text('Volver a inicio sin perder la idea'));
+    await buscar(tester, find.text('Dame tres ideas'));
     expect(find.text('Dame tres ideas'), findsOneWidget);
     expect(find.text('Esta semana'), findsNothing);
   });
 
-  testWidgets('lo apuntado aparece en «Esta semana»', (tester) async {
+  testWidgets('elegir idea va a la receta sin suponer elección', (
+    tester,
+  ) async {
     await abrir(tester, DateTime(2026, 12, 11, 13), comensales: familia);
 
     await tocar(tester, find.text('Dame tres ideas'));
     await tocar(tester, find.text('Hacemos esta').first);
-    if (find.text('Apuntarlo así').evaluate().isNotEmpty) {
-      await tocar(tester, find.text('Apuntarlo así'));
-    }
+    // Directo a la receta, sin apuntarla todavía como comida.
+    expect(find.textContaining('Apuntada como'), findsNothing);
+    await buscar(tester, find.text('Ingredientes'));
+    expect(find.text('Ingredientes'), findsOneWidget);
     await tocar(tester, find.byType(BackButton));
 
-    expect(find.text('Esta semana'), findsOneWidget);
-    expect(find.text('Hoy, comida'), findsOneWidget);
+    // Ni «Esta semana» ni historial en Ideas de hoy.
+    expect(find.text('Esta semana'), findsNothing);
+    expect(find.text('Historial'), findsNothing);
   });
 
   testWidgets('la barra inferior lleva a cada sección', (tester) async {

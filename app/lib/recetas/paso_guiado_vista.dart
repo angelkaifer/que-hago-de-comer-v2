@@ -18,7 +18,9 @@ Duration? duracionDe(PasoVisible p) => p.duracion ?? duracionEnPaso(p.texto);
 /// Returns:
 ///   Las cantidades del paso.
 List<String> cantidadesDe(PasoVisible p, List<String> lineas, double factor) =>
-    p.ingredientes.isNotEmpty
+    p.esPrevio
+    ? const []
+    : p.ingredientes.isNotEmpty
     ? [for (final i in p.ingredientes) escalarIngrediente(i, factor)]
     : [
         for (final j in ingredientesDelPaso(p.texto, lineas))

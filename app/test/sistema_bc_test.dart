@@ -26,12 +26,14 @@ double _contraste(Color a, Color b) {
 void main() {
   group('sistema B claro y C oscuro', () {
     test('colores y radios son los de cada sistema', () {
-      expect(Paleta.claro.fondo, const Color(0xFFFFFFFF));
-      expect(Paleta.claro.acento, const Color(0xFF15803D));
-      expect(Paleta.claro.radio, 12);
-      expect(Paleta.oscuro.fondo, const Color(0xFF171310));
-      expect(Paleta.oscuro.acento, const Color(0xFFF59E0B));
-      expect(Paleta.oscuro.radio, 24);
+      // Editorial: crema más que blanco y azul noche.
+      expect(Paleta.claro.fondo, const Color(0xFFF0E2CC));
+      expect(Paleta.claro.superficie, const Color(0xFFF8F0DF));
+      expect(Paleta.claro.acento, const Color(0xFF12263A));
+      expect(Paleta.claro.radio, 20);
+      expect(Paleta.oscuro.fondo, const Color(0xFF1C1917));
+      expect(Paleta.oscuro.acento, const Color(0xFF93C5FD));
+      expect(Paleta.oscuro.radio, Paleta.claro.radio);
       expect(temaClaro.brightness, Brightness.light);
       expect(temaOscuro.brightness, Brightness.dark);
       expect(temaClaro.scaffoldBackgroundColor, Paleta.claro.fondo);
@@ -49,6 +51,11 @@ void main() {
         expect(_contraste(c.sobreAcento, c.acento), greaterThanOrEqualTo(4.5));
         expect(_contraste(c.texto, c.superficie), greaterThanOrEqualTo(4.5));
         expect(_contraste(c.aviso, c.fondo), greaterThanOrEqualTo(4.5));
+        expect(_contraste(c.positivo, c.fondo), greaterThanOrEqualTo(4.5));
+        expect(
+          _contraste(c.textoSecundario, c.superficie),
+          greaterThanOrEqualTo(4.5),
+        );
       }
     });
 
@@ -163,10 +170,11 @@ void main() {
     await tocar(tester, find.text('Lentejas estofadas'));
     await tocar(tester, find.text('Empezar a cocinar'));
     await tocar(tester, find.text('Empezar'));
-    // Primer paso (higiene por la alergia): sin foto acorde, sin foto.
+    // Aviso previo de alergia: no es un paso de la receta.
+    expect(find.textContaining('AVISO PREVIO'), findsOneWidget);
     expect(find.byType(FotoDelPaso), findsNothing);
-    expect(find.text('Mi foto de este paso'), findsOneWidget);
     await tocar(tester, find.text('Hecho, siguiente paso'));
-    expect(find.textContaining('PASO 2 DE'), findsOneWidget);
+    // Preparación fusionada como paso 1.
+    expect(find.textContaining('PASO 1 DE'), findsOneWidget);
   });
 }

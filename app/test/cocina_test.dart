@@ -76,14 +76,18 @@ void main() {
     expect(find.text('Antes de empezar'), findsOneWidget);
     await tocar(tester, find.text('Empezar'));
 
-    // Lucía es alérgica al gluten: primero, el paso de higiene.
+    // Lucía es alérgica al gluten: primero, el aviso previo, que no
+    // es un paso de la receta ni lleva ingredientes.
+    expect(find.textContaining('AVISO PREVIO'), findsOneWidget);
+    expect(find.textContaining('Hay alergia a gluten'), findsOneWidget);
+    await tocar(tester, find.text('Hecho, siguiente paso'));
+    // Después, la preparación fusionada como paso 1.
     final total = RegExp(r'PASO 1 DE (\d+)');
     final cabecera = find.textContaining(total);
     expect(cabecera, findsOneWidget);
     final pasos = int.parse(
       total.firstMatch((tester.widget<Text>(cabecera)).data!)!.group(1)!,
     );
-    expect(find.textContaining('Hay alergia a gluten'), findsOneWidget);
     await tocar(tester, find.text('Hecho, siguiente paso'));
     await tocar(tester, find.byTooltip('Leer el paso en voz alta'));
     expect(voz.leidos.single, startsWith('Paso 2 de $pasos.'));
@@ -130,7 +134,7 @@ void main() {
       findsOne,
     );
     await tocar(tester, find.widgetWithText(ChoiceChip, 'Fácil'));
-    await tocar(tester, find.text('Apuntar como comida de hoy'));
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     await esperarA(tester, find.text('Apuntada como comida de hoy'));
 
     final (
@@ -213,9 +217,12 @@ void main() {
       ),
       '1',
     );
-    // Al terminar se vuelve al inicio, no a la receta recién cocinada.
+    // Al terminar se vuelve al inicio; tras cocinar, «Dame tres
+    // ideas» desaparece y queda la tarjeta de lo comido.
     await tocar(tester, find.text('Volver al inicio'));
-    expect(find.text('Dame tres ideas'), findsOneWidget);
+    expect(find.text('Dame tres ideas'), findsNothing);
+    await buscar(tester, find.textContaining('Habéis comido'));
+    expect(find.textContaining('Habéis comido'), findsWidgets);
   });
 
   testWidgets('sin nadie marcado en «¿Para quién?» no deja apuntar', (
@@ -227,14 +234,14 @@ void main() {
     await tocar(tester, find.text('Lucía'));
     expect(find.text('Nadie marcado'), findsOneWidget);
 
-    await tocar(tester, find.text('Apuntar como comida de hoy'));
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     expect(find.text('Para empezar, elige para quién es.'), findsWidgets);
     await tocar(tester, find.text('Empezar a cocinar'));
     expect(find.text('Para empezar, elige para quién es.'), findsWidgets);
     expect(find.text('Antes de empezar'), findsNothing);
 
     await tocar(tester, find.text('Carmen'));
-    await tocar(tester, find.text('Apuntar como comida de hoy'));
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     await esperarA(tester, find.text('Deshacer'));
     final comida = await tester.runAsync(
       () => RepositorioComidasSql(db).en(Dia.de(hoy), Momento.comida),
@@ -247,7 +254,7 @@ void main() {
   ) async {
     await abrir(tester, hoy);
     await abrirLentejas(tester);
-    await tocar(tester, find.text('Apuntar como comida de hoy'));
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     expect(
       find.textContaining('No hay comensales registrados por el momento'),
       findsOneWidget,
@@ -259,12 +266,12 @@ void main() {
     final db = await abrir(tester, hoy, comensales: familia);
     await abrirLentejas(tester);
 
-    await tocar(tester, find.text('Apuntar como comida de hoy'));
+    await tocar(tester, find.textContaining('Apuntar como comida de hoy'));
     await esperarA(tester, find.text('Deshacer'));
     expect(find.text('Apuntada como comida de hoy'), findsOneWidget);
 
     await tocar(tester, find.text('Deshacer'));
-    await esperarA(tester, find.text('Apuntar como comida de hoy'));
+    await esperarA(tester, find.textContaining('Apuntar como comida de hoy'));
     expect(
       await tester.runAsync(
         () => RepositorioComidasSql(db).en(Dia.de(hoy), Momento.comida),

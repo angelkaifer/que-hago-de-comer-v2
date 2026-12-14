@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nucleo/nucleo.dart';
 
@@ -72,9 +71,6 @@ class _HoyState extends ConsumerState<HoyPantalla> {
     final textos = Textos.of(context);
     final tema = Theme.of(context);
     final ahora = ref.watch(relojProvider).ahora();
-    final fecha = toBeginningOfSentenceCase(
-      DateFormat("EEEE, d 'de' MMMM", 'es').format(ahora),
-    );
     return Scaffold(
       body: SafeArea(
         child: Cargando(
@@ -86,33 +82,10 @@ class _HoyState extends ConsumerState<HoyPantalla> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          fecha,
-                          style: tema.textTheme.bodyMedium?.copyWith(
-                            color: tema.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          textos.appTitulo,
-                          style: tema.textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          textos.promesa,
-                          style: tema.textTheme.bodyMedium?.copyWith(
-                            color: tema.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        if (ref.watch(perfilProvider).value case final perfil?
-                            when perfil.nombre.isNotEmpty) ...[
-                          const SizedBox(height: 4),
-                          Text(switch (perfil.trato) {
+                    child: Text(
+                      switch (ref.watch(perfilProvider).value) {
+                        final perfil? when perfil.nombre.isNotEmpty =>
+                          switch (perfil.trato) {
                             Trato.directo => textos.saludoDirecto(
                               perfil.nombre,
                             ),
@@ -120,9 +93,12 @@ class _HoyState extends ConsumerState<HoyPantalla> {
                               perfil.nombre,
                             ),
                             Trato.conHumor => textos.saludoHumor(perfil.nombre),
-                          }, style: tema.textTheme.bodyMedium),
-                        ],
-                      ],
+                          },
+                        _ => textos.appTitulo,
+                      },
+                      style: tema.textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   const CampanaAvisos(),
@@ -185,6 +161,29 @@ class _Formulario extends ConsumerWidget {
         : (perfil != null && perfil.nombre.isNotEmpty
               ? perfil.tiempoPara(ahora)
               : peticion.minutos);
+    // Ya comido en esta franja: desaparecen tiempo, «dame tres
+    // ideas», añadir plato y menú; queda la tarjeta «Habéis comido»
+    // con el plato y, cuando toca, si gustó a cada uno. Cuenta como
+    // comido haber pasado por cocinar (cola de «Habéis comido») o
+    // que haya pasado la hora fijada de comida o cena.
+    final momentoAhora = peticion.momentoEn(ahora);
+    final diaAhora = Dia.delMomento(ahora);
+    final cola = ref.watch(habeisComidoProvider).value ?? const [];
+    final cocinado = cola.any(
+      (c) => c.dia == diaAhora && c.momento == momentoAhora,
+    );
+    final horaFijada = perfil == null
+        ? null
+        : (momentoAhora == Momento.comida
+              ? perfil.horaComida
+              : perfil.horaCena);
+    final pasadaHora =
+        horaFijada != null &&
+        perfil!.nombre.isNotEmpty &&
+        ahora.hour * 60 + ahora.minute > horaFijada.$1 * 60 + horaFijada.$2 &&
+        // De madrugada la cena es la del día anterior: su hora ya pasó.
+        !(momentoAhora == Momento.cena && ahora.hour < 4);
+    if (cocinado || pasadaHora) return const SizedBox.shrink();
     final presentes = ref.watch(presentesProvider);
     final sencillo = ref.watch(modoSencilloProvider).value ?? false;
     final todos = ref.watch(comensalesTodosProvider).value ?? comensales;
@@ -195,8 +194,8 @@ class _Formulario extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 16),
-        // Sin selector comida/cena: manda el tramo fijo del día
-        // (comida antes de las 17:00, cena desde esa hora).
+        // Sin selector comida/cena: mandan las franjas fijas
+        // (comida 04:00-18:30, cena 18:30-04:00).
         Center(
           child: Chip(
             avatar: Icon(
@@ -311,21 +310,6 @@ class _Formulario extends ConsumerWidget {
             ),
           ],
         ),
-        const _Semana(),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton.icon(
-            onPressed: () => context.push('/historial'),
-            icon: const Icon(Icons.history),
-            label: Text(textos.navHistorial),
-          ),
-        ),
-        Text(
-          textos.confianzaIdeas,
-          style: tema.textTheme.bodySmall?.copyWith(
-            color: tema.colorScheme.onSurfaceVariant,
-          ),
-        ),
       ],
     );
   }
@@ -364,35 +348,6 @@ class _DiaEspecial extends ConsumerWidget {
   }
 }
 
-class _Semana extends ConsumerWidget {
-  const _Semana();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final textos = Textos.of(context);
-    final hoy = Dia.de(ref.watch(relojProvider).ahora());
-    final semana = ref.watch(historialProvider(7)).value ?? const [];
-    if (semana.isEmpty) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TituloBloque(textos.estaSemana),
-        for (final (:comida, :titulo) in semana)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(titulo),
-            subtitle: Text(
-              comida.momento == Momento.comida
-                  ? textos.huecoComida(nombreDia(textos, hoy, comida.dia))
-                  : textos.huecoCena(nombreDia(textos, hoy, comida.dia)),
-            ),
-            onTap: () => context.push('/receta/${comida.recetaId}'),
-          ),
-      ],
-    );
-  }
-}
-
 /// Añadir un plato desde el formulario de Hoy, con el aviso por nombre
 /// de quién no podría comerlo y su segundo plato si se quiere.
 Future<void> _anadirPlatoDesde(BuildContext context, WidgetRef ref) async {
@@ -417,6 +372,12 @@ Future<void> _anadirPlatoDesde(BuildContext context, WidgetRef ref) async {
     dia: dia,
     dietasPropias: dietasPropias,
     patronesPorComensal: patrones,
+    yaConPlato: {
+      for (final plato
+          in ref.read(eleccionProvider).value?.especiales ??
+              const <PlatoElegido>[])
+        ...plato.paraIds,
+    },
   );
   if (confirmacion == null || !context.mounted) return;
   final limite = limitePlatos(todos.where((c) => c.activo).toList(), dia);

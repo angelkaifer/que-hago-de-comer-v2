@@ -634,6 +634,14 @@ class _HuecoMenu extends ConsumerWidget {
                 Text('Primero: ${primero.titulo}'),
               if (recetas[hueco.postreId] case final postre?)
                 Text('Postre: ${postre.titulo}'),
+              if (recetas[hueco.aparteId] case final aparte?)
+                Text(
+                  'Para ${hueco.apartePara.join(' y ')}, plato aparte: '
+                  '${aparte.titulo}',
+                  style: tema.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
             ],
             Wrap(
               alignment: WrapAlignment.end,
@@ -1034,8 +1042,37 @@ class DietasPantalla extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
-          Text('Cada comensal, su dieta', style: tema.textTheme.headlineSmall),
-          const SizedBox(height: 4),
+          Row(
+            children: [
+              Icon(
+                Icons.restaurant_menu_outlined,
+                size: 36,
+                color: tema.colorScheme.primary,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Cada comensal, su dieta',
+                  style: tema.textTheme.headlineSmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (icono, texto) in [
+                (Icons.eco_outlined, 'Vegetariana y vegana'),
+                (Icons.no_food_outlined, 'Sin cerdo'),
+                (Icons.health_and_safety_outlined, 'Alergias aparte'),
+                (Icons.edit_note_outlined, 'Dieta propia'),
+              ])
+                Chip(avatar: Icon(icono, size: 18), label: Text(texto)),
+            ],
+          ),
+          const SizedBox(height: 12),
           const Text(
             'Si una persona decide hacer una dieta, sigue usando la app '
             'y la app le ayuda a llevarla. Las decisiones alimenticias '
@@ -1183,8 +1220,29 @@ class _DietasComensal extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(comensal.nombre, style: tema.textTheme.titleMedium),
-            const SizedBox(height: 8),
+            Row(
+              children: [
+                CircleAvatar(
+                  child: Text(
+                    comensal.nombre.isEmpty
+                        ? '?'
+                        : comensal.nombre[0].toUpperCase(),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    comensal.nombre,
+                    style: tema.textTheme.titleLarge,
+                  ),
+                ),
+                if (decisiones.isNotEmpty ||
+                    patrones.containsKey(comensal.id) ||
+                    propias.isNotEmpty)
+                  const Icon(Icons.check_circle_outline),
+              ],
+            ),
+            const SizedBox(height: 12),
             const Text('Decisiones alimenticias'),
             const SizedBox(height: 4),
             Wrap(

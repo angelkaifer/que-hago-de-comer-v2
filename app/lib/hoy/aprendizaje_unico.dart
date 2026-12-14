@@ -554,6 +554,9 @@ class VistaAprendizajeUnico extends ConsumerWidget {
       borrados: ref.watch(aprendizajeBorradosProvider).value ?? const {},
       inferidos: ref.watch(gustosInferidosProvider).value ?? const [],
     );
+    // Sin tarjeta «cosas que creo» en la pantalla de la usuaria
+    // (elección Editorial de Angel): revisar lo pendiente es un
+    // botón discreto, sin titular que pese.
     final pendientes = [
       for (final a in aprendizajes)
         if (a.porAprobar) a,
@@ -580,48 +583,6 @@ class VistaAprendizajeUnico extends ConsumerWidget {
           'Manda lo que digas tú: aprobar, corregir o borrar es un '
           'toque, y nunca es obligatorio para seguir usando la app.',
         ),
-        if (pendientes.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Card(
-            color: tema.brightness == Brightness.dark
-                ? const Color(0xFF4A3A12)
-                : const Color(0xFFFFF3D6),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    pendientes.length == 1
-                        ? '1 cosa que creo · ¿la revisamos?'
-                        : '${pendientes.length} cosas que creo · '
-                              '¿las revisamos?',
-                    style: tema.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Lo deducido pesa poco hasta que digas que es '
-                    'verdad. Revisamos de 5 en 5, una a una, y '
-                    'puedes saltar o parar cuando quieras.',
-                  ),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(56),
-                    ),
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) =>
-                            _RevisionPendientes(pendientes: pendientes),
-                      ),
-                    ),
-                    child: const Text('Revisar lo que creo'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
         const SizedBox(height: 16),
         FilledButton.icon(
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(64)),
@@ -633,7 +594,15 @@ class VistaAprendizajeUnico extends ConsumerWidget {
           icon: const Icon(Icons.favorite_outline),
           label: const Text('Alimentar lo que la app aprende'),
         ),
-
+        if (pendientes.isNotEmpty)
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => _RevisionPendientes(pendientes: pendientes),
+              ),
+            ),
+            child: const Text('Revisar lo que creo'),
+          ),
         const SizedBox(height: 16),
         for (final grupo in GrupoAprendizaje.values) ...[
           Builder(

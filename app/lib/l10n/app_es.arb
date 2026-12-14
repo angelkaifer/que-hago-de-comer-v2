@@ -235,7 +235,7 @@
       }
     }
   },
-  "enEstePaso": "En este paso",
+  "enEstePaso": "Ingredientes en este paso:",
   "iniciar": "Iniciar",
   "pausar": "Pausar",
   "temporizadorDe": "Temporizador de {tiempo}",

@@ -159,4 +159,5 @@ PasoVisible _conFase(
   higiene: v.higiene,
   criticos: criticos,
   ingredientes: v.ingredientes,
+  esPrevio: v.esPrevio,
 );

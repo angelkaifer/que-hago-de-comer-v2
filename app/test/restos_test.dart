@@ -114,6 +114,7 @@ void main() {
     final primera = comida!.recetaId;
     expect(restos.map((r) => r.recetaId), contains(primera));
 
+    await tocar(tester, find.text('Casa').last);
     await tocar(tester, find.text('Historial'));
     expect(find.textContaining('y el resto de'), findsOneWidget);
     expect(

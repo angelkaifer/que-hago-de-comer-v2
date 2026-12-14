@@ -86,7 +86,16 @@ class RegistrarComida {
       }
     }
     final previa = await comidas.en(dia, momento);
-    await comidas.guardar(
+    // Cambiar el común sustituye el común anterior, pero no borra
+    // el plato aparte de quien no podía comerlo: conviven en el
+    // historial. El aparte es el plato cuyos comensales no se
+    // solapan con los de este apunte.
+    if (previa != null &&
+        previa.recetaId != recetaId &&
+        previa.comensales.intersection(presentes).isNotEmpty) {
+      await comidas.borrarPlato(dia, momento, previa.recetaId);
+    }
+    await comidas.anadir(
       Comida(
         dia: dia,
         momento: momento,
@@ -146,6 +155,10 @@ class AnotarGesto {
   ///   dia: día del gesto.
   Future<void> hoyNo(int recetaId, Set<int> presentes, Dia dia) =>
       _anotar(recetaId, presentes, dia, TipoSenal.hoyNo);
+
+  /// Deshace el «hoy no» de hoy: la idea vuelve y no queda señal.
+  Future<void> deshacerHoyNo(int recetaId, Dia dia) =>
+      senales.borrarHoyNo(recetaId, dia);
 
   /// Se llegó al final del modo cocina.
   ///

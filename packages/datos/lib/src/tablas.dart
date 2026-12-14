@@ -222,8 +222,10 @@ class Comidas extends Table {
   TextColumn get registradaEn => text()();
 
   @override
+  // Un hueco puede tener dos platos: el común y el aparte de quien
+  // no podía comerlo. Único por plato, no por hueco.
   List<Set<Column<Object>>> get uniqueKeys => [
-    {fecha, momento},
+    {fecha, momento, recetaId},
   ];
 }
 

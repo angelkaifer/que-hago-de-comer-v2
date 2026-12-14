@@ -447,6 +447,9 @@ void main() {
     await tocar(tester, find.text('Lentejas estofadas'));
     await tocar(tester, find.text('Empezar a cocinar'));
     await tocar(tester, find.text('Empezar'));
+    // Aviso previo de alergia antes del paso 1.
+    expect(find.textContaining('AVISO PREVIO'), findsOneWidget);
+    await tocar(tester, find.text('Hecho, siguiente paso'));
     expect(find.textContaining('PASO 1 DE'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

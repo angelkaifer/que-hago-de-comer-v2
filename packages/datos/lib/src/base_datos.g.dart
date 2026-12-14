@@ -6968,7 +6968,7 @@ class $ComidasTable extends Comidas with TableInfo<$ComidasTable, FilaComida> {
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
   List<Set<GeneratedColumn>> get uniqueKeys => [
-    {fecha, momento},
+    {fecha, momento, recetaId},
   ];
   @override
   FilaComida map(Map<String, dynamic> data, {String? tablePrefix}) {

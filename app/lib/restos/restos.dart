@@ -271,13 +271,11 @@ class QueTalControlador extends AsyncNotifier<List<QueTal>> {
 
   /// Programa la pregunta para una receta recién cocinada.
   ///
-  /// Siempre se programa también la notificación, haya o no avisos
-  /// diarios de comida y cena: el «¿qué tal?» es lo que alimenta los
-  /// gustos y los restos, y no puede depender de otro ajuste. Si aún no
-  /// hay permiso de notificaciones, se pide ahora, al terminar de
-  /// cocinar, que es cuando se entiende para qué es. Si no se da, queda
-  /// la tarjeta de Hoy y la de Avisos, y los restos se pueden anotar
-  /// igualmente a mano.
+  /// Se programa también la notificación si el permiso ya está dado.
+  /// El permiso se pide al configurar el perfil, con su explicación,
+  /// nunca de sorpresa al terminar de cocinar y entrar en «Recuerda».
+  /// Sin permiso queda la tarjeta de Hoy y la de Avisos, y los restos
+  /// se pueden anotar igualmente a mano.
   ///
   /// Args:
   ///   receta: receta cocinada.
@@ -293,7 +291,6 @@ class QueTalControlador extends AsyncNotifier<List<QueTal>> {
     final textos = lookupTextos(const Locale('es'));
     try {
       final avisos = ref.read(avisosProvider);
-      if (!await avisos.pedirPermiso()) return;
       await avisos.programarUnaVez(
         // Un id por receta: con dos platos suenan los dos avisos.
         idAvisoQueTal + receta.id,

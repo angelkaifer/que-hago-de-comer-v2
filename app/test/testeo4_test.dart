@@ -54,8 +54,8 @@ void main() {
     final etiqueta = find.text('Ideas de hoy');
     expect(etiqueta, findsOneWidget);
     final centroEtiqueta = tester.getCenter(etiqueta);
-    // Primer quinto de la barra: su centro es 412/10.
-    expect(centroEtiqueta.dx, closeTo(412 / 10, 2));
+    // Pestaña central: su centro es 412/2.
+    expect(centroEtiqueta.dx, closeTo(412 / 2, 2));
     final icono = find.byIcon(Icons.restaurant);
     expect(tester.getCenter(icono).dx, closeTo(centroEtiqueta.dx, 2));
   });
@@ -400,7 +400,7 @@ void main() {
     expect(guardado, contains('pollo'));
     // Saltar no reaparece en la sesión: la siguiente es otra pregunta.
     await tocar(tester, find.text('Siguiente'));
-    expect(find.text('¿Qué entra más en casa?'), findsOneWidget);
+    expect(find.text('¿Cuál te gusta más?'), findsOneWidget);
     await tocar(tester, find.text('Saltar y lo hacemos otro día'));
     expect(find.text('¿Qué texturas os gustan?'), findsOneWidget);
   });
@@ -735,7 +735,7 @@ void main() {
     await tocar(tester, find.text('Casa'));
     await tocar(tester, find.text('Lo que ha aprendido de tu familia'));
     expect(find.text('Tu casa de un vistazo'), findsOneWidget);
-    expect(find.textContaining('2 cosas que creo'), findsOneWidget);
+    expect(find.textContaining('cosas que creo'), findsNothing);
     expect(find.textContaining('Gustos ·'), findsOneWidget);
     expect(find.textContaining('Lo que nunca entra ·'), findsOneWidget);
     expect(find.textContaining('Cocina y tiempo ·'), findsOneWidget);

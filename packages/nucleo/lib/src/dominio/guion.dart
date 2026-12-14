@@ -297,6 +297,7 @@ class PasoVisible {
     this.higiene,
     this.criticos = const [],
     this.ingredientes = const [],
+    this.esPrevio = false,
   });
 
   /// Lo que hay que hacer.
@@ -334,6 +335,10 @@ class PasoVisible {
 
   /// Cantidades de este paso.
   final List<String> ingredientes;
+
+  /// Paso previo a la receta (aviso de alergias): no es un paso de
+  /// ningún plato, no lleva ingredientes y no se numera como paso.
+  final bool esPrevio;
 
   /// Duración como [Duration], si tiene.
   Duration? get duracion =>
@@ -419,6 +424,7 @@ PasoVisible? pasoAlergias(Set<Alergeno> alergenos, Set<Alergeno> recetaLleva) {
   final nombres = [for (final a in alergenos) a.etiqueta.toLowerCase()]..sort();
   final enLaReceta = alergenos.intersection(recetaLleva);
   return PasoVisible(
+    esPrevio: true,
     texto:
         'Hay alergia a ${_enumerar(nombres)} en la mesa. Antes de empezar, '
         'lávate las manos y limpia la encimera, la tabla y los utensilios.',

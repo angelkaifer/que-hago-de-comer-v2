@@ -233,8 +233,11 @@ Future<ConfirmacionApunte?> confirmarApunte(
   required Dia dia,
   List<DietaPropia> dietasPropias = const [],
   Map<int, PatronAlimentario> patronesPorComensal = const {},
+  Set<int> yaConPlato = const {},
 }) async {
   final textos = Textos.of(context);
+  // Quien ya tiene su plato aparte elegido no vuelve a salir en el
+  // aviso: no está olvidado, tiene su segundo plato.
   final fuera = quienesNoPuedenComer(
     receta,
     presentes,
@@ -246,10 +249,17 @@ Future<ConfirmacionApunte?> confirmarApunte(
     for (final c in presentes)
       if (!fuera.any((f) => f.$1.id == c.id)) c.id,
   };
-  if (fuera.isEmpty) return (pueden: pueden, anadirOtro: false);
-  final nombres = unirLista([for (final f in fuera) f.$1.nombre], textos.y);
+  final fueraSinPlato = [
+    for (final f in fuera)
+      if (!yaConPlato.contains(f.$1.id)) f,
+  ];
+  if (fueraSinPlato.isEmpty) return (pueden: pueden, anadirOtro: false);
+  final nombres = unirLista([
+    for (final f in fueraSinPlato) f.$1.nombre,
+  ], textos.y);
   final motivos = [
-    for (final (comensal, motivo) in fuera) '${comensal.nombre} $motivo',
+    for (final (comensal, motivo) in fueraSinPlato)
+      '${comensal.nombre} $motivo',
   ].join('; ');
   final anadirOtro = await showDialog<bool>(
     context: context,

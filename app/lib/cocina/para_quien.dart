@@ -150,24 +150,97 @@ class ParaQuien extends ConsumerWidget {
                 ),
               ),
             ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
+          // Compacto: una pastilla por comensal en vez de una fila
+          // larga por persona; con 4 en casa ya no hay scroll
+          // infinito hasta llegar a lo reseñable.
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final c in todos)
+                FilterChip(
+                  avatar: Icon(
+                    alergenosPara(c, receta).isNotEmpty
+                        ? Icons.warning_amber_rounded
+                        : Icons.person_outline,
+                    size: 18,
+                  ),
+                  label: Text(c.nombre),
+                  selected:
+                      marcados.contains(c.id) &&
+                      !(bloquearAlergicos &&
+                          alergenosPara(c, receta).isNotEmpty),
+                  onSelected:
+                      bloquearAlergicos && alergenosPara(c, receta).isNotEmpty
+                      ? null
+                      : (_) => alternar(c.id),
+                ),
+            ],
+          ),
           for (final c in todos)
-            _Fila(
-              comensal: c,
-              marcado: marcados.contains(c.id),
-              alergenos: alergenosPara(c, receta),
-              bloqueado:
-                  bloquearAlergicos && alergenosPara(c, receta).isNotEmpty,
-              noCome: unirLista([
-                for (final b in bases)
-                  if (porIngrediente[(c.id, b)] == GustoIngrediente.noLoCome)
-                    ?catalogo[b],
-              ], textos.y),
-              gusto: conGustos ? gustos[(c.id, receta.id)] : null,
-              conGustos: conGustos,
-              alternar: () => alternar(c.id),
-              fijar: (g) => fijar(c.id, g),
-            ),
+            if (alergenosPara(c, receta).isNotEmpty ||
+                unirLista([
+                  for (final b in bases)
+                    if (porIngrediente[(c.id, b)] == GustoIngrediente.noLoCome)
+                      ?catalogo[b],
+                ], textos.y).isNotEmpty ||
+                !c.activo)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  [
+                    if (alergenosPara(c, receta).isNotEmpty)
+                      bloquearAlergicos
+                          ? textos.noPuedeComer(
+                              c.nombre,
+                              listaAlergenos(textos, alergenosPara(c, receta)),
+                            )
+                          : '${c.nombre}: ${textos.llevaAlergeno(listaAlergenos(textos, alergenosPara(c, receta)))}',
+                    if (unirLista([
+                          for (final b in bases)
+                            if (porIngrediente[(c.id, b)] ==
+                                GustoIngrediente.noLoCome)
+                              ?catalogo[b],
+                        ], textos.y)
+                        case final noCome when noCome.isNotEmpty)
+                      '${c.nombre}: ${textos.noCome(noCome)}',
+                    if (!c.activo) '${c.nombre}: ${textos.noSueleComer}',
+                  ].join(' · '),
+                  style: tema.textTheme.bodySmall?.copyWith(
+                    color: alergenosPara(c, receta).isNotEmpty
+                        ? tema.colorScheme.error
+                        : colores.textoSecundario,
+                    fontWeight: alergenosPara(c, receta).isNotEmpty
+                        ? FontWeight.w600
+                        : null,
+                  ),
+                ),
+              ),
+          if (conGustos)
+            for (final c in todos)
+              if (marcados.contains(c.id))
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text('${c.nombre}:', style: tema.textTheme.bodyMedium),
+                      for (final (valor, etiqueta) in [
+                        (GustoReceta.leEncanta, textos.leEncanta),
+                        (GustoReceta.leGusta, textos.leGusta),
+                        (GustoReceta.noLeGusta, textos.noLeGusta),
+                      ])
+                        ChoiceChip(
+                          label: Text(etiqueta),
+                          selected: gustos[(c.id, receta.id)] == valor,
+                          onSelected: (si) => fijar(c.id, si ? valor : null),
+                        ),
+                    ],
+                  ),
+                ),
           Row(
             children: [
               Expanded(
@@ -193,109 +266,6 @@ class ParaQuien extends ConsumerWidget {
               ),
             ],
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Fila extends StatelessWidget {
-  const _Fila({
-    required this.comensal,
-    required this.marcado,
-    required this.alergenos,
-    required this.bloqueado,
-    required this.noCome,
-    required this.gusto,
-    required this.conGustos,
-    required this.alternar,
-    required this.fijar,
-  });
-
-  final Comensal comensal;
-  final bool marcado;
-  final Set<Alergeno> alergenos;
-  final bool bloqueado;
-  final String noCome;
-  final GustoReceta? gusto;
-  final bool conGustos;
-  final VoidCallback alternar;
-  final void Function(GustoReceta?) fijar;
-
-  @override
-  Widget build(BuildContext context) {
-    final textos = Textos.of(context);
-    final tema = Theme.of(context);
-    final colores = Paleta.de(context);
-    final detalle = tema.textTheme.bodySmall?.copyWith(
-      color: colores.textoSecundario,
-    );
-    final lleva = listaAlergenos(textos, alergenos);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Toda la fila marca o desmarca: es el gesto que se espera.
-          InkWell(
-            borderRadius: BorderRadius.circular(10),
-            onTap: bloqueado ? null : alternar,
-            child: Row(
-              children: [
-                Checkbox(
-                  value: marcado && !bloqueado,
-                  onChanged: bloqueado ? null : (_) => alternar(),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        comensal.nombre,
-                        style: tema.textTheme.titleSmall?.copyWith(
-                          color: marcado ? null : colores.textoSecundario,
-                        ),
-                      ),
-                      if (alergenos.isNotEmpty)
-                        Text(
-                          bloqueado
-                              ? textos.noPuedeComer(comensal.nombre, lleva)
-                              : textos.llevaAlergeno(lleva),
-                          style: tema.textTheme.bodySmall?.copyWith(
-                            color: tema.colorScheme.error,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      if (noCome.isNotEmpty)
-                        Text(textos.noCome(noCome), style: detalle),
-                      if (!comensal.activo)
-                        Text(textos.noSueleComer, style: detalle),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (conGustos && marcado)
-            Padding(
-              padding: const EdgeInsets.only(left: 48, bottom: 4),
-              child: Wrap(
-                spacing: 6,
-                runSpacing: 4,
-                children: [
-                  for (final (valor, etiqueta) in [
-                    (GustoReceta.leEncanta, textos.leEncanta),
-                    (GustoReceta.leGusta, textos.leGusta),
-                    (GustoReceta.noLeGusta, textos.noLeGusta),
-                  ])
-                    ChoiceChip(
-                      label: Text(etiqueta),
-                      selected: gusto == valor,
-                      onSelected: (si) => fijar(si ? valor : null),
-                    ),
-                ],
-              ),
-            ),
         ],
       ),
     );

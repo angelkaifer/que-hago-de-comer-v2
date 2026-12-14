@@ -69,6 +69,10 @@ class _Comidas implements RepositorioComidas {
   @override
   Future<void> guardar(Comida comida) async {}
   @override
+  Future<void> anadir(Comida comida) async {}
+  @override
+  Future<void> borrarPlato(Dia dia, Momento momento, int recetaId) async {}
+  @override
   Future<void> borrar(Dia dia, Momento momento) async {}
   @override
   Future<List<DiaEspecial>> diasEspecialesDesde(Dia desde) async => const [];

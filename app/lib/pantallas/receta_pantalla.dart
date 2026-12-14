@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nucleo/nucleo.dart';
 
+import '../ajustes/perfil.dart';
 import '../cocina/apuntar.dart';
 import '../cocina/formato.dart';
 import '../cocina/pantalla_encendida.dart';
@@ -123,7 +124,7 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
     final receta = await ref.read(recetaProvider(widget.id).future);
     if (receta == null) return;
     final ahora = ref.read(relojProvider).ahora();
-    final dia = Dia.de(ahora);
+    final dia = Dia.delMomento(ahora);
     final momento = ref.read(peticionProvider).momentoEn(ahora);
     final todos = ref.read(comensalesTodosProvider).value ?? const [];
     final presentesIds = ref.read(presentesProvider);
@@ -148,9 +149,35 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
   }
 
   Future<void> _apuntar(Receta receta, int raciones) async {
-    if (!await _hayQuien()) return;
+    if (!await _hayQuien() || !mounted) return;
+    // Si deja a alguien fuera sin plato aparte, se avisa antes de
+    // apuntar y se apunta solo para quienes pueden comerlo.
+    final todos0 = ref.read(comensalesTodosProvider).value ?? const [];
+    final presentes0 = [
+      for (final c in todos0)
+        if (ref.read(presentesProvider).contains(c.id)) c,
+    ];
+    final confirmacion = await confirmarApunte(
+      context,
+      receta: receta,
+      presentes: presentes0,
+      dia: Dia.delMomento(ref.read(relojProvider).ahora()),
+      dietasPropias: ref.read(dietasPropiasProvider).value ?? const [],
+      patronesPorComensal: ref.read(dietaPorComensalProvider).value ?? const {},
+      yaConPlato: {
+        for (final plato
+            in ref.read(eleccionProvider).value?.especiales ??
+                const <PlatoElegido>[])
+          ...plato.paraIds,
+      },
+    );
+    if (confirmacion == null || !mounted) return;
     try {
-      final apunte = await apuntarHoy(ref, widget.id);
+      final apunte = await apuntarHoy(
+        ref,
+        widget.id,
+        presentes: confirmacion.pueden,
+      );
       await _aEleccion();
       final presentesIds = ref.read(presentesProvider);
       final todos = ref.read(comensalesTodosProvider).value ?? const [];
@@ -482,10 +509,23 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
                         onPressed: () => _apuntar(receta, raciones),
                         child: Text(
                           momento == Momento.comida
-                              ? textos.apuntarComidaHoy
-                              : textos.apuntarCenaHoy,
+                              ? '${textos.apuntarComidaHoy} '
+                                    '(${textoHora(ref.watch(perfilProvider).value?.horaComida ?? (14, 0))})'
+                              : '${textos.apuntarCenaHoy} '
+                                    '(${textoHora(ref.watch(perfilProvider).value?.horaCena ?? (21, 0))})',
                         ),
                       ),
+                    TextButton.icon(
+                      onPressed: () async {
+                        // Volver a inicio sin perder la idea: queda en
+                        // «A cocinar hoy», sin apuntarla como comida
+                        // hasta que se marque o se empiece a cocinar.
+                        await _aEleccion();
+                        if (context.mounted) context.go('/hoy');
+                      },
+                      icon: const Icon(Icons.home_outlined),
+                      label: const Text('Volver a inicio sin perder la idea'),
+                    ),
                   ],
                 ),
               ),

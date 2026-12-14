@@ -205,10 +205,10 @@ void main() {
         await contenedor.read(queTalProvider.notifier).programar(una);
         await contenedor.read(queTalProvider.notifier).programar(otra);
       });
-      // Dos notificaciones, una por plato, pidiendo permiso y nombrando
-      // gustos y restos en el cuerpo.
+      // Dos notificaciones, una por plato, sin pedir permiso al
+      // terminar de cocinar (se pide al configurar el perfil).
       expect(avisos.programados.length, 2);
-      expect(avisos.permisosPedidos, greaterThan(0));
+      expect(avisos.permisosPedidos, 0);
       for (final (_, cuerpo) in avisos.programados.values) {
         expect(cuerpo, contains('qué os ha parecido'));
         expect(cuerpo, contains('si ha sobrado'));

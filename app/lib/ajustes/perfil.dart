@@ -102,12 +102,13 @@ enum Presupuesto {
   /// Valor guardado en ajustes.
   final String clave;
 
-  /// Presupuesto desde el valor guardado; Normal si no hay o era el
-  /// antiguo «sin fijar»: no se pregunta en la primera apertura.
+  /// Presupuesto desde el valor guardado; sin fijar si no se eligió
+  /// en Ajustes: no se guarda «normal» como elección de nadie.
   static Presupuesto desde(String? clave) => switch (clave) {
     'ajustado' => Presupuesto.ajustado,
+    'normal' => Presupuesto.normal,
     'holgado' => Presupuesto.holgado,
-    _ => Presupuesto.normal,
+    _ => Presupuesto.sinFijar,
   };
 
   /// Presupuesto del núcleo, para que el motor y el menú ordenen las
@@ -135,7 +136,7 @@ class PerfilCocinero {
     this.tiempoFinde = 60,
     this.horaComida = horaComidaPorDefecto,
     this.horaCena = horaCenaPorDefecto,
-    this.presupuesto = Presupuesto.normal,
+    this.presupuesto = Presupuesto.sinFijar,
   });
 
   /// Nombre de quien cocina habitualmente.

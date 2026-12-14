@@ -31,7 +31,7 @@ Future<Apunte> apuntarHoy(
 }) async {
   await ref.read(comensalesTodosProvider.future);
   final ahora = ref.read(relojProvider).ahora();
-  final dia = Dia.de(ahora);
+  final dia = Dia.delMomento(ahora);
   final momento = ref.read(peticionProvider).momentoEn(ahora);
   final previa = await ref
       .read(registrarComidaProvider)

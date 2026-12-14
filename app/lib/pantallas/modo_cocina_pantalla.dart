@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -146,6 +147,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     _relojes = ref.read(temporizadoresProvider.notifier);
     _escucha = ref.read(escuchaProvider);
     unawaited(PantallaEncendida.pedir());
+    unawaited(_restaurarSesion());
     // Al volver de segundo plano, los temporizadores se ponen al día ya.
     _ciclo = AppLifecycleListener(onResume: _segundo);
   }
@@ -288,7 +290,44 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
         for (final i in orden) (todos[i].$1, todos[i].$2, todos[i].$3),
       ]);
     }
-    return [if (alergia != null) (alergia, null, 0), ...lista];
+    // Preparación fusionada: los pasos de dejar todo preparado de
+    // cada plato se juntan en uno solo, siempre el primero tras el
+    // aviso previo de alergias, nunca a mitad de la sesión cuando
+    // aparece el segundo plato por primera vez.
+    bool esPreparacion(PasoVisible paso) =>
+        paso.texto.startsWith('Prepara y deja a mano todos los ingredientes');
+    final preparaciones = [
+      for (final e in lista)
+        if (esPreparacion(e.$1)) e,
+    ];
+    final resto = [
+      for (final e in lista)
+        if (!esPreparacion(e.$1)) e,
+    ];
+    if (preparaciones.isEmpty) {
+      return [if (alergia != null) (alergia, null, 0), ...lista];
+    }
+    String detalle(PasoVisible paso) {
+      final i = paso.texto.indexOf(':');
+      return i < 0 ? paso.texto : paso.texto.substring(i + 1).trim();
+    }
+
+    final fusionada = PasoVisible(
+      fase: 'Preparación',
+      texto: otra == null
+          ? preparaciones.first.$1.texto
+          : 'Deja todo preparado antes de empezar, de los dos platos. '
+                'Para ${receta.titulo}: ${detalle(preparaciones.firstWhere((e) => e.$3 == 0, orElse: () => preparaciones.first).$1)} '
+                'Para ${otra.titulo}: ${detalle(preparaciones.firstWhere((e) => e.$3 == 1, orElse: () => preparaciones.last).$1)} '
+                'Con todo medido y a la vista no buscarás nada con el '
+                'fuego encendido.',
+      porque: preparaciones.first.$1.porque,
+    );
+    return [
+      if (alergia != null) (alergia, null, 0),
+      (fusionada, null, 0),
+      ...resto,
+    ];
   }
 
   /// Plan del plato principal (o de los dos juntos, para el resumen).
@@ -373,6 +412,43 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     _asegurarTic();
   }
 
+  /// Clave de la sesión de cocina en curso: plato(s) y paso, para
+  /// retomar donde iba si se cierra la app a mitad de cocinar.
+  static const _claveSesion = 'sesion_cocina';
+
+  Future<void> _guardarSesion() => ref
+      .read(repositorioAjustesProvider)
+      .escribir(
+        _claveSesion,
+        jsonEncode({
+          'id': widget.id,
+          'otro': _otroId,
+          'paso': _paso,
+          'preparando': _preparando,
+        }),
+      );
+
+  Future<void> _restaurarSesion() async {
+    final guardado = await ref
+        .read(repositorioAjustesProvider)
+        .leer(_claveSesion);
+    if (guardado == null || guardado.isEmpty || !mounted) return;
+    try {
+      final datos = jsonDecode(guardado) as Map<String, Object?>;
+      if (datos['id'] != widget.id) return;
+      setState(() {
+        if (datos['otro'] is int && widget.datos.otro == null) {
+          _otroElegido = datos['otro']! as int;
+        }
+        _paso = datos['paso'] is int ? datos['paso']! as int : 0;
+        _preparando = datos['preparando'] != false;
+        if (!_preparando) _inicio ??= ref.read(relojProvider).ahora();
+      });
+    } on Object {
+      // Sesión ilegible: se empieza de cero, sin bloquear cocinar.
+    }
+  }
+
   void _ir(int paso) {
     _lectura++;
     unawaited(_voz.callar());
@@ -380,15 +456,20 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
       _paso = paso;
       _estadoVoz = EstadoVoz.parada;
     });
+    unawaited(_guardarSesion());
   }
 
-  void _empezar() => setState(() {
-    _preparando = false;
-    _inicio = ref.read(relojProvider).ahora();
-  });
+  void _empezar() {
+    setState(() {
+      _preparando = false;
+      _inicio = ref.read(relojProvider).ahora();
+    });
+    unawaited(_guardarSesion());
+  }
 
   void _terminar(Receta receta, PlanCocina? plan) {
     setState(() => _terminado = true);
+    unawaited(ref.read(repositorioAjustesProvider).escribir(_claveSesion, ''));
     unawaited(
       tocaRecuerdaGuardar(ref.read(repositorioAjustesProvider)).then((si) {
         if (mounted && si) setState(() => _recordando = true);
@@ -577,7 +658,8 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
       _voz
           .leer(
             [
-              '${textos.pasoDe(i + 1, pasos.length)}.',
+              // El aviso previo no cuenta como paso de la receta.
+              '${textos.pasoDe(pasos.take(i + 1).where((p) => !p.$1.esPrevio).length, pasos.where((p) => !p.$1.esPrevio).length)}.',
               if (receta != null)
                 _prefijo(plato, receta) + paso.texto
               else
@@ -808,7 +890,22 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
     final total = pasos.length;
     final indice = _paso.clamp(0, total - 1);
     final (paso, tarea, plato) = pasos[indice];
-    final texto = paso.texto;
+    // Al cambiar de plato dejando algo reposando o sin usar, el paso
+    // termina diciéndolo y nombrando el plato al que se pasa.
+    final cambiaSiguiente =
+        indice + 1 < total && _otra != null && pasos[indice + 1].$3 != plato;
+    final dejaAlgo =
+        tarea?.tipo == TipoTarea.espera ||
+        tarea?.tipo == TipoTarea.vigilada ||
+        RegExp(
+          r'repos|reserva|aparta|deja|tapa',
+          caseSensitive: false,
+        ).hasMatch(paso.texto);
+    final texto = cambiaSiguiente && !paso.esPrevio
+        ? '${paso.texto} ${dejaAlgo ? 'Reserva lo de ${_recetaDe(plato, receta).titulo} y pasemos' : 'Pasemos'} '
+              'al otro plato: '
+              '${_recetaDe(pasos[indice + 1].$3, receta).titulo}.'
+        : paso.texto;
     final suya = _recetaDe(plato, receta);
     final planSuyo = _planDe(plato, receta);
     final factor = widget.datos.racionesDe(plato) / suya.raciones;
@@ -876,13 +973,23 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
         ),
         const SizedBox(height: 10),
         Text(
-          textos.pasoDe(indice + 1, total).toUpperCase(),
+          paso.esPrevio
+              ? 'ANTES DE EMPEZAR · AVISO PREVIO'
+              : textos
+                    .pasoDe(
+                      pasos
+                          .take(indice + 1)
+                          .where((p) => !p.$1.esPrevio)
+                          .length,
+                      pasos.where((p) => !p.$1.esPrevio).length,
+                    )
+                    .toUpperCase(),
           style: tema.textTheme.labelLarge?.copyWith(
             color: c.acento,
             letterSpacing: 0.6,
           ),
         ),
-        if (_otra != null) ...[
+        if (_otra != null && !paso.esPrevio) ...[
           const SizedBox(height: 8),
           // Turno bien claro: qué plato toca ahora, con su color y en
           // qué paso va ese plato. El otro espera su turno.
@@ -925,7 +1032,8 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                           ),
                           Text(
                             'Paso $pasoEnPlato de $pasosDelPlato de este '
-                            'plato · el otro plato espera su turno',
+                            'plato · el otro plato espera su turno'
+                            '${indice > 0 && !pasos[indice - 1].$1.esPrevio ? '\nVenías de ${_recetaDe(pasos[indice - 1].$3, receta).titulo}: ${_primeraFrase(pasos[indice - 1].$1.texto)}' : ''}',
                             style: tema.textTheme.bodySmall?.copyWith(
                               color: c.textoSecundario,
                             ),

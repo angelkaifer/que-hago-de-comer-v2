@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 
-/// Marco con las cuatro pestañas: Ideas de hoy, Recetario, Despensa y Casa.
+/// Marco con las cinco pestañas: Recetario, Dietas, Ideas de hoy en
+/// el centro, Despensa y Casa.
 ///
 /// Los ajustes van arriba (en Ideas de hoy y en Casa), no en la barra: la barra es
 /// para lo de cada día. La tercera pestaña es la despensa, tal cual: elegir
@@ -30,8 +31,8 @@ class MarcoPrincipal extends ConsumerWidget {
         ),
         destinations: [
           // Icono centrado en su hueco y etiqueta centrada bajo él:
-          // cada pestaña ocupa un quinto exacto de la barra.
-          _pestana(Icons.restaurant_outlined, Icons.restaurant, textos.navHoy),
+          // cada pestaña ocupa un quinto exacto de la barra. Ideas
+          // de hoy va en el centro, como eligió Angel (L1a).
           _pestana(
             Icons.menu_book_outlined,
             Icons.menu_book,
@@ -42,6 +43,7 @@ class MarcoPrincipal extends ConsumerWidget {
             Icons.restaurant_menu,
             'Dietas',
           ),
+          _pestana(Icons.restaurant_outlined, Icons.restaurant, textos.navHoy),
           _pestana(Icons.kitchen_outlined, Icons.kitchen, textos.navDespensa),
           _pestana(Icons.home_outlined, Icons.home, textos.navCasa),
         ],

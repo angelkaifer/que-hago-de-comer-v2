@@ -14,7 +14,7 @@ class PeticionPropuestas {
   /// Crea una petición.
   ///
   /// Args:
-  ///   momento: comida o cena; null sigue la hora (corte 17:00).
+  ///   momento: comida o cena; null sigue la hora (franjas 04:00-18:30 comida, 18:30-04:00 cena).
   ///   presentes: quienes comen; null significa los habituales.
   ///   presentesPara: día y momento para los que se eligieron los presentes.
   ///   minutos: tiempo disponible; null sin límite.

@@ -105,12 +105,11 @@ void main() {
       );
       await tocar(tester, find.text('Siguiente'));
 
-      // Resumen: horas y gasto en comida visibles.
+      // Resumen: horas visibles; el gasto solo vive en Ajustes.
       expect(find.text('Así te conoce la app'), findsOneWidget);
       await buscar(tester, find.textContaining('Comida a las 13:30'));
       expect(find.textContaining('Cena a las 21:00'), findsOneWidget);
-      await buscar(tester, find.textContaining('Gasto en comida'));
-      expect(find.textContaining('Gasto en comida: Normal'), findsOneWidget);
+      expect(find.textContaining('Gasto en comida'), findsNothing);
       await tocar(tester, find.text('Guardar mi perfil'));
 
       final ajustes = RepositorioAjustesSql(db);

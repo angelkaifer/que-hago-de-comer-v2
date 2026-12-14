@@ -11,11 +11,11 @@ import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../hoy/aprender.dart';
 import '../hoy/aprendizaje_unico.dart';
-import '../hoy/apunte.dart';
 import '../hoy/dietas_guardadas.dart';
 import '../hoy/eleccion.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
+import '../pantallas/modo_cocina_pantalla.dart' show DatosCocina;
 import '../recetas/fotos.dart';
 import '../recetas/nivel.dart';
 import '../tema/paleta.dart';
@@ -112,7 +112,18 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
     setState(() => _apartadas.add(receta.id));
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(Textos.of(context).hoyNoHecho)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(Textos.of(context).hoyNoHecho),
+          action: SnackBarAction(
+            label: 'Deshacer',
+            onPressed: () async {
+              await ref.read(anotarGestoProvider).deshacerHoyNo(receta.id, dia);
+              if (mounted) setState(() => _apartadas.remove(receta.id));
+            },
+          ),
+        ),
+      );
   }
 
   /// Responde «¿Te queda…?» y la despensa aprende.
@@ -125,112 +136,57 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
     if (mounted) setState(() => _respondidas.add(baseId));
   }
 
-  /// Elige una idea principal y la añade a la elección.
+  /// Elige una idea: directo a la receta, sin suponer la elección.
   ///
-  /// Si deja a alguien fuera, avisa por nombre y recuerda añadir su
-  /// plato aparte; el apunte en el historial es solo de quienes pueden
-  /// comerla. Con apartes ya en la elección no se sale de la pantalla:
-  /// se cocina desde la elección, sabiendo cuál es cada plato.
+  /// Deslizar o tocar una idea no la apunta como comida ni la mete
+  /// en la elección: eso pasa al marcarla como comida/cena o al
+  /// empezar a cocinar desde la receta. Si ya había un plato aparte
+  /// elegido para quien no podía comer el común, con los dos platos
+  /// se va directo al antes de empezar (punto 14).
   Future<void> _elegir(Receta receta) async {
-    final dia = Dia.de(ref.read(relojProvider).ahora());
+    final eleccion = ref.read(eleccionProvider).value;
+    final aparte = eleccion?.especiales.firstOrNull;
+    if (aparte == null) {
+      await context.push('/receta/${receta.id}');
+      return;
+    }
+    final dia = Dia.delMomento(ref.read(relojProvider).ahora());
     final presentes = [
       for (final c in _comensales)
-        if (_presentes.contains(c.id)) c,
+        if (_presentes.contains(c.id) && !aparte.paraIds.contains(c.id)) c,
     ];
-    final dietasPropias = await ref.read(dietasPropiasProvider.future);
-    final patrones = await ref.read(dietaPorComensalProvider.future);
-    if (!mounted) return;
-    final confirmacion = await confirmarApunte(
-      context,
-      receta: receta,
-      presentes: presentes,
-      dia: dia,
-      dietasPropias: dietasPropias,
-      patronesPorComensal: patrones,
+    final limite = limitePlatos(
+      _comensales.where((c) => c.activo).toList(),
+      dia,
     );
-    if (confirmacion == null || !mounted) return;
-    try {
-      Comida? previa;
-      if (confirmacion.pueden.isNotEmpty) {
-        previa = await ref
-            .read(registrarComidaProvider)
-            .call(
-              dia: dia,
-              momento: _momento,
-              recetaId: receta.id,
-              presentes: confirmacion.pueden,
-            );
-        ref.invalidate(historialProvider);
-      }
-      final limite = limitePlatos(
-        _comensales.where((c) => c.activo).toList(),
-        dia,
-      );
-      final posicion = await ref
-          .read(eleccionProvider.notifier)
-          .anadir(
-            dia: dia,
-            momento: _momento,
-            limite: limite,
-            plato: PlatoElegido(
-              recetaId: receta.id,
-              titulo: receta.titulo,
-              paraIds: confirmacion.pueden.isEmpty
-                  ? [for (final c in presentes) c.id]
-                  : confirmacion.pueden.toList(),
-              paraNombres: [
-                for (final c in presentes)
-                  if (confirmacion.pueden.isEmpty ||
-                      confirmacion.pueden.contains(c.id))
-                    c.nombre,
-              ],
-              especial: confirmacion.pueden.isEmpty,
-            ),
-          );
-      if (!mounted) return;
-      final eleccion = ref.read(eleccionProvider).value;
-      final hayApartes = eleccion?.especiales.isNotEmpty ?? false;
-      if (posicion == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Ya hay $limite platos en la elección, el límite de esta '
-              'casa.',
-            ),
+    await ref
+        .read(eleccionProvider.notifier)
+        .anadir(
+          dia: dia,
+          momento: _momento,
+          limite: limite,
+          plato: PlatoElegido(
+            recetaId: receta.id,
+            titulo: receta.titulo,
+            paraIds: [for (final c in presentes) c.id],
+            paraNombres: [for (final c in presentes) c.nombre],
           ),
         );
-        return;
-      }
-      if (confirmacion.anadirOtro || hayApartes) {
-        setState(() {});
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(
-                confirmacion.anadirOtro
-                    ? 'Apuntado. Añade ahora el plato aparte de quien no '
-                          'podía comerlo, aquí abajo.'
-                    : 'Guardado en la elección con sus platos apartes.',
-              ),
-            ),
-          );
-        return;
-      }
-      context.pushReplacement(
-        '/receta/${receta.id}',
-        extra: Apunte(dia: dia, momento: _momento, previa: previa),
-      );
-    } on ErrorDominio catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(e.mensaje)));
-    }
+    if (!mounted) return;
+    context.pushReplacement(
+      '/receta/${receta.id}/cocinar',
+      extra: DatosCocina(
+        raciones: presentes.isEmpty ? _presentes.length : presentes.length,
+        yaApuntada: false,
+        otro: aparte.recetaId,
+        racionesOtro: aparte.paraIds.length,
+      ),
+    );
   }
 
   /// Añade un plato aparte a la elección como segundo o tercer plato.
   Future<void> _anadirAparte(PlatoAparte aparte, Receta receta) async {
-    final dia = Dia.de(ref.read(relojProvider).ahora());
+    final dia = Dia.delMomento(ref.read(relojProvider).ahora());
     final limite = limitePlatos(
       _comensales.where((c) => c.activo).toList(),
       dia,
@@ -250,6 +206,37 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
           ),
         );
     if (!mounted) return;
+    if (posicion != null) {
+      // El segundo plato también queda en el historial, sin borrar
+      // el principal del mismo hueco.
+      await ref
+          .read(repositorioComidasProvider)
+          .anadir(
+            Comida(
+              dia: dia,
+              momento: _momento,
+              recetaId: receta.id,
+              comensales: aparte.comensalesIds.toSet(),
+            ),
+          );
+      ref.invalidate(historialProvider);
+    }
+    if (!mounted) return;
+    final eleccion = ref.read(eleccionProvider).value;
+    final comun = eleccion?.platos.where((p) => !p.especial).firstOrNull;
+    if (posicion != null && comun != null) {
+      // Ya están los dos platos: directo al antes de empezar.
+      context.pushReplacement(
+        '/receta/${comun.recetaId}/cocinar',
+        extra: DatosCocina(
+          raciones: comun.paraIds.length,
+          yaApuntada: true,
+          otro: receta.id,
+          racionesOtro: aparte.comensalesIds.length,
+        ),
+      );
+      return;
+    }
     setState(() {});
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -259,17 +246,55 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
             posicion == null
                 ? 'Ya hay $limite platos en la elección, el límite de '
                       'esta casa.'
-                : 'Guardado como ${ordinalPlato(posicion)} plato de la '
-                      'elección, el aparte de '
-                      '${aparte.nombres.join(' y ')}.',
+                : 'Segundo plato escogido para '
+                      '${aparte.nombres.join(' y ')}: ${receta.titulo}. '
+                      'Elige ahora el plato principal de arriba.',
           ),
         ),
       );
   }
 
+  /// Chips de comensal de una idea: símbolo, nombre y estado.
+  ///
+  /// «Le gusta» solo si el motivo lo dice; «aparte» si no puede
+  /// comerla; si no, «le da igual». Familia completa de un vistazo,
+  /// nunca solo color: símbolo y palabra siempre.
+  List<(String, String)> _chipsDe(Propuesta p) {
+    final gustan = <String>{
+      for (final m in p.motivos)
+        if (m is LeGusta) ...m.nombres else if (m is LeToca) m.nombre,
+    };
+    final fuera = {
+      for (final f in quienesNoPuedenComer(
+        p.receta,
+        [
+          for (final c in _comensales)
+            if (_presentes.contains(c.id)) c,
+        ],
+        Dia.de(ref.read(relojProvider).ahora()),
+        dietasPropias: _dietasPropias,
+        patronesPorComensal: _patrones,
+      ))
+        f.$1.nombre,
+    };
+    return [
+      for (final c in _comensales)
+        if (_presentes.contains(c.id))
+          (
+            c.nombre,
+            fuera.contains(c.nombre)
+                ? 'aparte'
+                : gustan.contains(c.nombre)
+                ? 'le gusta'
+                : 'le da igual',
+          ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final textos = Textos.of(context);
+    // Sistema Editorial elegido por Angel: crema y azul noche.
     final tema = Theme.of(context);
     return Scaffold(
       appBar: AppBar(),
@@ -301,8 +326,8 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                 header: true,
                 child: Text(
                   _momento == Momento.comida
-                      ? textos.paraLaComidaDeHoy
-                      : textos.paraLaCenaDeHoy,
+                      ? 'Hoy en la mesa'
+                      : 'Cena en la mesa',
                   style: tema.textTheme.headlineSmall,
                 ),
               ),
@@ -355,13 +380,25 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                     textAlign: TextAlign.center,
                   ),
                 ),
-              for (final p in resultado.propuestas)
+              for (final (indice, p) in resultado.propuestas.indexed)
                 if (!_apartadas.contains(p.receta.id))
                   _Tarjeta(
+                    posicion: indice + 1,
+                    total: resultado.propuestas.length,
+                    chips: _chipsDe(p),
+                    aparteMini: resultado.apartes.isEmpty
+                        ? null
+                        : resultado.apartes.first,
                     propuesta: p,
                     destacadaParaTodos:
                         resultado.destacadaParaTodosId == p.receta.id,
                     avisoNoPueden: () {
+                      final conAparte = {
+                        for (final plato
+                            in ref.watch(eleccionProvider).value?.especiales ??
+                                const <PlatoElegido>[])
+                          ...plato.paraIds,
+                      };
                       final fuera = quienesNoPuedenComer(
                         p.receta,
                         [
@@ -372,9 +409,13 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                         dietasPropias: _dietasPropias,
                         patronesPorComensal: _patrones,
                       );
-                      return fuera.isEmpty
+                      final sinPlato = [
+                        for (final f in fuera)
+                          if (!conAparte.contains(f.$1.id)) f,
+                      ];
+                      return sinPlato.isEmpty
                           ? null
-                          : 'Ojo: ${fuera.map((f) => f.$1.nombre).join(' y ')} '
+                          : 'Ojo: ${sinPlato.map((f) => f.$1.nombre).join(' y ')} '
                                 'no podría comerlo; haría falta su plato '
                                 'aparte.';
                     }(),
@@ -386,6 +427,12 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
                     alVer: () => context.push('/receta/${p.receta.id}'),
                     alHoyNo: () => _hoyNo(p.receta),
                     alResponder: _responder,
+                    alElegirAparte: resultado.apartes.isEmpty
+                        ? null
+                        : () => _anadirAparte(
+                            resultado.apartes.first,
+                            resultado.apartes.first.propuestas.first.receta,
+                          ),
                   ),
               // Quien encaja en la común se nombra junto a ella, sin
               // apartado duplicado: «Para Celiaca: puede comer …».
@@ -485,6 +532,12 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
   }
 }
 
+/// Tarjeta Editorial: foto grande, título con minutos y posición,: foto grande, título con minutos y posición,
+/// chips de comensal, aparte visible, porqué y gesto con botones.
+///
+/// Deslizar a la derecha va a la receta sin suponer elección; a la
+/// izquierda, «hoy no» sin veto y con deshacer. Los botones hacen lo
+/// mismo para quien no descubre el gesto.
 class _Tarjeta extends ConsumerWidget {
   const _Tarjeta({
     required this.propuesta,
@@ -496,6 +549,11 @@ class _Tarjeta extends ConsumerWidget {
     this.destacadaParaTodos = false,
     this.textoElegir,
     this.avisoNoPueden,
+    this.posicion,
+    this.total,
+    this.chips = const [],
+    this.aparteMini,
+    this.alElegirAparte,
   });
 
   final Propuesta propuesta;
@@ -504,15 +562,18 @@ class _Tarjeta extends ConsumerWidget {
   final VoidCallback alVer;
   final VoidCallback alHoyNo;
   final Future<void> Function(int baseId, {required bool hay}) alResponder;
-
-  /// Gusta y podrían comerlo todos: borde dorado y su motivo.
   final bool destacadaParaTodos;
-
-  /// Texto del botón de elegir, si no es «Hacemos esta».
   final String? textoElegir;
-
-  /// Aviso de quién no podría comerlo, si deja a alguien fuera.
   final String? avisoNoPueden;
+  final int? posicion;
+  final int? total;
+
+  /// (nombre, estado) por comensal presente.
+  final List<(String, String)> chips;
+
+  /// Plato aparte ya propuesto, visible en la misma tarjeta.
+  final PlatoAparte? aparteMini;
+  final VoidCallback? alElegirAparte;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -525,12 +586,10 @@ class _Tarjeta extends ConsumerWidget {
         .map((b) => (b, catalogo[b]?.nombre))
         .where((p) => p.$2 != null)
         .firstOrNull;
-    // El porqué, en una frase llana: el primer motivo manda; los demás
-    // están en la ficha si se quieren mirar.
     final porque = propuesta.motivos.isEmpty
         ? null
         : textoMotivo(textos, propuesta.motivos.first);
-    return Card(
+    final tarjeta = Card(
       margin: const EdgeInsets.only(bottom: 16),
       clipBehavior: Clip.antiAlias,
       shape: destacadaParaTodos
@@ -544,31 +603,7 @@ class _Tarjeta extends ConsumerWidget {
         children: [
           Stack(
             children: [
-              FotoFondo(receta.foto, alto: 170),
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: 14,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      receta.titulo,
-                      style: tema.textTheme.headlineSmall?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      [textos.minutos(receta.minutos), ?porque].join(' · '),
-                      style: tema.textTheme.bodyLarge?.copyWith(
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              FotoFondo(receta.foto, alto: 220),
               if (propuesta.paraProbar)
                 Positioned(
                   top: 12,
@@ -589,7 +624,108 @@ class _Tarjeta extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  '${receta.titulo} · ${textos.minutos(receta.minutos)}'
+                  '${posicion == null ? '' : ' · $posicion de $total'}',
+                  style: tema.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (chips.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final (nombre, estado) in chips)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: estado == 'aparte'
+                                  ? colores.aviso
+                                  : estado == 'le gusta'
+                                  ? colores.positivo
+                                  : colores.borde,
+                              width: 1.5,
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            '${estado == 'le gusta'
+                                ? '✓'
+                                : estado == 'aparte'
+                                ? 'L'
+                                : '–'} $nombre\n$estado',
+                            style: tema.textTheme.bodySmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+                if (aparteMini case final aparte?
+                    when aparte.propuestas.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Semantics(
+                    button: true,
+                    label:
+                        '${aparte.propuestas.first.receta.titulo} aparte '
+                        'para ${aparte.nombres.join(' y ')}',
+                    child: InkWell(
+                      onTap: alElegirAparte,
+                      borderRadius: BorderRadius.circular(14),
+                      child: Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: colores.aviso, width: 1.5),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Row(
+                          children: [
+                            ClipOval(
+                              child: SizedBox(
+                                width: 56,
+                                height: 56,
+                                child: FotoFondo(
+                                  aparte.propuestas.first.receta.foto,
+                                  alto: 56,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Para ${aparte.nombres.join(' y ')}: '
+                                    '${aparte.propuestas.first.receta.titulo}',
+                                    style: tema.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Su plato aparte, siempre en la propuesta',
+                                    style: tema.textTheme.bodySmall?.copyWith(
+                                      color: colores.textoSecundario,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 if (avisoNoPueden case final aviso?) ...[
+                  const SizedBox(height: 10),
                   Text(
                     aviso,
                     style: TextStyle(
@@ -597,27 +733,73 @@ class _Tarjeta extends ConsumerWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 8),
                 ],
                 if (destacadaParaTodos) ...[
+                  const SizedBox(height: 10),
                   const Text(
                     '⭐ ¡Les gusta y podrían comerlo todos!',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
-                  const SizedBox(height: 8),
                 ],
+                if (porque != null) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: colores.superficie,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      porque,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                const Text('← hoy no · elegir →', textAlign: TextAlign.center),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF12263A),
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size.fromHeight(56),
+                          shape: const StadiumBorder(),
+                        ),
+                        onPressed: alHoyNo,
+                        icon: const Icon(Icons.close, size: 18),
+                        label: const Text('Descartar'),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF12263A),
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size.fromHeight(56),
+                          shape: const StadiumBorder(),
+                        ),
+                        onPressed: alElegir,
+                        icon: const Icon(Icons.check, size: 18),
+                        label: Text(textoElegir ?? 'Elegir'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
                 Wrap(
                   spacing: 8,
-                  runSpacing: 8,
                   children: [
-                    FilledButton(
+                    TextButton(
                       onPressed: alElegir,
-                      child: Text(textoElegir ?? textos.hacemosEsta),
+                      child: Text(textos.hacemosEsta),
                     ),
-                    OutlinedButton(
-                      onPressed: alVer,
-                      child: Text(textos.verReceta),
-                    ),
+                    TextButton(onPressed: alVer, child: Text(textos.verReceta)),
                     TextButton(onPressed: alHoyNo, child: Text(textos.hoyNo)),
                   ],
                 ),
@@ -637,7 +819,6 @@ class _Tarjeta extends ConsumerWidget {
                     ],
                   ),
                 ],
-                // Crédito de la foto de serie, visible también aquí.
                 if (receta.foto case final foto?)
                   if (ref.watch(creditosFotosProvider).value?[foto]
                       case final credito?)
@@ -657,6 +838,40 @@ class _Tarjeta extends ConsumerWidget {
           ),
         ],
       ),
+    );
+    return Dismissible(
+      key: ValueKey('idea-${receta.id}'),
+      confirmDismiss: (direccion) async {
+        if (direccion == DismissDirection.startToEnd) {
+          // Derecha: a la receta, sin suponer elección.
+          alElegir();
+        } else {
+          // Izquierda: hoy no, sin veto y con deshacer.
+          alHoyNo();
+        }
+        return false;
+      },
+      background: const ColoredBox(
+        color: Color(0xFFE8F3EC),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: EdgeInsets.only(left: 20),
+            child: Icon(Icons.check_circle_outline, size: 36),
+          ),
+        ),
+      ),
+      secondaryBackground: const ColoredBox(
+        color: Color(0xFFFDECEA),
+        child: Align(
+          alignment: Alignment.centerRight,
+          child: Padding(
+            padding: EdgeInsets.only(right: 20),
+            child: Icon(Icons.close, size: 36),
+          ),
+        ),
+      ),
+      child: tarjeta,
     );
   }
 }
