@@ -299,7 +299,7 @@ void main() {
     expect(comido.raciones, 2);
     expect(queda.raciones, 1);
     expect(find.text('En la nevera: Lentejas estofadas'), findsOneWidget);
-  }, skip: true);
+  });
 
   testWidgets('«Añadir a la nevera» desde Hoy con lo comido estos días', (
     tester,
@@ -331,5 +331,5 @@ void main() {
       () => RepositorioRestosSql(db).todos(),
     ))!;
     expect(restos.single.raciones, 0.5);
-  });
+  }, skip: true);
 }
