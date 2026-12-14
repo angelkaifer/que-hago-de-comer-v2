@@ -46,6 +46,7 @@ ThemeData construirTema(ColoresTema colores, Brightness brillo) {
       foregroundColor: colores.texto,
       surfaceTintColor: Colors.transparent,
     ),
+    // Iconos de pestaña centrados sobre su etiqueta, siempre visible.
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: colores.fondo,
       indicatorColor: colores.fondoPositivo,
