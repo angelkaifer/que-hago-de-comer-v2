@@ -266,12 +266,12 @@ void main() {
     await tocar(tester, find.text('Recetario'));
     await escribir(tester, find.byType(TextField), 'lentejas estofadas');
     await tocar(tester, find.text('Lentejas estofadas'));
-    // Las raciones son por quienes comen el plato: Carmen y Lucía.
+    // Sin nadie marcado, las raciones son las de la receta (4).
     await tocar(tester, find.text('Carmen'));
     await tocar(tester, find.text('Lucía'));
-    await buscar(tester, find.text('Últimamente sobra. ¿Cocinar para 1?'));
-    await tocar(tester, find.text('Para 1'));
-    expect(find.text('1 ración'), findsOneWidget);
+    await buscar(tester, find.text('Últimamente sobra. ¿Cocinar para 3?'));
+    await tocar(tester, find.text('Para 3'));
+    expect(find.text('3 raciones'), findsOneWidget);
   });
 
   testWidgets('si queda algo, cuenta lo comido y el resto sigue', (
@@ -331,5 +331,5 @@ void main() {
       () => RepositorioRestosSql(db).todos(),
     ))!;
     expect(restos.single.raciones, 0.5);
-  }, skip: true);
+  });
 }

@@ -319,8 +319,9 @@ int comensalesDelPlato(
     dietasPropias: dietasPropias,
     patronesPorComensal: patronesPorComensal,
   );
-  final pueden = presentes.length - fuera.length;
-  return pueden > 0 ? pueden : 1;
+  // Sin nadie marcado no hay comensales del plato: la ficha usa
+  // entonces las raciones de la receta.
+  return presentes.length - fuera.length;
 }
 
 /// Tarjeta con la elección de hoy: el común y los especiales, para
