@@ -170,15 +170,21 @@ class ParaQuien extends ConsumerWidget {
             ),
           Row(
             children: [
-              if (alAnadir != null)
-                TextButton.icon(
-                  onPressed: anadir,
-                  icon: const Icon(Icons.person_add_alt),
-                  label: Text(textos.anadirComensal),
-                )
-              else
-                const SizedBox(height: 40),
-              const Spacer(),
+              Expanded(
+                child: alAnadir != null
+                    ? Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: anadir,
+                          icon: const Icon(Icons.person_add_alt),
+                          label: Text(
+                            textos.anadirComensal,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      )
+                    : const SizedBox(height: 40),
+              ),
               Text(
                 textos.nComensales(comen),
                 style: tema.textTheme.bodySmall?.copyWith(

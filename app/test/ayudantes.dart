@@ -185,12 +185,16 @@ Future<void> buscar(WidgetTester tester, Finder objetivo) async {
   for (final lista in verticales.evaluate().toList().reversed) {
     for (var i = 0; i < 30 && !hay(); i++) {
       final antes = (lista as StatefulElement).state as ScrollableState;
+      // Pestañas no visibles: su desplazamiento no tiene clientes.
+      if (!antes.position.hasPixels) break;
       final posicion = antes.position.pixels;
       antes.position.jumpTo(
         (posicion + 200).clamp(0, antes.position.maxScrollExtent),
       );
       await tester.pump();
-      if (antes.position.pixels == posicion) break;
+      if (!antes.position.hasPixels || antes.position.pixels == posicion) {
+        break;
+      }
     }
     if (hay()) return;
   }

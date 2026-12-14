@@ -58,6 +58,7 @@ class EntradaMotor {
     this.dietasExigidas = const {},
     this.presupuesto = PresupuestoCompra.normal,
     this.sinHorno = false,
+    this.ajustesContados = const {},
   });
 
   /// Lo aprendido de la familia.
@@ -84,6 +85,11 @@ class EntradaMotor {
 
   /// La cocina no tiene horno: los platos de horno no se proponen.
   final bool sinHorno;
+
+  /// Ajuste por receta de lo contado en «Alimentar lo que la app
+  /// aprende»: puntos (positivos o negativos) y el porqué en llano.
+  /// Ordena, nunca descarta por sí solo.
+  final Map<int, (double, String)> ajustesContados;
 
   /// Día de la propuesta.
   final Dia dia;
@@ -459,6 +465,13 @@ Propuesta _puntuar(
   if (e.presupuesto == PresupuestoCompra.ajustado &&
       receta.coste == Coste.barato) {
     motivos.add((3, const Barato()));
+  }
+
+  // Lo que la familia contó de su casa ordena las ideas y se explica:
+  // «porque os gusta el picante», «porque en casa no entra la cebolla».
+  if (e.ajustesContados[receta.id] case (final ajuste, final porque)) {
+    puntos += ajuste;
+    if (ajuste > 0) motivos.add((ajuste, ContadoEnCasa(porque)));
   }
 
   motivos.sort((a, b) => b.$1.compareTo(a.$1));

@@ -360,6 +360,8 @@ void main() {
     await tocar(tester, find.byTooltip('Ajustes'));
     await buscar(tester, find.text('Alimentar lo que la app aprende'));
     await tocar(tester, find.text('Alimentar lo que la app aprende'));
+    // Testeo 4: primero el centro de bloques; «¿qué comisteis?» va debajo.
+    await buscar(tester, find.text('Otra cosa'));
     expect(find.text('Otra cosa'), findsOneWidget);
     await tocar(tester, find.text('Otra cosa'));
     await tester.enterText(
@@ -449,14 +451,15 @@ void main() {
     await abrir(tester, hoy, comensales: familia);
     await buscar(tester, find.text('Menú de la semana'));
     await tocar(tester, find.text('Menú de la semana').first);
-    await buscar(tester, find.text('Proponer menú'));
-    await tocar(tester, find.text('Proponer menú'));
-    await buscar(tester, find.text('Fijar este menú'));
-    await tocar(tester, find.text('Fijar este menú'));
-    expect(find.textContaining('Menú fijado para el tramo'), findsOneWidget);
-    await tocar(tester, find.byType(BackButton));
-    await buscar(tester, find.textContaining('Menú fijado: hoy toca'));
-    expect(find.textContaining('Menú fijado: hoy toca'), findsOneWidget);
+    // Testeo 4: «Crear mi menú así» propone y enciende el menú.
+    await buscar(tester, find.text('Crear mi menú así'));
+    await tocar(tester, find.text('Crear mi menú así'));
+    await buscar(tester, find.textContaining('Menú programado: Encendido'));
+    expect(find.textContaining('Menú programado: Encendido'), findsOneWidget);
+    await tester.tapAt(const Offset(28, 28));
+    await asentar(tester);
+    await buscar(tester, find.textContaining('Menú programado de hoy'));
+    expect(find.textContaining('Menú programado de hoy'), findsOneWidget);
     expect(find.text('Dame tres ideas'), findsNothing);
   });
 }

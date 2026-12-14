@@ -92,6 +92,7 @@ class PedirPropuestas {
     Map<int, PatronAlimentario> patronesPorComensal = const {},
     PresupuestoCompra presupuesto = PresupuestoCompra.normal,
     bool sinHorno = false,
+    Map<int, (double, String)> ajustesContados = const {},
   }) async {
     exigir(presentes.isNotEmpty, 'Indica quién come.');
     final ahora = reloj.ahora();
@@ -175,6 +176,7 @@ class PedirPropuestas {
       dietasPropias: dietasPropias,
       presupuesto: presupuesto,
       sinHorno: sinHorno,
+      ajustesContados: ajustesContados,
       dietasExigidas: {
         for (final c in presentesMotor) ?patronesPorComensal[c.id]?.dieta,
       },

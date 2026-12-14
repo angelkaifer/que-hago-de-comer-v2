@@ -9,6 +9,8 @@ import '../comun/reloj.dart';
 import '../comun/textos_dominio.dart';
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
+import '../hoy/aprender.dart';
+import '../hoy/aprendizaje_unico.dart';
 import '../hoy/apunte.dart';
 import '../hoy/dietas_guardadas.dart';
 import '../hoy/eleccion.dart';
@@ -82,6 +84,16 @@ class _PropuestasState extends ConsumerState<PropuestasPantalla> {
           ),
           presupuesto: perfil.presupuesto.paraPropuestas,
           sinHorno: !perfil.horno,
+          // Lo contado manda entero; lo deducido («creo que») suma
+          // poco hasta que la familia lo aprueba en lo aprendido.
+          ajustesContados: fusionarAjustes(
+            calcularAjustesContados(
+              await ref.read(aprenderProvider.future),
+              await ref.read(recetasProvider.future),
+              Dia.de(ref.read(relojProvider).ahora()),
+            ),
+            await ref.read(ajustesDeducidosProvider.future),
+          ),
         );
   }
 

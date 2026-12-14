@@ -26,6 +26,8 @@ class HuecoMenu {
     required this.momento,
     this.recetaId,
     this.saltado = false,
+    this.primeroId,
+    this.postreId,
   });
 
   /// Fecha.
@@ -40,6 +42,12 @@ class HuecoMenu {
   /// Saltado por decisión de la familia.
   final bool saltado;
 
+  /// Primero, si la familia programa primero y segundo.
+  final int? primeroId;
+
+  /// Postre, si la familia programa con postre.
+  final int? postreId;
+
   /// Copia con cambios.
   ///
   /// Args:
@@ -48,11 +56,18 @@ class HuecoMenu {
   ///
   /// Returns:
   ///   El hueco cambiado.
-  HuecoMenu copiar({int? recetaId, bool? saltado}) => HuecoMenu(
+  HuecoMenu copiar({
+    int? recetaId,
+    bool? saltado,
+    int? primeroId,
+    int? postreId,
+  }) => HuecoMenu(
     dia: dia,
     momento: momento,
     recetaId: recetaId ?? this.recetaId,
     saltado: saltado ?? this.saltado,
+    primeroId: primeroId ?? this.primeroId,
+    postreId: postreId ?? this.postreId,
   );
 
   /// Lee un hueco guardado.
@@ -69,6 +84,8 @@ class HuecoMenu {
         momento: Momento.values.byName(datos['momento']! as String),
         recetaId: datos['receta'] as int?,
         saltado: datos['saltado'] == true,
+        primeroId: datos['primero'] as int?,
+        postreId: datos['postre'] as int?,
       );
     } on Object {
       return null;
@@ -84,6 +101,8 @@ class HuecoMenu {
     'momento': momento.name,
     'receta': recetaId,
     'saltado': saltado,
+    'primero': primeroId,
+    'postre': postreId,
   };
 }
 
@@ -314,6 +333,112 @@ bool esSeguraPara(
   patronesPorComensal: patronesPorComensal,
 ).isEmpty;
 
+/// Personalización opcional del menú: todo lo no tocado sigue el
+/// patrón elegido y el perfil, con cero fricción. Se precarga desde
+/// «Alimentar lo que la app aprende» sin volver a preguntar.
+@immutable
+class PersonalizacionMenu {
+  /// Crea la personalización; por defecto, nada tocado.
+  const PersonalizacionMenu({
+    this.momentos = const {Momento.comida, Momento.cena},
+    this.platosPorComida = 1,
+    this.conPostre = false,
+    this.minutosSemana,
+    this.minutosFinde,
+    this.repetirPlato = false,
+    this.diasGrupo = 2,
+    this.aprovecharRestos = false,
+    this.diasFuera = const {},
+    this.diasInvitados = const {},
+    this.flexibilidad = 'todos',
+  });
+
+  /// Momentos a programar: comida, cena o ambas.
+  final Set<Momento> momentos;
+
+  /// Platos por comida: 1, o 2 (primero y segundo).
+  final int platosPorComida;
+
+  /// Con postre.
+  final bool conPostre;
+
+  /// Minutos máximos entre semana y el finde; null sin límite.
+  final int? minutosSemana;
+  final int? minutosFinde;
+
+  /// Se puede repetir plato dentro del menú.
+  final bool repetirPlato;
+
+  /// Días antes de repetir grupo sin penalizar.
+  final int diasGrupo;
+
+  /// Aprovechar restos: los platos con resto entran y suben.
+  final bool aprovecharRestos;
+
+  /// Días de la semana fuera (1 lunes a 7 domingo): hueco saltado.
+  final Set<int> diasFuera;
+
+  /// Días de la semana con invitados: plato lucido que cunda.
+  final Set<int> diasInvitados;
+
+  /// Flexibilidad para saltar: `todos`, `finde`, `nunca` o un número
+  /// de veces por semana como texto.
+  final String flexibilidad;
+
+  /// Si hoy se puede saltar según la flexibilidad elegida.
+  ///
+  /// Args:
+  ///   dia: día a saltar.
+  ///
+  /// Returns:
+  ///   true si el salto está permitido ese día.
+  bool puedeSaltar(Dia dia) => switch (flexibilidad) {
+    'nunca' => false,
+    'finde' => dia.diaSemana >= 6,
+    _ => true,
+  };
+
+  /// Datos para guardar.
+  Map<String, Object?> aDatos() => {
+    'momentos': [for (final m in momentos) m.name],
+    'platos': platosPorComida,
+    'postre': conPostre,
+    'minutosSemana': minutosSemana,
+    'minutosFinde': minutosFinde,
+    'repetir': repetirPlato,
+    'diasGrupo': diasGrupo,
+    'restos': aprovecharRestos,
+    'diasFuera': diasFuera.toList(),
+    'diasInvitados': diasInvitados.toList(),
+    'flexibilidad': flexibilidad,
+  };
+
+  /// Lee una personalización guardada; sin datos, la de por defecto.
+  static PersonalizacionMenu desde(Map<String, Object?>? datos) {
+    if (datos == null) return const PersonalizacionMenu();
+    Set<int> dias(String clave) => {
+      for (final v in datos[clave] as List<Object?>? ?? const [])
+        if (v is num) v.round(),
+    };
+    return PersonalizacionMenu(
+      momentos: {
+        for (final v in datos['momentos'] as List<Object?>? ?? const [])
+          Momento.values.byName('$v'),
+      },
+      platosPorComida: (datos['platos'] as num?)?.round() ?? 1,
+      conPostre: datos['postre'] == true,
+      minutosSemana: (datos['minutosSemana'] as num?)?.round(),
+      minutosFinde: (datos['minutosFinde'] as num?)?.round(),
+      repetirPlato: datos['repetir'] == true,
+      diasGrupo: (datos['diasGrupo'] as num?)?.round() ?? 2,
+      aprovecharRestos: datos['restos'] == true,
+      diasFuera: dias('diasFuera'),
+      diasInvitados: dias('diasInvitados'),
+      flexibilidad: datos['flexibilidad'] as String? ?? 'todos',
+    );
+  }
+}
+
 /// Propone un menú de [dias] días desde [desde] con un patrón.
 ///
 /// Es una función pura y determinista: con los mismos datos sale el
@@ -356,6 +481,8 @@ MenuPropuesto generarMenu({
   PresupuestoCompra presupuesto = PresupuestoCompra.normal,
   Set<int> conResto = const {},
   bool sinHorno = false,
+  Map<int, double> ajustes = const {},
+  PersonalizacionMenu personalizacion = const PersonalizacionMenu(),
 }) {
   final conservados = <(Dia, Momento), HuecoMenu>{
     if (conservar != null && conservar.patron == patron)
@@ -377,6 +504,13 @@ MenuPropuesto generarMenu({
   for (var i = 0; i < dias; i++) {
     final dia = desde.sumar(i);
     for (final momento in Momento.values) {
+      // Días fuera y momentos no programados: hueco saltado, sin
+      // castigo y sin deshacer el resto del menú.
+      if (!personalizacion.momentos.contains(momento) ||
+          personalizacion.diasFuera.contains(dia.diaSemana)) {
+        huecos.add(HuecoMenu(dia: dia, momento: momento, saltado: true));
+        continue;
+      }
       final previo = conservados[(dia, momento)];
       if (previo != null && (previo.saltado || previo.recetaId != null)) {
         huecos.add(previo);
@@ -387,8 +521,9 @@ MenuPropuesto generarMenu({
       for (final receta in recetas) {
         if (receta.archivada ||
             !receta.sirvePara(momento) ||
-            usadas.contains(receta.id) ||
-            conResto.contains(receta.id) ||
+            (!personalizacion.repetirPlato && usadas.contains(receta.id)) ||
+            (!personalizacion.aprovecharRestos &&
+                conResto.contains(receta.id)) ||
             (sinHorno && receta.tecnica == Tecnica.horno) ||
             !patron.admite(receta) ||
             patronesPorComensal.values.any((p) => !p.admite(receta)) ||
@@ -413,7 +548,9 @@ MenuPropuesto generarMenu({
           if (gusto == GustoReceta.noLeGusta) puntos -= 3;
         }
         // Variedad: el grupo de ayer y anteayer baja.
-        final recientes = gruposRecientes.reversed.take(4).toList();
+        final recientes = gruposRecientes.reversed
+            .take(personalizacion.diasGrupo * 2)
+            .toList();
         if (recientes.isNotEmpty && recientes.first == receta.grupo) {
           puntos -= 4;
         }
@@ -448,6 +585,24 @@ MenuPropuesto generarMenu({
         }
         // Presupuesto de la compra: ordena el menú, no lo recorta.
         puntos += presupuesto.ajuste(receta.coste);
+        // Lo contado en casa y lo personalizado ordena igual que en
+        // las ideas: preferencias, evitar, picante y temporada.
+        puntos += ajustes[receta.id] ?? 0;
+        if (personalizacion.aprovecharRestos && conResto.contains(receta.id)) {
+          puntos += 4;
+        }
+        // Tiempo real de la casa: pasarse penaliza fuerte.
+        final limite = dia.diaSemana >= 6
+            ? personalizacion.minutosFinde
+            : personalizacion.minutosSemana;
+        if (limite != null && limite > 0 && receta.minutos > limite) {
+          puntos -= 10;
+        }
+        // Día de invitados: lucido y que cunda.
+        if (personalizacion.diasInvitados.contains(dia.diaSemana) &&
+            (receta.raciones >= 6 || receta.formato == Formato.unico)) {
+          puntos += 3;
+        }
         // Desempate estable: mismo menú con los mismos datos.
         puntos -= receta.id / 100000;
         if (puntos > mejorPuntos) {
@@ -455,12 +610,78 @@ MenuPropuesto generarMenu({
           mejor = receta;
         }
       }
+      int? primeroId;
+      int? postreId;
       if (mejor != null) {
         usadas.add(mejor.id);
         gruposRecientes.add(mejor.grupo);
         conteoGrupos[mejor.grupo] = (conteoGrupos[mejor.grupo] ?? 0) + 1;
+        // Primero y postre pueden repetirse otro día: solo se evita
+        // repetir el plato principal y el acompañante de este hueco.
+        Receta? acompanante(bool Function(Receta) encaja) {
+          Receta? elegido;
+          var puntosElegido = double.negativeInfinity;
+          for (final receta in recetas) {
+            if (receta.archivada ||
+                receta.id == mejor!.id ||
+                receta.id == primeroId ||
+                !encaja(receta) ||
+                !patron.admite(receta) ||
+                !esSeguraPara(
+                  receta,
+                  comensales,
+                  dia,
+                  dietasPropias: dietasPropias,
+                )) {
+              continue;
+            }
+            final puntos = patron.ajuste(receta) + (ajustes[receta.id] ?? 0);
+            if (puntos > puntosElegido) {
+              puntosElegido = puntos;
+              elegido = receta;
+            }
+          }
+          return elegido;
+        }
+
+        if (personalizacion.platosPorComida >= 2) {
+          primeroId = acompanante(
+            (r) =>
+                r.formato == Formato.primero ||
+                r.formato == Formato.ligero ||
+                r.grupo == GrupoPlato.sopa ||
+                r.grupo == GrupoPlato.verdura,
+          )?.id;
+        }
+        if (personalizacion.conPostre) {
+          postreId = acompanante((r) {
+            final titulo = r.titulo.toLowerCase();
+            return [
+              'flan',
+              'tarta',
+              'natillas',
+              'arroz con leche',
+              'helado',
+              'mousse',
+              'bizcocho',
+              'torrija',
+              'crema catalana',
+              'fruta',
+              'yogur',
+              'cuajada',
+            ].any(titulo.contains);
+          })?.id;
+        }
       }
-      huecos.add(HuecoMenu(dia: dia, momento: momento, recetaId: mejor?.id));
+      huecos.add(
+        HuecoMenu(
+          dia: dia,
+          momento: momento,
+          recetaId: mejor?.id,
+          primeroId: primeroId,
+          postreId: postreId,
+        ),
+      );
     }
   }
   return MenuPropuesto(patron: patron, huecos: huecos);

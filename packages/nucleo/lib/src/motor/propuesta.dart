@@ -79,6 +79,16 @@ final class VariaGrupo extends Motivo {
   const VariaGrupo();
 }
 
+/// Encaja con lo que la familia contó en «Alimentar lo que la app
+/// aprende» (picante, texturas, platos de siempre…).
+final class ContadoEnCasa extends Motivo {
+  /// Crea el motivo con su explicación en llano.
+  const ContadoEnCasa(this.texto);
+
+  /// Por qué encaja, en palabras de la casa.
+  final String texto;
+}
+
 /// Receta propuesta con su puntuación y sus motivos.
 @immutable
 class Propuesta {

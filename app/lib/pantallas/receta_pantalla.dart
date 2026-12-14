@@ -116,10 +116,42 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
     return false;
   }
 
+  /// Deja este plato en la elección de hoy («A cocinar hoy» en
+  /// «Ideas de hoy»), venga del Recetario, de las tres ideas o del
+  /// menú programado.
+  Future<void> _aEleccion() async {
+    final receta = await ref.read(recetaProvider(widget.id).future);
+    if (receta == null) return;
+    final ahora = ref.read(relojProvider).ahora();
+    final dia = Dia.de(ahora);
+    final momento = ref.read(peticionProvider).momentoEn(ahora);
+    final todos = ref.read(comensalesTodosProvider).value ?? const [];
+    final presentesIds = ref.read(presentesProvider);
+    final presentes = [
+      for (final c in todos)
+        if (presentesIds.contains(c.id)) c,
+    ];
+    if (presentes.isEmpty) return;
+    await ref
+        .read(eleccionProvider.notifier)
+        .anadir(
+          dia: dia,
+          momento: momento,
+          limite: limitePlatos(todos.where((c) => c.activo).toList(), dia),
+          plato: PlatoElegido(
+            recetaId: receta.id,
+            titulo: receta.titulo,
+            paraIds: [for (final c in presentes) c.id],
+            paraNombres: [for (final c in presentes) c.nombre],
+          ),
+        );
+  }
+
   Future<void> _apuntar(Receta receta, int raciones) async {
     if (!await _hayQuien()) return;
     try {
       final apunte = await apuntarHoy(ref, widget.id);
+      await _aEleccion();
       final presentesIds = ref.read(presentesProvider);
       final todos = ref.read(comensalesTodosProvider).value ?? const [];
       final comen = comensalesDelPlato(
@@ -145,6 +177,8 @@ class _RecetaPantallaEstado extends ConsumerState<RecetaPantalla> {
 
   Future<void> _empezar(int raciones, NivelCocina nivel) async {
     if (!await _hayQuien() || !mounted) return;
+    await _aEleccion();
+    if (!mounted) return;
     final apunte = await context.push<Apunte>(
       '/receta/${widget.id}/cocinar',
       extra: DatosCocina(
@@ -923,7 +957,11 @@ class _Ingredientes extends StatelessWidget {
 }
 
 /// Pasos por nivel, con temporizador, cantidades y detalles.
-class _Pasos extends ConsumerWidget {
+///
+/// Quien repite plato puede ver el resumen plegable: una línea por
+/// paso que se despliega al tocarla. La ayuda completa no castiga
+/// a quien ya sabe hacerlo.
+class _Pasos extends ConsumerStatefulWidget {
   const _Pasos({
     required this.receta,
     required this.factor,
@@ -937,7 +975,18 @@ class _Pasos extends ConsumerWidget {
   final ValueChanged<NivelCocina> cambiarNivel;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_Pasos> createState() => _PasosEstado();
+}
+
+class _PasosEstado extends ConsumerState<_Pasos> {
+  bool _resumen = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final receta = widget.receta;
+    final factor = widget.factor;
+    final nivel = widget.nivel;
+    final cambiarNivel = widget.cambiarNivel;
     final textos = Textos.of(context);
     final tema = Theme.of(context);
     final colores = Paleta.de(context);
@@ -965,10 +1014,13 @@ class _Pasos extends ConsumerWidget {
                 Icon(icono, size: 14, color: colores.fondo),
                 const SizedBox(width: 6),
               ],
-              Text(
-                texto,
-                style: tema.textTheme.bodySmall?.copyWith(
-                  color: oscuro ? colores.fondo : colores.textoSecundario,
+              Flexible(
+                child: Text(
+                  texto,
+                  overflow: TextOverflow.ellipsis,
+                  style: tema.textTheme.bodySmall?.copyWith(
+                    color: oscuro ? colores.fondo : colores.textoSecundario,
+                  ),
                 ),
               ),
             ],
@@ -1031,63 +1083,102 @@ class _Pasos extends ConsumerWidget {
           ],
           const SizedBox(height: 8),
         ],
-        for (final paso in pasos) ...[
-          if (paso.fase case final f?)
-            Padding(
-              padding: const EdgeInsets.only(top: 12, bottom: 2),
-              child: Text(
-                f.toUpperCase(),
-                style: tema.textTheme.labelLarge?.copyWith(
-                  color: colores.acento,
-                  letterSpacing: 0.6,
-                ),
-              ),
-            ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CircleAvatar(
-                  radius: 16,
-                  backgroundColor: colores.superficie,
-                  child: Text(
-                    '${++numero}',
-                    style: tema.textTheme.titleSmall?.copyWith(
-                      color: colores.acento,
-                    ),
+        SegmentedButton<bool>(
+          showSelectedIcon: false,
+          segments: const [
+            ButtonSegment(value: false, label: Text('Todos los pasos')),
+            ButtonSegment(value: true, label: Text('Resumen')),
+          ],
+          selected: {_resumen},
+          onSelectionChanged: (s) => setState(() => _resumen = s.single),
+        ),
+        const SizedBox(height: 8),
+        if (_resumen)
+          for (final paso in pasos)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              leading: CircleAvatar(
+                radius: 16,
+                backgroundColor: colores.superficie,
+                child: Text(
+                  '${++numero}',
+                  style: tema.textTheme.titleSmall?.copyWith(
+                    color: colores.acento,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 4),
-                      Text(paso.texto, style: tema.textTheme.bodyLarge),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 6,
-                        children: [
-                          if (duracionDe(paso) case final d?)
-                            chip(
-                              duracionCorta(d),
-                              icono: Icons.timer_outlined,
-                              oscuro: true,
-                            ),
-                          for (final c in cantidadesDe(paso, lineas, factor))
-                            chip(c),
-                        ],
-                      ),
-                      DetallesPaso(paso),
-                    ],
+              ),
+              title: Text(
+                paso.texto.split('. ').first,
+                style: tema.textTheme.bodyLarge,
+              ),
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(44, 0, 0, 12),
+                    child: Text(paso.texto),
                   ),
                 ),
               ],
+            )
+        else
+          for (final paso in pasos) ...[
+            if (paso.fase case final f?)
+              Padding(
+                padding: const EdgeInsets.only(top: 12, bottom: 2),
+                child: Text(
+                  f.toUpperCase(),
+                  style: tema.textTheme.labelLarge?.copyWith(
+                    color: colores.acento,
+                    letterSpacing: 0.6,
+                  ),
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 16,
+                    backgroundColor: colores.superficie,
+                    child: Text(
+                      '${++numero}',
+                      style: tema.textTheme.titleSmall?.copyWith(
+                        color: colores.acento,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 4),
+                        Text(paso.texto, style: tema.textTheme.bodyLarge),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            if (duracionDe(paso) case final d?)
+                              chip(
+                                duracionCorta(d),
+                                icono: Icons.timer_outlined,
+                                oscuro: true,
+                              ),
+                            for (final c in cantidadesDe(paso, lineas, factor))
+                              chip(c),
+                          ],
+                        ),
+                        DetallesPaso(paso),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
         const SizedBox(height: 8),
         Text(
           textos.temporizadorAyuda,

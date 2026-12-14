@@ -29,33 +29,32 @@ class MarcoPrincipal extends ConsumerWidget {
           initialLocation: rama == navegacion.currentIndex,
         ),
         destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.restaurant_outlined),
-            selectedIcon: const Icon(Icons.restaurant),
-            label: textos.navHoy,
+          // Icono centrado en su hueco y etiqueta centrada bajo él:
+          // cada pestaña ocupa un quinto exacto de la barra.
+          _pestana(Icons.restaurant_outlined, Icons.restaurant, textos.navHoy),
+          _pestana(
+            Icons.menu_book_outlined,
+            Icons.menu_book,
+            textos.navRecetario,
           ),
-          NavigationDestination(
-            icon: const Icon(Icons.menu_book_outlined),
-            selectedIcon: const Icon(Icons.menu_book),
-            label: textos.navRecetario,
+          _pestana(
+            Icons.restaurant_menu_outlined,
+            Icons.restaurant_menu,
+            'Dietas',
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.restaurant_menu_outlined),
-            selectedIcon: Icon(Icons.restaurant_menu),
-            label: 'Dietas',
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.kitchen_outlined),
-            selectedIcon: const Icon(Icons.kitchen),
-            label: textos.navDespensa,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
-            label: textos.navCasa,
-          ),
+          _pestana(Icons.kitchen_outlined, Icons.kitchen, textos.navDespensa),
+          _pestana(Icons.home_outlined, Icons.home, textos.navCasa),
         ],
       ),
     );
   }
+}
+
+/// Una pestaña con el icono centrado sobre su etiqueta.
+NavigationDestination _pestana(IconData icono, IconData elegido, String texto) {
+  return NavigationDestination(
+    icon: SizedBox(width: 64, child: Icon(icono)),
+    selectedIcon: SizedBox(width: 64, child: Icon(elegido)),
+    label: texto,
+  );
 }

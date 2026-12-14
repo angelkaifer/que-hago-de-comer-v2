@@ -24,6 +24,8 @@ import '../comun/cargando.dart';
 import '../comun/reloj.dart';
 import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
+import '../hoy/eleccion.dart';
+import '../hoy/habeis_comido.dart';
 import '../hoy/peticion.dart';
 import '../l10n/app_localizations.dart';
 import '../recetas/fotos.dart';
@@ -407,6 +409,36 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
             ),
       );
     }
+    // Tras «¡Listo! Buen provecho», en «Ideas de hoy» aparecerá
+    // «Habéis comido:» por cada plato para preguntar si gustó,
+    // cuando ya han comido. Quién comió cada plato sale de la
+    // elección; si no había elección, de quienes están marcados.
+    final eleccion = ref.read(eleccionProvider).value;
+    final presentesIds = ref.read(presentesProvider);
+    final todos = ref.read(comensalesTodosProvider).value ?? const [];
+    unawaited(
+      registrarCocinados(ref, [
+        for (final r in [receta, ?_otra])
+          (
+            receta: r,
+            paraIds:
+                eleccion?.platos
+                    .where((p) => p.recetaId == r.id)
+                    .firstOrNull
+                    ?.paraIds ??
+                presentesIds.toList(),
+            paraNombres:
+                eleccion?.platos
+                    .where((p) => p.recetaId == r.id)
+                    .firstOrNull
+                    ?.paraNombres ??
+                [
+                  for (final c in todos)
+                    if (presentesIds.contains(c.id)) c.nombre,
+                ],
+          ),
+      ]),
+    );
     for (final r in [receta, ?_otra]) {
       unawaited(
         ref
@@ -952,6 +984,8 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
         const SizedBox(height: 12),
         Expanded(
           child: SingleChildScrollView(
+            // Margen inferior: nada queda oculto tras la fila fija.
+            padding: const EdgeInsets.only(bottom: 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -1003,7 +1037,7 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                     if (propia != null) {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 16),
-                        child: FotoReceta(propia, alto: 210, radio: c.radio),
+                        child: FotoReceta(propia, alto: 280, radio: c.radio),
                       );
                     }
                     final claveBanco = fotoAccionPara(texto, usa);
@@ -1044,147 +1078,155 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
                       ),
                     ),
                   ),
+                // «En este paso», el cronómetro, «Después» y el estado de
+                // la voz van dentro del desplazamiento: el paso y su foto
+                // son los protagonistas y ningún pie fijo los tapa. Solo
+                // quedan fijos Anterior / Hecho, para no perderlos de vista.
+                const SizedBox(height: 16),
+                if (usa.isNotEmpty) ...[
+                  Text(
+                    textos.enEstePaso,
+                    style: tema.textTheme.bodySmall?.copyWith(
+                      color: c.textoSecundario,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final u in usa)
+                        Chip(
+                          label: Text(u),
+                          backgroundColor: c.superficie,
+                          side: BorderSide.none,
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                if (duracion != null && mostrado != null) ...[
+                  Semantics(
+                    button: true,
+                    label: textos.temporizadorDe(reloj(mostrado)),
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(72),
+                        backgroundColor: c.superficie,
+                        side: BorderSide(color: c.borde),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                      ),
+                      onPressed: () => _alternarReloj(
+                        idReloj,
+                        nombreReloj,
+                        duracion,
+                        listoCuando: paso.listoCuando,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.timer_outlined, color: c.acento),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Semantics(
+                              liveRegion: relojAqui?.cumplido ?? false,
+                              child: Text(
+                                relojAqui?.cumplido ?? false
+                                    ? textos.tiempoCumplido(indice + 1)
+                                    : _otra == null
+                                    ? reloj(mostrado)
+                                    : '${suya.titulo}: ${reloj(mostrado)}',
+                                style:
+                                    (relojAqui?.cumplido ?? false
+                                            ? tema.textTheme.titleLarge
+                                            : tema.textTheme.headlineMedium)
+                                        ?.copyWith(
+                                          color: relojAqui?.cumplido ?? false
+                                              ? c.acento
+                                              : c.texto,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                        ),
+                              ),
+                            ),
+                          ),
+                          Text(
+                            relojAqui != null && relojAqui.enMarcha
+                                ? textos.pausar
+                                : textos.iniciar,
+                            style: tema.textTheme.titleMedium?.copyWith(
+                              color: c.acento,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (siguiente != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      cambiaDePlato
+                          ? 'Después cambias de plato, a '
+                                '${_recetaDe(pasos[indice + 1].$3, receta).titulo}: '
+                                '${_primeraFrase(pasos[indice + 1].$1.texto)}'
+                          : textos.despues(_primeraFrase(siguiente)),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: tema.textTheme.bodyMedium?.copyWith(
+                        color: c.textoSecundario,
+                      ),
+                    ),
+                  ),
+                if (_estadoVoz != EstadoVoz.parada)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        Icon(
+                          _estadoVoz == EstadoVoz.leyendo
+                              ? Icons.volume_up_outlined
+                              : Icons.pause_circle_outline,
+                          color: c.acento,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _estadoVoz == EstadoVoz.leyendo
+                                ? textos.leyendoPaso
+                                : textos.lecturaPausada,
+                            style: tema.textTheme.titleMedium?.copyWith(
+                              color: c.acento,
+                            ),
+                          ),
+                        ),
+                        FilledButton.tonalIcon(
+                          onPressed: _estadoVoz == EstadoVoz.leyendo
+                              ? _pausarLectura
+                              : _reanudarLectura,
+                          icon: Icon(
+                            _estadoVoz == EstadoVoz.leyendo
+                                ? Icons.pause
+                                : Icons.play_arrow,
+                          ),
+                          label: Text(
+                            _estadoVoz == EstadoVoz.leyendo
+                                ? textos.pausarLectura
+                                : textos.seguirLeyendo,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
         ),
-        if (usa.isNotEmpty) ...[
-          Text(
-            textos.enEstePaso,
-            style: tema.textTheme.bodySmall?.copyWith(color: c.textoSecundario),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final u in usa)
-                Chip(
-                  label: Text(u),
-                  backgroundColor: c.superficie,
-                  side: BorderSide.none,
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-        ],
-        if (duracion != null && mostrado != null) ...[
-          Semantics(
-            button: true,
-            label: textos.temporizadorDe(reloj(mostrado)),
-            child: OutlinedButton(
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size.fromHeight(72),
-                backgroundColor: c.superficie,
-                side: BorderSide(color: c.borde),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(18),
-                ),
-              ),
-              onPressed: () => _alternarReloj(
-                idReloj,
-                nombreReloj,
-                duracion,
-                listoCuando: paso.listoCuando,
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.timer_outlined, color: c.acento),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Semantics(
-                      liveRegion: relojAqui?.cumplido ?? false,
-                      child: Text(
-                        relojAqui?.cumplido ?? false
-                            ? textos.tiempoCumplido(indice + 1)
-                            : _otra == null
-                            ? reloj(mostrado)
-                            : '${suya.titulo}: ${reloj(mostrado)}',
-                        style:
-                            (relojAqui?.cumplido ?? false
-                                    ? tema.textTheme.titleLarge
-                                    : tema.textTheme.headlineMedium)
-                                ?.copyWith(
-                                  color: relojAqui?.cumplido ?? false
-                                      ? c.acento
-                                      : c.texto,
-                                  fontFeatures: const [
-                                    FontFeature.tabularFigures(),
-                                  ],
-                                ),
-                      ),
-                    ),
-                  ),
-                  Text(
-                    relojAqui != null && relojAqui.enMarcha
-                        ? textos.pausar
-                        : textos.iniciar,
-                    style: tema.textTheme.titleMedium?.copyWith(
-                      color: c.acento,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-        ],
-        if (siguiente != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Text(
-              cambiaDePlato
-                  ? 'Después cambias de plato, a '
-                        '${_recetaDe(pasos[indice + 1].$3, receta).titulo}: '
-                        '${_primeraFrase(pasos[indice + 1].$1.texto)}'
-                  : textos.despues(_primeraFrase(siguiente)),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: tema.textTheme.bodyMedium?.copyWith(
-                color: c.textoSecundario,
-              ),
-            ),
-          ),
-        if (_estadoVoz != EstadoVoz.parada)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Row(
-              children: [
-                Icon(
-                  _estadoVoz == EstadoVoz.leyendo
-                      ? Icons.volume_up_outlined
-                      : Icons.pause_circle_outline,
-                  color: c.acento,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    _estadoVoz == EstadoVoz.leyendo
-                        ? textos.leyendoPaso
-                        : textos.lecturaPausada,
-                    style: tema.textTheme.titleMedium?.copyWith(
-                      color: c.acento,
-                    ),
-                  ),
-                ),
-                FilledButton.tonalIcon(
-                  onPressed: _estadoVoz == EstadoVoz.leyendo
-                      ? _pausarLectura
-                      : _reanudarLectura,
-                  icon: Icon(
-                    _estadoVoz == EstadoVoz.leyendo
-                        ? Icons.pause
-                        : Icons.play_arrow,
-                  ),
-                  label: Text(
-                    _estadoVoz == EstadoVoz.leyendo
-                        ? textos.pausarLectura
-                        : textos.seguirLeyendo,
-                  ),
-                ),
-              ],
-            ),
-          ),
+        const SizedBox(height: 12),
         Row(
           children: [
             SizedBox(
@@ -1318,7 +1360,17 @@ class _ModoCocinaEstado extends ConsumerState<ModoCocinaPantalla> {
               // ha gustado no se pregunta ahora: primero a comer; eso
               // lo pregunta el «¿qué tal?» una hora después.
               Text(
-                'Si ha gustado te lo preguntamos cuando hayáis comido.',
+                'Cuando hayáis comido, en «Ideas de hoy» verás «Habéis comido» '
+                'para contar si os ha gustado.',
+                style: tema.textTheme.bodyMedium?.copyWith(
+                  color: c.textoSecundario,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Si sobra, déjalo enfriar un poco, guárdalo tapado en '
+                'la nevera cuanto antes y cómetelo en pocos días; si '
+                'dudas de cómo ha estado guardado, no lo aproveches.',
                 style: tema.textTheme.bodyMedium?.copyWith(
                   color: c.textoSecundario,
                 ),

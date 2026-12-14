@@ -595,7 +595,7 @@ class FotoDelPaso extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(colores.radio),
                 child: Image.asset(
                   'assets/acciones/$clave.webp',
-                  height: 210,
+                  height: 280,
                   width: double.infinity,
                   fit: BoxFit.cover,
                   semanticLabel: textos.fotoDelPaso,

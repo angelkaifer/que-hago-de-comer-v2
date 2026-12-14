@@ -7,10 +7,11 @@ import 'facetas.dart';
 import 'fotos.dart';
 import 'guiones.dart';
 import 'ingredientes.dart';
+import 'pasos_ampliados.dart';
 import 'recetas.dart';
 
 /// Versión del recetario inicial; súbela al cambiar la semilla.
-const versionSemilla = 10;
+const versionSemilla = 11;
 
 const _claveVersion = 'version_semilla';
 
@@ -122,18 +123,32 @@ Receta ponerAlDia(Receta ya, Receta nueva, {SemillaReceta? corta}) {
       corta != null &&
       _iguales(ya.pasos, corta.pasos) &&
       _iguales([for (final l in ya.ingredientes) l.texto], corta.ingredientes);
+  // Pasos ampliados (versión 11): si la receta sigue como la sembró
+  // la app —cada frase guardada está en la versión nueva, que solo
+  // separa acciones y añade preparación, reposo y finalización— se
+  // pone al día. Si la usuaria editó un paso, su frase no estará y
+  // se respeta tal cual.
+  final pasosAmpliados =
+      ya.pasos.length < nueva.pasos.length &&
+      _iguales(
+        [for (final l in ya.ingredientes) l.texto],
+        [for (final l in nueva.ingredientes) l.texto],
+      ) &&
+      _frasesDe(ya.pasos).every(_frasesDe(nueva.pasos).contains);
   if (faltan.isEmpty &&
       !sinFoto &&
       !sinTemporada &&
       !sinFacetas &&
       !sinAlias &&
-      !aGuion) {
+      !aGuion &&
+      !pasosAmpliados) {
     return ya;
   }
   final alergenos = {...ya.alergenos, ...faltan};
   return ya.copiar(
-    guion: aGuion ? nueva.guion : null,
-    pasos: aGuion ? nueva.pasos : null,
+    guion: aGuion || pasosAmpliados ? nueva.guion : null,
+    sinGuion: pasosAmpliados && nueva.guion == null,
+    pasos: aGuion || pasosAmpliados ? nueva.pasos : null,
     ingredientes: aGuion ? nueva.ingredientes : null,
     minutos: aGuion ? nueva.minutos : null,
     foto: ya.foto ?? nueva.foto,
@@ -152,6 +167,12 @@ Receta ponerAlDia(Receta ya, Receta nueva, {SemillaReceta? corta}) {
         : ya.dietasQueCumple.intersection(dietasDeducidas(alergenos, '')),
   );
 }
+
+/// Frases de unos pasos guardados, sin el «(X min)» del guion plano.
+Set<String> _frasesDe(List<String> pasos) => {
+  for (final paso in pasos)
+    ...dividirFrases(paso.replaceFirst(RegExp(r'\s*\(\d+ min\)$'), '')),
+};
 
 bool _iguales(List<String> a, List<String> b) =>
     a.length == b.length &&
@@ -181,8 +202,21 @@ Receta recetaDeSemilla(
   // Las recetas de la ampliación traen pasos claros con tiempos y
   // fuegos; su guion es una fase con esos pasos, para que el modo
   // cocina las lea igual que las demás.
+  final pasosAmpliados = ampliarPasosTexto(
+    titulo: s.titulo,
+    grupo: s.grupo,
+    ingredientes: g?.ingredientes ?? s.ingredientes,
+    pasos: s.pasos,
+  );
   final guion =
-      g?.aGuion() ??
+      (g == null
+          ? null
+          : ampliarGuion(
+              g.aGuion(),
+              titulo: s.titulo,
+              grupo: s.grupo,
+              ingredientes: g.ingredientes,
+            )) ??
       (conGuion && s.estilo != null
           ? GuionReceta(
               fases: [
@@ -190,7 +224,9 @@ Receta recetaDeSemilla(
                   titulo: 'A cocinar',
                   tiempo: '${s.minutos} min',
                   resumen: s.pasos.first,
-                  pasos: [for (final paso in s.pasos) PasoGuiado(accion: paso)],
+                  pasos: [
+                    for (final paso in pasosAmpliados) PasoGuiado(accion: paso),
+                  ],
                 ),
               ],
             )
@@ -237,7 +273,7 @@ Receta recetaDeSemilla(
           baseId: reconocerIngrediente(texto, catalogo),
         ),
     ],
-    pasos: guion?.pasosPlanos ?? s.pasos,
+    pasos: conGuion ? (guion?.pasosPlanos ?? pasosAmpliados) : s.pasos,
     guion: guion,
     temporada: temporadaSugerida(s.titulo, s.ingredientes),
     foto: fotoSemilla(s.titulo),

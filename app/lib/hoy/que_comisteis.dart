@@ -13,6 +13,7 @@ import '../datos/consultas.dart';
 import '../datos/proveedores.dart';
 import '../l10n/app_localizations.dart';
 import 'anadir_plato.dart';
+import 'aprender.dart';
 import 'peticion.dart';
 
 /// Clave de las respuestas a «¿qué comisteis?» (JSON por hueco).
@@ -142,9 +143,11 @@ final tocaPreguntarAyerProvider = FutureProvider<bool>(
   (ref) async => await ref.watch(huecoQuePreguntarProvider.future) != null,
 );
 
-/// Pantalla para alimentar lo que la app aprende, cuando la familia
-/// quiera: qué se comió sin apuntarlo, sin esperar a que la app
-/// pregunte. Se llega desde el aviso permanente de Avisos.
+/// Pantalla «Alimentar lo que la app aprende»: centro de bloques
+/// progresivo y opcional, más el «¿qué comisteis?» de siempre.
+///
+/// Cada respuesta alimenta de verdad la recomendación y devuelve algo
+/// visible al instante; salir guarda lo hecho sin castigar.
 class AlimentarModeloPantalla extends StatelessWidget {
   /// Crea la pantalla.
   const AlimentarModeloPantalla({super.key});
@@ -156,11 +159,11 @@ class AlimentarModeloPantalla extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: const [
+          CentroAprender(),
+          SizedBox(height: 24),
           Text(
-            'Cuéntale a la app lo que comisteis cuando no lo apuntasteis: '
-            'así aprende vuestros gustos y no repite plato sin querer. '
-            'Solo cuando tú quieras, sin que te lo pregunte al crear el '
-            'perfil.',
+            'Y si comisteis algo sin apuntarlo, cuéntalo aquí: así la '
+            'app aprende y no repite plato sin querer.',
           ),
           TarjetaQueComisteis(forzada: true),
         ],

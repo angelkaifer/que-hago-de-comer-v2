@@ -81,6 +81,7 @@ void main() {
     await buscar(tester, find.text('Menú de la semana'));
     await tocar(tester, find.text('Menú de la semana').first);
     expect(find.text('Mediterráneo de cada día'), findsWidgets);
+    await buscar(tester, find.textContaining('AESAN'));
     expect(find.textContaining('AESAN'), findsWidgets);
     // Cambiar de patrón: el nombre no lleva el organismo, la cita sí.
     await buscar(tester, find.text('Verdura, legumbre y poca sal'));
@@ -95,9 +96,7 @@ void main() {
       find.textContaining('Decisiones alimenticias y dietas, por comensal'),
       findsWidgets,
     );
-    await buscar(tester, find.text('Volver a proponer'));
-    await tocar(tester, find.text('Volver a proponer'));
-    await asentar(tester);
+    // Testeo 4: reproponer es «Crear mi menú así», arriba del todo.
     await buscar(tester, find.text('Saltarme este día').first);
     await tocar(tester, find.text('Saltarme este día').first);
     await asentar(tester);

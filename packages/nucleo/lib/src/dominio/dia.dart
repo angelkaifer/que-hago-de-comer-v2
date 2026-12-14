@@ -51,6 +51,9 @@ class Dia implements Comparable<Dia> {
   /// Día del mes.
   int get dia => _fecha.day;
 
+  /// Día de la semana: 1 lunes a 7 domingo.
+  int get diaSemana => _fecha.weekday;
+
   /// Sábado o domingo.
   bool get esFinDeSemana =>
       _fecha.weekday == DateTime.saturday || _fecha.weekday == DateTime.sunday;

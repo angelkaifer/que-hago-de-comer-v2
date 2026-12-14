@@ -54,8 +54,10 @@ ThemeData construirTema(ColoresTema colores, Brightness brillo) {
       // Icono centrado sobre su etiqueta en cada pestaña.
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       iconTheme: const WidgetStatePropertyAll(IconThemeData(size: 24)),
+      // 12 px: «Ideas de hoy» cabe entero en su quinto de barra y
+      // queda centrado bajo su icono, sin pegarse al borde izquierdo.
       labelTextStyle: WidgetStatePropertyAll(
-        TextStyle(color: colores.texto, fontSize: 13),
+        TextStyle(color: colores.texto, fontSize: 12),
       ),
     ),
     cardTheme: CardThemeData(

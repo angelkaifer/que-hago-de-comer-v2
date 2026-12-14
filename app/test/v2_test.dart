@@ -235,12 +235,15 @@ void main() {
     await tocar(tester, find.byTooltip('Ajustes'));
     await buscar(tester, find.text('Lo que ha aprendido de tu familia'));
     await tocar(tester, find.text('Lo que ha aprendido de tu familia').last);
-    await esperarA(tester, find.text('pollo'));
-    expect(find.text('Ingredientes · En casa gusta'), findsOneWidget);
-
-    await tocar(tester, find.text('Quitar'));
-    await esperarA(tester, find.textContaining('Todavía no ha aprendido nada'));
-    expect(find.textContaining('Todavía no ha aprendido nada'), findsOneWidget);
+    // Testeo 4: vistazo escaneable, grupo Gustos y detalle a un toque.
+    await esperarA(tester, find.text('Tu casa de un vistazo'));
+    await tocar(tester, find.textContaining('Gustos ·'));
+    await esperarA(tester, find.textContaining('pollo'));
+    await tocar(tester, find.textContaining('pollo').first);
+    await esperarA(tester, find.text('Borrar'));
+    await tocar(tester, find.text('Borrar'));
+    await esperarA(tester, find.textContaining('Todavía nada aquí'));
+    expect(find.textContaining('Todavía nada aquí'), findsWidgets);
   });
 
   testWidgets('sin historial, las primeras ideas se anuncian probadas', (

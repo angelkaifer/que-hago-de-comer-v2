@@ -20,6 +20,7 @@ import '../despensa/invitacion.dart';
 import '../hoy/anadir_plato.dart';
 import '../hoy/dietas_guardadas.dart';
 import '../hoy/eleccion.dart';
+import '../hoy/habeis_comido.dart';
 import '../hoy/peticion.dart';
 import '../hoy/que_comisteis.dart';
 import '../l10n/app_localizations.dart';
@@ -145,6 +146,7 @@ class _HoyState extends ConsumerState<HoyPantalla> {
                   ),
                 ),
               ] else ...[
+                const TarjetaHabeisComido(),
                 const TarjetaQueTal(),
                 const TarjetaQueComisteis(),
                 const TarjetaMenuHoy(),

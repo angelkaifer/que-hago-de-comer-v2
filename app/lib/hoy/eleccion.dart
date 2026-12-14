@@ -346,11 +346,11 @@ class TarjetaEleccion extends ConsumerWidget {
           children: [
             Text(
               eleccion.platos.length == 1
-                  ? 'Tu elección'
-                  : 'Tu elección: ${eleccion.platos.length} platos',
+                  ? 'A cocinar hoy'
+                  : 'A cocinar hoy: ${eleccion.platos.length} platos',
               style: tema.textTheme.titleMedium,
             ),
-            for (var i = 0; i < eleccion.platos.length; i++)
+            for (var i = 0; i < eleccion.platos.length; i++) ...[
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
@@ -366,48 +366,45 @@ class TarjetaEleccion extends ConsumerWidget {
                       : 'Plato común para '
                             '${eleccion.platos[i].paraNombres.join(' y ')}',
                 ),
-                trailing: Wrap(
-                  spacing: 0,
-                  children: [
-                    IconButton(
-                      tooltip: 'Quitar de la elección',
-                      icon: const Icon(Icons.close),
-                      onPressed: () => ref
-                          .read(eleccionProvider.notifier)
-                          .quitar(eleccion.platos[i].recetaId),
-                    ),
-                    FilledButton.tonal(
-                      onPressed: () => context.push(
-                        '/receta/${eleccion.platos[i].recetaId}/cocinar',
-                        extra: DatosCocina(
-                          raciones: eleccion.platos[i].paraIds.length,
-                          yaApuntada: true,
-                          otro: eleccion.platos.length > 1
-                              ? eleccion.platos
-                                    .firstWhere(
-                                      (p) =>
-                                          p.recetaId !=
-                                          eleccion.platos[i].recetaId,
-                                    )
-                                    .recetaId
-                              : null,
-                          racionesOtro: eleccion.platos.length > 1
-                              ? eleccion.platos
-                                    .firstWhere(
-                                      (p) =>
-                                          p.recetaId !=
-                                          eleccion.platos[i].recetaId,
-                                    )
-                                    .paraIds
-                                    .length
-                              : null,
-                        ),
-                      ),
-                      child: const Text('Cocinar'),
-                    ),
-                  ],
+                trailing: IconButton(
+                  tooltip: 'Quitar de la elección',
+                  icon: const Icon(Icons.close),
+                  onPressed: () => ref
+                      .read(eleccionProvider.notifier)
+                      .quitar(eleccion.platos[i].recetaId),
                 ),
               ),
+              FilledButton.tonal(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                ),
+                onPressed: () => context.push(
+                  '/receta/${eleccion.platos[i].recetaId}/cocinar',
+                  extra: DatosCocina(
+                    raciones: eleccion.platos[i].paraIds.length,
+                    yaApuntada: true,
+                    otro: eleccion.platos.length > 1
+                        ? eleccion.platos
+                              .firstWhere(
+                                (p) =>
+                                    p.recetaId != eleccion.platos[i].recetaId,
+                              )
+                              .recetaId
+                        : null,
+                    racionesOtro: eleccion.platos.length > 1
+                        ? eleccion.platos
+                              .firstWhere(
+                                (p) =>
+                                    p.recetaId != eleccion.platos[i].recetaId,
+                              )
+                              .paraIds
+                              .length
+                        : null,
+                  ),
+                ),
+                child: const Text('Cocinar'),
+              ),
+            ],
             if (eleccion.platos.length > 1)
               const Text(
                 'Cocina cada plato con su botón: el sistema sabe cuál es '
